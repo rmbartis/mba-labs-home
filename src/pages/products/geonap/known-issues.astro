@@ -14,7 +14,7 @@ const pending = issues.filter((issue) => issue.resolved === 'Pending');
 			</div>
 			<h1>GeoNap — Known Issues</h1>
 		</div>
-		<p class="pv-tagline">Active issues we're aware of, along with workarounds, while fixes are prepared for the next App Store build. Curious what's been fixed recently? <a href="/products/geonap/resolved-issues">View resolved issues →</a></p>
+		<p class="pv-tagline">Active issues we're aware of, along with workarounds, while fixes are prepared for the next App Store build. Curious what's been fixed recently? <a class="inline-link" href="/products/geonap/resolved-issues">View Resolved Issues →</a></p>
 
 		<dl class="issue-legend">
 			<div><dt>Issue Reported</dt><dd>The date we first became aware of this issue.</dd></div>
@@ -89,6 +89,14 @@ const pending = issues.filter((issue) => issue.resolved === 'Pending');
 	.no-issues p {
 		margin: 0;
 		font-size: 17px;
+	}
+	.inline-link {
+		color: var(--accent1);
+		text-decoration: underline;
+		font-weight: 600;
+	}
+	.inline-link:hover {
+		color: var(--accent2);
 	}
 	.issue-meta {
 		margin: 0;

@@ -1,0 +1,142 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { issues } from '../../../data/geonap-known-issues';
+
+const resolved = issues.filter((issue) => issue.resolved !== 'Pending');
+---
+
+<Layout title="GeoNap — Resolved Issues — MBA-Labs" description="Previously reported GeoNap issues and the build each one was fixed in.">
+	<div class="product-view">
+		<a class="back-link" href="/products/geonap/known-issues">← Back to Known Issues</a>
+		<div class="pv-header">
+			<div class="product-icon">
+				<img src="/icons/geonap-icon.png" alt="GeoNap icon" />
+			</div>
+			<h1>GeoNap — Resolved Issues</h1>
+		</div>
+		<p class="pv-tagline">Previously reported issues and the build each one shipped a fix in. If you're on an older build, updating resolves these.</p>
+
+		{resolved.length > 0 && (
+			<dl class="issue-legend">
+				<div><dt>Issue Reported</dt><dd>The date we first became aware of this issue.</dd></div>
+				<div><dt>Issue Description</dt><dd>What was happening and when.</dd></div>
+				<div><dt>Work Around</dt><dd>What to do if you're on an older build that still has this issue.</dd></div>
+				<div><dt>Issue Resolved</dt><dd>The build and date the fix shipped in — update to this build or later.</dd></div>
+			</dl>
+		)}
+
+		{resolved.length === 0 ? (
+			<div class="pv-section no-issues">
+				<p>Nothing here yet — check back after future updates.</p>
+			</div>
+		) : (
+			resolved.map((issue) => (
+				<div class="pv-section known-issue">
+					<h2>{issue.title}</h2>
+					<dl class="issue-meta">
+						<div class="issue-row">
+							<dt>Issue Reported</dt>
+							<dd>{issue.reported}</dd>
+						</div>
+						<div class="issue-row">
+							<dt>Issue Description</dt>
+							<dd>{issue.description}</dd>
+						</div>
+						<div class="issue-row">
+							<dt>Work Around</dt>
+							<dd>{issue.workaround}</dd>
+						</div>
+						<div class="issue-row">
+							<dt>Issue Resolved</dt>
+							<dd><span class="issue-status is-resolved">{issue.resolved}</span></dd>
+						</div>
+					</dl>
+				</div>
+			))
+		)}
+	</div>
+</Layout>
+
+<style>
+	.issue-legend {
+		display: grid;
+		gap: 6px;
+		margin: 0 0 28px;
+		padding: 14px 16px;
+		border: 1px solid var(--card-border);
+		border-radius: 10px;
+		background: rgba(255, 255, 255, 0.02);
+	}
+	.issue-legend > div {
+		display: grid;
+		grid-template-columns: 180px 1fr;
+		gap: 16px;
+	}
+	.issue-legend dt {
+		color: var(--text-dim);
+		font-size: 12px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.issue-legend dd {
+		margin: 0;
+		color: #d5d8ee;
+		font-size: 13px;
+	}
+	.no-issues {
+		text-align: center;
+		padding: 40px 20px;
+	}
+	.no-issues p {
+		margin: 0;
+		font-size: 17px;
+		color: var(--text-dim);
+	}
+	.issue-meta {
+		margin: 0;
+	}
+	.issue-row {
+		display: grid;
+		grid-template-columns: 180px 1fr;
+		gap: 16px;
+		padding: 12px 0;
+		border-top: 1px solid var(--card-border);
+	}
+	.issue-row:first-child {
+		border-top: none;
+		padding-top: 0;
+	}
+	.issue-row dt {
+		color: var(--text-dim);
+		font-size: 13px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.issue-row dd {
+		margin: 0;
+		color: #d5d8ee;
+		font-size: 15px;
+	}
+	.issue-status {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 10px;
+		border-radius: 999px;
+		font-size: 13px;
+		font-weight: 600;
+	}
+	.issue-status.is-resolved {
+		background: rgba(109, 246, 160, 0.14);
+		border: 1px solid rgba(109, 246, 160, 0.35);
+		color: #6df6a0;
+	}
+	@media (max-width: 640px) {
+		.issue-row,
+		.issue-legend > div {
+			grid-template-columns: 1fr;
+			gap: 4px;
+		}
+	}
+</style>

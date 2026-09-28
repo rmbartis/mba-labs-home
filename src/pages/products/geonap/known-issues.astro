@@ -14,49 +14,43 @@ const pending = issues.filter((issue) => issue.resolved === 'Pending');
 			</div>
 			<h1>GeoNap — Known Issues</h1>
 		</div>
-		<p class="pv-tagline">Active issues we're aware of, along with workarounds, while fixes are prepared for the next App Store build.</p>
+		<p class="pv-tagline">Active issues we're aware of, along with workarounds, while fixes are prepared for the next App Store build. Curious what's been fixed recently? <a href="/products/geonap/resolved-issues">View resolved issues →</a></p>
 
-		{pending.length > 0 && (
-			<dl class="issue-legend">
-				<div><dt>Issue Reported</dt><dd>The date we first became aware of this issue.</dd></div>
-				<div><dt>Issue Description</dt><dd>What's happening and when.</dd></div>
-				<div><dt>Work Around</dt><dd>What to do in the meantime.</dd></div>
-				<div><dt>Expected Resolution</dt><dd>When we expect a fix to ship, if known.</dd></div>
-			</dl>
-		)}
+		<dl class="issue-legend">
+			<div><dt>Issue Reported</dt><dd>The date we first became aware of this issue.</dd></div>
+			<div><dt>Issue Description</dt><dd>What's happening and when.</dd></div>
+			<div><dt>Work Around</dt><dd>What to do in the meantime.</dd></div>
+			<div><dt>Expected Resolution</dt><dd>When we expect a fix to ship, if known.</dd></div>
+		</dl>
 
 		{pending.length === 0 ? (
 			<div class="pv-section no-issues">
 				<p>✅ No known issues at this time.</p>
-				<p class="no-issues-sub">Curious what's been fixed recently? <a href="/products/geonap/resolved-issues">View resolved issues →</a></p>
 			</div>
 		) : (
-			<>
-				{pending.map((issue) => (
-					<div class="pv-section known-issue">
-						<h2>{issue.title}</h2>
-						<dl class="issue-meta">
-							<div class="issue-row">
-								<dt>Issue Reported</dt>
-								<dd>{issue.reported}</dd>
-							</div>
-							<div class="issue-row">
-								<dt>Issue Description</dt>
-								<dd>{issue.description}</dd>
-							</div>
-							<div class="issue-row">
-								<dt>Work Around</dt>
-								<dd>{issue.workaround}</dd>
-							</div>
-							<div class="issue-row">
-								<dt>Expected Resolution</dt>
-								<dd>{issue.expectedResolution}</dd>
-							</div>
-						</dl>
-					</div>
-				))}
-				<p class="resolved-link"><a href="/products/geonap/resolved-issues">View resolved issues →</a></p>
-			</>
+			pending.map((issue) => (
+				<div class="pv-section known-issue">
+					<h2>{issue.title}</h2>
+					<dl class="issue-meta">
+						<div class="issue-row">
+							<dt>Issue Reported</dt>
+							<dd>{issue.reported}</dd>
+						</div>
+						<div class="issue-row">
+							<dt>Issue Description</dt>
+							<dd>{issue.description}</dd>
+						</div>
+						<div class="issue-row">
+							<dt>Work Around</dt>
+							<dd>{issue.workaround}</dd>
+						</div>
+						<div class="issue-row">
+							<dt>Expected Resolution</dt>
+							<dd>{issue.expectedResolution}</dd>
+						</div>
+					</dl>
+				</div>
+			))
 		)}
 	</div>
 </Layout>
@@ -93,15 +87,8 @@ const pending = issues.filter((issue) => issue.resolved === 'Pending');
 		padding: 40px 20px;
 	}
 	.no-issues p {
-		margin: 0 0 8px;
+		margin: 0;
 		font-size: 17px;
-	}
-	.no-issues-sub {
-		font-size: 14px !important;
-		color: var(--text-dim);
-	}
-	.resolved-link {
-		margin-top: 24px;
 	}
 	.issue-meta {
 		margin: 0;

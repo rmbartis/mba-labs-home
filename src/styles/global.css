@@ -113,7 +113,7 @@ ul.feature-list li:before{content:"✓";color:var(--accent2);font-weight:700;}
 .learn-link:hover{color:#fff;}
 
 /* STATS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:56px auto 0;padding:0 32px;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;margin:56px auto 0;padding:0 32px;}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
 .stat-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:26px 16px;text-align:center;}
 .stat-card .num{font-size:28px;font-weight:800;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;}

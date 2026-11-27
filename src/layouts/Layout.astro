@@ -6,15 +6,16 @@ import Footer from '../components/Footer.astro';
 interface Props {
 	title: string;
 	description: string;
+	appStoreId?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, appStoreId } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} appStoreId={appStoreId} />
 	</head>
 	<body>
 		<Header />

@@ -10,6 +10,8 @@ export interface Product {
   supportEmail: string;
   deck?: string[];
   githubUrl?: string;
+  appStoreUrl?: string;
+  appStoreId?: string;
   knownIssuesUrl?: string;
 }
 
@@ -19,15 +21,18 @@ export const PRODUCTS: Record<string, Product> = {
     icon: "/icons/geonap-icon.png",
     name: "GeoNap",
     tagline:
-      "Discover nearby places to rest, recharge, and nap based on your real-time location and preferences.",
+      "Location alarms that wake you before your stop and tell your people you're on the way.",
     description:
-      "GeoNap helps you find safe, quiet places to rest wherever you are. Using real-time location data, it surfaces nearby rest spots — quiet cafés, parks, rest areas, and lounges — rated for comfort and safety, so you can recover during long trips, work breaks, or time in an unfamiliar city.",
+      "GeoNap is a location-based alarm for iPhone and Apple Watch. Set an alarm on a place — your train stop, the hotel, a friend's house — and GeoNap goes off when you arrive or leave, even if you're asleep, reading, or somewhere you've never been. Transit alarms follow your bus, train, or tram route, and Auto-Notify can text family the moment you head out or get close.",
     features: [
-      "Smart rest-spot discovery near you",
-      "Quiet, safe & comfort-rated locations",
-      "Personalized nap reminders",
-      "Offline-friendly maps",
+      "Arrival and departure alarms for any place",
+      "Transit alarms for your stop on public transport",
+      "Auto-Notify: message contacts when an alarm fires",
+      "Apple Watch alerts, and alarms shown on CarPlay",
+      "No account, no ads, no tracking — location stays on your device",
     ],
+    appStoreUrl: "https://apps.apple.com/app/id6775063913",
+    appStoreId: "6775063913",
     privacyUrl:
       "https://raw.githubusercontent.com/rmbartis/GeoNap/main/docs/privacy.html",
     privacy: `
@@ -106,8 +111,7 @@ export const PRODUCTS: Record<string, Product> = {
 };
 
 export const STATS = [
-  { num: "2", label: "Products" },
-  { num: "50K+", label: "Locations mapped" },
-  { num: "99.9%", label: "Uptime" },
-  { num: "24/7", label: "Support" },
+  { num: "13", label: "Languages" },
+  { num: "iPhone + Watch", label: "Platforms" },
+  { num: "0", label: "Ads or trackers" },
 ];

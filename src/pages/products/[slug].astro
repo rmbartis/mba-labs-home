@@ -64,7 +64,7 @@ const { product: p } = Astro.props;
 const deck = p.deck ?? [];
 ---
 
-<Layout title={`${p.name} — MBA-Labs`} description={p.tagline}>
+<Layout title={`${p.name} — MBA-Labs`} description={p.tagline} appStoreId={p.appStoreId}>
 	<div class="product-view">
 		<a class="back-link" href="/#products-section">← Back to all products</a>
 		<div class="pv-header">
@@ -120,7 +120,7 @@ const deck = p.deck ?? [];
 				</>
 			) : (
 				<div class="download-row">
-					<a class="appstore-badge" href="#" aria-label="Download on the App Store">
+					<a class="appstore-badge" href={p.appStoreUrl ?? "#"} target="_blank" rel="noopener" aria-label="Download on the App Store">
 						<span class="appstore-badge-icon"></span>
 						<span class="appstore-badge-text"><small>Download on the</small><strong>App Store</strong></span>
 					</a>

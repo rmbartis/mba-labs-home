@@ -23,7 +23,7 @@ export const PRODUCTS: Record<string, Product> = {
     tagline:
       "Location alarms that wake you before your stop and tell your people you're on the way.",
     description:
-      "GeoNap is a location-based alarm for iPhone and Apple Watch. Set an alarm on a place — your train stop, the hotel, a friend's house — and GeoNap goes off when you arrive or leave, even if you're asleep, reading, or somewhere you've never been. Transit alarms follow your bus, train, or tram route, and Auto-Notify can text family the moment you head out or get close.",
+      "GeoNap is a location-based alarm for iPhone, iPhone Duo, iPad, and Apple Watch. Set an alarm on a place — your train stop, the hotel, a friend's house — and GeoNap goes off when you arrive or leave, even if you're asleep, reading, or somewhere you've never been. Transit alarms follow your bus, train, or tram route, and Auto-Notify can text family the moment you head out or get close.",
     features: [
       "Arrival and departure alarms for any place",
       "Transit alarms for your stop on public transport",
@@ -112,6 +112,6 @@ export const PRODUCTS: Record<string, Product> = {
 
 export const STATS = [
   { num: "13", label: "Languages" },
-  { num: "iPhone + Watch", label: "Platforms" },
+  { num: "4", label: "Platforms: iPhone, iPhone Duo, iPad & Apple Watch" },
   { num: "0", label: "Ads or trackers" },
 ];

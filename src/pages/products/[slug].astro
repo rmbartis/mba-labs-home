@@ -107,7 +107,19 @@ const deck = p.deck ?? [];
 
 		<div class="pv-section" id="pv-sec-download">
 			<h2>Download</h2>
-			{p.githubUrl ? (
+			{p.downloads?.length ? (
+				<>
+					<div class="download-row">
+						{p.downloads.map((d) => (
+							<a class="appstore-badge download-badge" href={d.href} download>
+								<span class="appstore-badge-icon">⬇</span>
+								<span class="appstore-badge-text"><small>{d.sublabel}</small><strong>{d.label}</strong></span>
+							</a>
+						))}
+					</div>
+					{p.downloadNote && <p class="download-note">{p.downloadNote}</p>}
+				</>
+			) : p.githubUrl ? (
 				<>
 					<div class="download-row">
 						<a class="appstore-badge github-badge" href={p.githubUrl} target="_blank" rel="noopener">

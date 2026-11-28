@@ -10,6 +10,9 @@ export interface Product {
   supportEmail: string;
   deck?: string[];
   githubUrl?: string;
+  /** Direct downloads (e.g. desktop app zips served from R2 via /downloads/). */
+  downloads?: { label: string; sublabel: string; href: string }[];
+  downloadNote?: string;
   appStoreUrl?: string;
   appStoreId?: string;
   knownIssuesUrl?: string;
@@ -94,19 +97,28 @@ export const PRODUCTS: Record<string, Product> = {
     icon: "💰",
     name: "Location-Based Budget",
     tagline:
-      "Plan and track your spending automatically adjusted to the cost of living wherever you travel or live.",
+      "See where your money really goes, at home and on the road, with bank transactions that download themselves.",
     description:
-      "Location-Based Budget reads your location context to recommend realistic budgets by category, so you're never blindsided by a high cost-of-living city. Set a baseline budget and let it adjust automatically as you move between cities, states, or countries.",
+      "Location-Based Budget is a desktop app for Mac and Windows that turns your bank and credit-card transactions into a clear, categorized budget. Connect your banks once through Plaid and new transactions download automatically, or import the CSV statements your bank already provides; older statements and Plaid data combine without double counting. Your own rules sort every transaction into your categories, and labels for trips or seasons away show what each place really costs compared with home, projected over the year.",
     features: [
-      "Geo-aware spending categories",
-      "Cost-of-living adjustments",
-      "Real-time budget alerts",
-      "Trip & location-based reports",
+      "Automatic transaction download from your banks via Plaid",
+      "Imports CSV statements from any bank, merged with Plaid history",
+      "Your own categorization rules, with table and visual editors",
+      "Home vs. away: trip and location labels with annual cost projections",
+      "Interactive reports: monthly pace, budget vs. actual, year over year, subscriptions, cash flow, anomalies and more",
+      "Bill calendar that finds your recurring bills",
+      "Keeps your Excel budget workbook up to date",
     ],
     privacy:
-      "<p>Location-Based Budget uses your location only to adjust cost-of-living calculations. Financial data is encrypted at rest and in transit, and is never sold or shared with third-party advertisers. You can export or delete your data at any time from account settings.</p>",
+      "<p>Location-Based Budget runs entirely on your own computer. Your transactions, categories and reports are stored in files on your machine. MBA-Labs has no servers that receive or store your financial data, and the app contains no ads or trackers.</p>" +
+      "<p>Automatic bank download is optional and uses <a href=\"https://plaid.com/legal/\" target=\"_blank\" rel=\"noopener\">Plaid</a> with your own Plaid account. You sign in to your bank in Plaid's secure window, so the app never sees your bank password, and transactions go from Plaid directly to your computer. Your Plaid keys and bank connection tokens are kept in your system's secure keychain (macOS Keychain or Windows Credential Manager). You can disconnect a bank or delete your data at any time.</p>",
     supportEmail: "locationbudget@mba-labs.com",
-    githubUrl: "https://github.com/rmbartis/budget",
+    downloads: [
+      { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },
+      { label: "Windows", sublabel: "Download for", href: "/downloads/budget/Budget-Windows.zip" },
+    ],
+    downloadNote:
+      "Free. The app runs on your computer and opens in your web browser. macOS build is for Apple silicon Macs. The app isn't notarized yet: on a Mac, unzip it, then right-click Budget and choose Open the first time; on Windows, if SmartScreen appears, choose More info, then Run anyway. Plaid auto-sync needs your own free Plaid account (see Help inside the app).",
   },
 };
 

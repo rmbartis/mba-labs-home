@@ -7,6 +7,12 @@
 		"directory": "./dist",
 		"binding": "ASSETS"
 	},
+	"r2_buckets": [
+		{
+			"binding": "DOWNLOADS",
+			"bucket_name": "mba-labs-downloads"
+		}
+	],
 	"observability": {
 		"enabled": true
 	},

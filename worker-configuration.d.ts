@@ -7,6 +7,7 @@ declare namespace Cloudflare {
 	}
 	interface Env {
 		ASSETS: Fetcher;
+		DOWNLOADS: R2Bucket;
 	}
 }
 interface Env extends Cloudflare.Env {}

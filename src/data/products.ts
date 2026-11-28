@@ -13,6 +13,8 @@ export interface Product {
   /** Direct downloads (e.g. desktop app zips served from R2 via /downloads/). */
   downloads?: { label: string; sublabel: string; href: string }[];
   downloadNote?: string;
+  /** Per-platform first-launch steps shown under the download buttons. */
+  installNotes?: { title: string; steps: string[] }[];
   appStoreUrl?: string;
   appStoreId?: string;
   knownIssuesUrl?: string;
@@ -118,7 +120,25 @@ export const PRODUCTS: Record<string, Product> = {
       { label: "Windows", sublabel: "Download for", href: "/downloads/budget/Budget-Windows.zip" },
     ],
     downloadNote:
-      "Free. The app runs on your computer and opens in your web browser. macOS build is for Apple silicon Macs. The app isn't notarized yet: on a Mac, unzip it, then right-click Budget and choose Open the first time; on Windows, if SmartScreen appears, choose More info, then Run anyway. Plaid auto-sync needs your own free Plaid account (see Help inside the app).",
+      "Free. The app runs on your computer and opens in your web browser. The macOS build is for Apple silicon Macs. Plaid auto-sync needs your own free Plaid account (see Help inside the app).",
+    installNotes: [
+      {
+        title: "First launch on a Mac",
+        steps: [
+          "Double-click Budget-macOS.zip to unzip it, then drag Budget to your Applications folder.",
+          "Open Budget. Because the app isn't notarized by Apple yet, macOS shows “Budget” Not Opened. Click Done (not Move to Trash).",
+          "Open System Settings → Privacy & Security, scroll down to “Budget” was blocked, click Open Anyway, and confirm with your password or Touch ID. You only do this once.",
+          "If you use Plaid auto-sync, macOS asks to let Budget use its keychain item. Enter your Mac login password and click Always Allow.",
+        ],
+      },
+      {
+        title: "First launch on Windows",
+        steps: [
+          "Right-click Budget-Windows.zip, choose Extract All, and open the extracted folder.",
+          "Run Budget. If “Windows protected your PC” appears, click More info, then Run anyway.",
+        ],
+      },
+    ],
   },
 };
 

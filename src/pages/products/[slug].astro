@@ -118,6 +118,12 @@ const deck = p.deck ?? [];
 						))}
 					</div>
 					{p.downloadNote && <p class="download-note">{p.downloadNote}</p>}
+					{p.installNotes?.map((n) => (
+						<div class="install-note">
+							<h3>{n.title}</h3>
+							<ol>{n.steps.map((st) => <li>{st}</li>)}</ol>
+						</div>
+					))}
 				</>
 			) : p.githubUrl ? (
 				<>

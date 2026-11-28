@@ -112,6 +112,6 @@ export const PRODUCTS: Record<string, Product> = {
 
 export const STATS = [
   { num: "13", label: "Languages" },
-  { num: "4", label: "Platforms: iPhone, iPhone Duo, iPad & Apple Watch" },
+  { num: "5", label: "Platforms: iPhone, iPhone Duo, iPad, Apple Watch & web-based apps" },
   { num: "0", label: "Ads or trackers" },
 ];

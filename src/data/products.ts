@@ -127,9 +127,8 @@ export const PRODUCTS: Record<string, Product> = {
         title: "First launch on a Mac",
         steps: [
           "Double-click Budget-macOS.zip to unzip it, then drag Budget to your Applications folder.",
-          "Open Budget. Because the app isn't notarized by Apple yet, macOS shows “Budget” Not Opened. Click Done (not Move to Trash).",
-          "Open System Settings → Privacy & Security, scroll down to “Budget” was blocked, click Open Anyway, and confirm with your password or Touch ID. You only do this once.",
-          "If you use Plaid auto-sync, macOS asks to let Budget use its keychain item. Enter your Mac login password and click Always Allow.",
+          "Open Budget. It's signed and notarized by Apple, so it opens like any other app; your web browser shows the Budget page.",
+          "If you use Plaid auto-sync, macOS asks once to let Budget use its keychain item. Enter your Mac login password and click Always Allow.",
         ],
       },
       {

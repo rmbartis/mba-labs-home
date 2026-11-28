@@ -96,7 +96,7 @@ export const PRODUCTS: Record<string, Product> = {
   },
   budget: {
     slug: "budget",
-    icon: "💰",
+    icon: "/icons/budget-icon.png",
     name: "Location-Based Budget",
     tagline:
       "See where your money really goes, at home and on the road, with bank transactions that download themselves.",

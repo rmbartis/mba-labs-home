@@ -99,18 +99,19 @@ export const PRODUCTS: Record<string, Product> = {
     icon: "/icons/budget-icon.png",
     name: "Location-Based Budget",
     tagline:
-      "See where your money really goes, at home and on the road, with bank transactions that download themselves.",
+      "Label any stretch of time, a trip, a season away, a renovation, and see what it really costs, with bank transactions that download themselves.",
     description:
-      "Location-Based Budget is a desktop app for Mac and Windows that turns your bank and credit-card transactions into a clear, categorized budget. Connect your banks once through Plaid and new transactions download automatically, or import the CSV statements your bank already provides; older statements and Plaid data combine without double counting. Your own rules sort every transaction into your categories, and labels for trips or seasons away show what each place really costs compared with home, projected over the year. Everything runs in your web browser, so you don't need Excel; if you keep a budget workbook in Excel, the app can update it too and compare your spending with your budget.",
+      "Location-Based Budget is a desktop app for Mac and Windows that turns your bank and credit-card transactions into a clear, categorized budget. Connect your banks once through Plaid and new transactions download automatically, or import the CSV statements your bank already provides; older statements and Plaid data combine without double counting. Your own rules sort every transaction into your categories. Labels you define by date ranges, such as a trip abroad, a season at a second home or a renovation, tag every transaction in that period, so you can follow the spending patterns of each one and compare them with home. Each label can have its own per-category budget, calculated from your recent spending and fully editable, and each month is compared with the budget for where you actually were. That makes it ideal if you travel and want location-based expense tracking, and just as useful for any period you want to keep an eye on. Everything runs in your web browser, no Excel needed; if you keep a budget workbook in Excel, the app keeps it up to date too.",
     features: [
       "Automatic transaction download from your banks via Plaid",
       "Imports CSV statements from any bank, merged with Plaid history",
       "Your own categorization rules, with table and visual editors",
-      "Home vs. away: trip and location labels with annual cost projections",
-      "All in your web browser, no Excel required",
-      "Interactive reports: spending trends, year over year, subscriptions, cash flow, spending by account, anomalies and more",
+      "Labels: tag any stretch of time by date ranges (trips, seasons away, projects) and track its spending patterns",
+      "Per-category budgets for home and each label, calculated from your recent spending and fully editable",
+      "Budget vs. actual and monthly pace measured against the budget for where you actually were",
+      "Interactive reports: spending trends, home vs. each label, year over year, subscriptions, cash flow, anomalies and more",
       "Bill calendar that finds your recurring bills",
-      "Optional Excel workbook: keeps it up to date and adds budget vs. actual and monthly pace against your budget",
+      "All in your web browser, no Excel required; an optional Excel workbook is kept up to date",
     ],
     privacy:
       "<p>Location-Based Budget runs entirely on your own computer. Your transactions, categories and reports are stored in files on your machine. MBA-Labs has no servers that receive or store your financial data, and the app contains no ads or trackers.</p>" +

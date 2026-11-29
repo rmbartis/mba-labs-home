@@ -99,7 +99,7 @@ export const PRODUCTS: Record<string, Product> = {
     icon: "/icons/budget-icon.png",
     name: "Chapters Budget",
     tagline:
-      "Your year has chapters: time at home, months on the road, a season somewhere else, the year you built a house. See what each one really costs and predict your spending from how you actually live.",
+      "Your life has chapters: time at home, months on the road, a season somewhere else, the year you built a house. See what each one really costs and predict your spending from how you actually live.",
     description:
       "Chapters Budget is a desktop app for Mac and Windows that turns your bank and credit-card transactions into a clear, categorized budget, and predicts your spending more accurately when your life doesn't follow one routine. Mark the chapters of your life by date range: traveling, living in more than one place through the year, or a one-off, long-running event such as building a home or a major renovation. Every transaction in a chapter is allocated to it; everything else is Home. Each chapter gets its own per-category budget, calculated from what you actually spent during it and fully editable. Your yearly projection then weighs each chapter by the months you plan to spend in it, and every month is compared with the budget for the chapter you were actually in. A confidence rating shows, in dollars, how far to trust the projection. Connect your banks once through Plaid and new transactions download automatically, or import the CSV statements your bank already provides; your own rules sort everything into your categories. Everything runs in your web browser, no Excel needed; if you keep a budget workbook in Excel, the app keeps it up to date too.",
     features: [

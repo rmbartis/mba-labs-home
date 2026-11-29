@@ -97,24 +97,25 @@ export const PRODUCTS: Record<string, Product> = {
   budget: {
     slug: "budget",
     icon: "/icons/budget-icon.png",
-    name: "Location-Based Budget",
+    name: "Chapters Budget",
     tagline:
-      "Label any stretch of time, a trip, a season away, a renovation, and see what it really costs, with bank transactions that download themselves.",
+      "Your year has chapters: time at home, months on the road, a season somewhere else, the year you built a house. See what each one really costs and predict your spending from how you actually live.",
     description:
-      "Location-Based Budget is a desktop app for Mac and Windows that turns your bank and credit-card transactions into a clear, categorized budget. Connect your banks once through Plaid and new transactions download automatically, or import the CSV statements your bank already provides; older statements and Plaid data combine without double counting. Your own rules sort every transaction into your categories. Labels you define by date ranges, such as a trip abroad, a season at a second home or a renovation, tag every transaction in that period, so you can follow the spending patterns of each one and compare them with home. Each label can have its own per-category budget, calculated from your recent spending and fully editable, and each month is compared with the budget for where you actually were. That makes it ideal if you travel and want location-based expense tracking, and just as useful for any period you want to keep an eye on. Everything runs in your web browser, no Excel needed; if you keep a budget workbook in Excel, the app keeps it up to date too.",
+      "Chapters Budget is a desktop app for Mac and Windows that turns your bank and credit-card transactions into a clear, categorized budget, and predicts your spending more accurately when your life doesn't follow one routine. Mark the chapters of your life by date range: traveling, living in more than one place through the year, or a one-off, long-running event such as building a home or a major renovation. Every transaction in a chapter is allocated to it; everything else is Home. Each chapter gets its own per-category budget, calculated from what you actually spent during it and fully editable. Your yearly projection then weighs each chapter by the months you plan to spend in it, and every month is compared with the budget for the chapter you were actually in. A confidence rating shows, in dollars, how far to trust the projection. Connect your banks once through Plaid and new transactions download automatically, or import the CSV statements your bank already provides; your own rules sort everything into your categories. Everything runs in your web browser, no Excel needed; if you keep a budget workbook in Excel, the app keeps it up to date too.",
     features: [
+      "Chapters: mark periods of your life by date range (travel, living in more than one place, building a home) and every transaction in them is allocated to that chapter",
+      "Per-category budgets for Home and each chapter, calculated from your real spending and fully editable",
+      "Yearly spending projection weighted by the months you plan in each chapter, with a confidence rating in dollars",
+      "Budget vs. actual and monthly pace measured against the chapter you were actually in",
       "Automatic transaction download from your banks via Plaid",
       "Imports CSV statements from any bank, merged with Plaid history",
       "Your own categorization rules, with table and visual editors",
-      "Labels: tag any stretch of time by date ranges (trips, seasons away, projects) and track its spending patterns",
-      "Per-category budgets for home and each label, calculated from your recent spending and fully editable",
-      "Budget vs. actual and monthly pace measured against the budget for where you actually were",
-      "Interactive reports: spending trends, home vs. each label, year over year, subscriptions, cash flow, anomalies and more",
+      "Interactive reports: spending trends, Home vs. each chapter, year over year, subscriptions, cash flow, anomalies and more",
       "Bill calendar that finds your recurring bills",
       "All in your web browser, no Excel required; an optional Excel workbook is kept up to date",
     ],
     privacy:
-      "<p>Location-Based Budget runs entirely on your own computer. Your transactions, categories and reports are stored in files on your machine. MBA-Labs has no servers that receive or store your financial data, and the app contains no ads or trackers.</p>" +
+      "<p>Chapters Budget runs entirely on your own computer. Your transactions, categories and reports are stored in files on your machine. MBA-Labs has no servers that receive or store your financial data, and the app contains no ads or trackers.</p>" +
       "<p>Automatic bank download is optional and uses <a href=\"https://plaid.com/legal/\" target=\"_blank\" rel=\"noopener\">Plaid</a> with your own Plaid account. You sign in to your bank in Plaid's secure window, so the app never sees your bank password, and transactions go from Plaid directly to your computer. Your Plaid keys and bank connection tokens are kept in your system's secure keychain (macOS Keychain or Windows Credential Manager). You can disconnect a bank or delete your data at any time.</p>",
     supportEmail: "locationbudget@mba-labs.com",
     downloads: [

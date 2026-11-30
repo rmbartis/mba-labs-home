@@ -110,10 +110,11 @@ export const PRODUCTS: Record<string, Product> = {
       "Automatic transaction download from your banks via Plaid",
       "Imports CSV statements from any bank, merged with Plaid history",
       "Your own categorization rules, with table and visual editors",
+      "Uncategorized report shows what your rules missed, by bank category; fix each with one-click Add rule, pre-filled from the transaction",
       "Interactive reports: spending trends, Home vs. each chapter, year over year, a top-15 heat map, subscriptions, cash flow, anomalies and more, each with a short \"how to read it\" tip",
       "Click any chart to see the transactions behind it, with search",
       "Shareable snapshots: save your summary, charts and reports as one file that opens in any browser. Summary-only by default, with no individual transactions, so you can send it to a financial advisor, accountant or family member; optionally keep a detailed copy for yourself",
-      "Bill calendar that finds your recurring bills",
+      "Bill calendar that finds your recurring bills and shows what's paid, due and overdue, with a filter for what's still unpaid",
       "All in your web browser, no Excel required; an optional Excel workbook is kept up to date",
     ],
     privacy:
@@ -122,7 +123,7 @@ export const PRODUCTS: Record<string, Product> = {
       "<p>Snapshots you share contain totals only (charts, summaries and tables by month and category) unless you choose otherwise. Including transaction details takes an extra confirmation, and those files are clearly marked.</p>" +
       "<p>Automatic bank download is optional and uses <a href=\"https://plaid.com/legal/\" target=\"_blank\" rel=\"noopener\">Plaid</a> with your own Plaid account. You sign in to your bank in Plaid's secure window, so the app never sees your bank password, and transactions go from Plaid directly to your computer. Your Plaid keys and bank connection tokens are kept in your system's secure keychain (macOS Keychain or Windows Credential Manager). You can disconnect a bank or delete your data at any time.</p>",
     supportEmail: "locationbudget@mba-labs.com",
-    deck: Array.from({ length: 6 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deck: Array.from({ length: 7 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },
       { label: "Windows", sublabel: "Download for", href: "/downloads/budget/Budget-Windows.zip" },

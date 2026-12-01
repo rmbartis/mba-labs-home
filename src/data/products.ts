@@ -111,6 +111,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Imports CSV statements from any bank, merged with Plaid history",
       "Your own categorization rules, with table and visual editors",
       "Uncategorized report shows what your rules missed, by bank category; fix each with one-click Add rule, pre-filled from the transaction",
+      "Rule conflict wizard: finds rules that overlap or never apply, shows the transactions caught by both, and fixes them in one click",
       "Interactive reports: spending trends, Home vs. each chapter, year over year, a top-15 heat map, subscriptions, cash flow, anomalies and more, each with a short \"how to read it\" tip",
       "Click any chart to see the transactions behind it, with search",
       "Shareable snapshots: save your summary, charts and reports as one file that opens in any browser. Summary-only by default, with no individual transactions, so you can send it to a financial advisor, accountant or family member; optionally keep a detailed copy for yourself",

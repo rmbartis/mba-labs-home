@@ -155,9 +155,9 @@ export const PRODUCTS: Record<string, Product> = {
       {
         title: "If Windows or your browser warns you",
         steps: [
-          "Why: the Windows version isn't yet signed with a paid Microsoft code-signing certificate, so Windows and your browser don't recognise the publisher and warn about any new, unsigned app. The warnings are expected; the download itself comes straight from this site.",
+          "Why: the Windows version isn't yet signed with a paid Microsoft code-signing certificate, so Windows and your browser don't recognise the publisher and warn about any new, unsigned app, for example with a “suspicious download” message. For Chapters Budget these warnings are expected and can be ignored; the download comes straight from this site.",
           "Microsoft Edge says “Budget-Setup.exe isn't commonly downloaded”: in the Downloads panel, point at the file, click … (More actions) → Keep, then Show more → Keep anyway.",
-          "Google Chrome says the file may be dangerous or is unverified: in the download list, click the arrow or ⋮ beside it and choose Keep (or Download anyway).",
+          "Your browser says “Suspicious download blocked” (or that the file may be dangerous or is unverified): this is only because the app isn't signed, and it's safe to ignore for Chapters Budget. In Chrome, open the downloads list (the ⬇ icon), click the arrow or ⋮ beside Budget-Setup.exe and choose Download suspicious file (or Keep).",
           "Windows says “Windows protected your PC” (SmartScreen) when you run the installer: click More info, then Run anyway. You'll see this once; the app opens normally after that.",
           "Windows 11 says “Smart App Control blocked an app that may be unsafe”, with no Run anyway button: Smart App Control doesn't allow unsigned apps at all. To use Budget, open Windows Security → App & browser control → Smart App Control settings and choose Off. Recent Windows 11 updates let you turn it back on later in the same place, but Budget, and future updates of it, may then be blocked again.",
           "Your antivirus quarantines Budget: some antivirus tools are wary of new apps built with Python. Restore it from the antivirus's quarantine and mark it as allowed, or contact us at the support address below.",

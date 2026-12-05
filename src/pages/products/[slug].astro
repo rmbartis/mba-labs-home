@@ -92,15 +92,18 @@ const deck = p.deck ?? [];
 			</ul>
 
 			{deck.length > 0 && (
-				<div class="deck">
+				<div class="deck" id="deck">
 					<div class="deck-row">
 						<button class="deck-arrow deck-prev" id="deck-prev" aria-label="Previous slide" type="button">‹</button>
 						<div class="deck-frame">
-							<img id="deck-img" src={deck[0]} alt={`${p.name} slide deck, slide 1 of ${deck.length}`} />
+							<img id="deck-img" src={deck[0]} alt={`${p.name} slide deck, slide 1 of ${deck.length}`} title="Click for full screen" />
 						</div>
 						<button class="deck-arrow deck-next" id="deck-next" aria-label="Next slide" type="button">›</button>
 					</div>
-					<div class="deck-counter" id="deck-counter">1 / {deck.length}</div>
+					<div class="deck-tools">
+						<span class="deck-counter" id="deck-counter">1 / {deck.length}</span>
+						<button class="deck-fs" id="deck-fs" type="button" aria-label="Full screen" title="Full screen (Esc to exit)">⛶ Full screen</button>
+					</div>
 				</div>
 			)}
 		</div>
@@ -194,6 +197,53 @@ const deck = p.deck ?? [];
 		document.addEventListener('keydown', (e) => {
 			if (e.key === 'ArrowLeft') { deckIndex = (deckIndex - 1 + deck.length) % deck.length; update(); }
 			if (e.key === 'ArrowRight') { deckIndex = (deckIndex + 1) % deck.length; update(); }
+			if (e.key === 'Escape' && deckEl.classList.contains('deck-overlay')) setOverlay(false);
+		});
+
+		// Full screen: the browser's own full screen where it's allowed; on
+		// iPhone (no full screen for web pages) the deck fills the window instead.
+		const deckEl = document.getElementById('deck');
+		const fsBtn = document.getElementById('deck-fs');
+		const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+		const setOverlay = (on) => {
+			deckEl.classList.toggle('deck-overlay', on);
+			document.body.style.overflow = on ? 'hidden' : '';
+			syncButton();
+		};
+		const isFull = () => fsElement() === deckEl || deckEl.classList.contains('deck-overlay');
+		const syncButton = () => {
+			const on = isFull();
+			fsBtn.textContent = on ? '✕ Exit full screen' : '⛶ Full screen';
+			fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+		};
+		const toggleFull = () => {
+			if (isFull()) {
+				if (fsElement()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+				else setOverlay(false);
+				return;
+			}
+			const req = deckEl.requestFullscreen || deckEl.webkitRequestFullscreen;
+			if (req) {
+				Promise.resolve(req.call(deckEl)).catch(() => setOverlay(true));
+			} else {
+				setOverlay(true);
+			}
+		};
+		fsBtn.addEventListener('click', toggleFull);
+		deckImg.addEventListener('click', () => { if (!isFull()) toggleFull(); });
+		document.addEventListener('fullscreenchange', syncButton);
+		document.addEventListener('webkitfullscreenchange', syncButton);
+
+		// Swipe left / right on touch screens.
+		let touchX = null;
+		deckEl.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+		deckEl.addEventListener('touchend', (e) => {
+			if (touchX === null) return;
+			const dx = e.changedTouches[0].clientX - touchX;
+			touchX = null;
+			if (Math.abs(dx) < 40) return;
+			deckIndex = (deckIndex + (dx < 0 ? 1 : -1) + deck.length) % deck.length;
+			update();
 		});
 	}
 

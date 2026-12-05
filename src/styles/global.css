@@ -181,6 +181,22 @@ section.about p{color:var(--text-dim);font-size:17px;}
 .deck-frame img{width:100%;height:100%;object-fit:contain;display:block;background:#000;}
 .deck-arrow{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.06);color:#fff;border:1px solid var(--card-border);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .deck-arrow:hover{background:rgba(255,255,255,0.14);}
-.deck-counter{text-align:center;color:var(--text-dim);font-size:13px;margin-top:10px;}
+.deck-counter{text-align:center;color:var(--text-dim);font-size:13px;}
+.deck-tools{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;}
+.deck-fs{background:rgba(255,255,255,0.06);color:#fff;border:1px solid var(--card-border);border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer;}
+.deck-fs:hover{background:rgba(255,255,255,0.14);}
+.deck-frame img{cursor:zoom-in;}
+/* Full screen (browser full screen, or the window-filling fallback on iPhone) */
+.deck:fullscreen,.deck.deck-overlay{margin:0;background:#000;display:flex;flex-direction:column;justify-content:center;padding:14px 14px 12px;box-sizing:border-box;}
+.deck:-webkit-full-screen{margin:0;background:#000;display:flex;flex-direction:column;justify-content:center;padding:14px 14px 12px;box-sizing:border-box;width:100%;height:100%;}
+.deck.deck-overlay{position:fixed;inset:0;z-index:1000;}
+.deck:fullscreen .deck-row,.deck.deck-overlay .deck-row,.deck:-webkit-full-screen .deck-row{flex:1 1 auto;min-height:0;}
+.deck:fullscreen .deck-frame,.deck.deck-overlay .deck-frame,.deck:-webkit-full-screen .deck-frame{height:100%;aspect-ratio:auto;border-radius:0;}
+.deck:fullscreen .deck-frame img,.deck.deck-overlay .deck-frame img,.deck:-webkit-full-screen .deck-frame img{cursor:default;}
 
 footer.site-footer{border-top:1px solid var(--card-border);padding:32px;text-align:center;color:var(--text-dim);font-size:14px;}
+/* In full screen the arrows sit over the slide's edges, so the slide gets the whole width */
+.deck:fullscreen .deck-row,.deck.deck-overlay .deck-row,.deck:-webkit-full-screen .deck-row{position:relative;gap:0;}
+.deck:fullscreen .deck-arrow,.deck.deck-overlay .deck-arrow,.deck:-webkit-full-screen .deck-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(0,0,0,0.45);}
+.deck:fullscreen .deck-prev,.deck.deck-overlay .deck-prev,.deck:-webkit-full-screen .deck-prev{left:8px;}
+.deck:fullscreen .deck-next,.deck.deck-overlay .deck-next,.deck:-webkit-full-screen .deck-next{right:8px;}

@@ -131,7 +131,7 @@ export const PRODUCTS: Record<string, Product> = {
     deck: Array.from({ length: 11 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },
-      { label: "Windows", sublabel: "Download for", href: "/downloads/budget/Budget-Windows.zip" },
+      { label: "Windows", sublabel: "Download for", href: "/downloads/budget/Budget-Setup.exe" },
     ],
     downloadNote:
       "Free. The app runs on your computer and opens in your web browser. The macOS build is for Apple silicon Macs. Plaid auto-sync needs your own free Plaid account, and the optional AI assistant your own API key (see Help inside the app).",
@@ -147,8 +147,20 @@ export const PRODUCTS: Record<string, Product> = {
       {
         title: "First launch on Windows",
         steps: [
-          "Right-click Budget-Windows.zip, choose Extract All, and open the extracted folder.",
-          "Run Budget. If “Windows protected your PC” appears, click More info, then Run anyway.",
+          "Run Budget-Setup.exe. If “Windows protected your PC” appears, click More info, then Run anyway.",
+          "Follow the installer: it installs for you only, with no administrator password, and adds Chapters Budget to the Start menu (and, if you like, the desktop). Your web browser shows the Budget page.",
+          "While it runs, a Chapters Budget icon sits by the clock: click it to bring the page back, or right-click it to quit. To remove the app, use Settings → Apps; your budget data in your Chapters Budget folder is kept.",
+        ],
+      },
+      {
+        title: "If Windows or your browser warns you",
+        steps: [
+          "Why: the Windows version isn't yet signed with a paid Microsoft code-signing certificate, so Windows and your browser don't recognise the publisher and warn about any new, unsigned app. The warnings are expected; the download itself comes straight from this site.",
+          "Microsoft Edge says “Budget-Setup.exe isn't commonly downloaded”: in the Downloads panel, point at the file, click … (More actions) → Keep, then Show more → Keep anyway.",
+          "Google Chrome says the file may be dangerous or is unverified: in the download list, click the arrow or ⋮ beside it and choose Keep (or Download anyway).",
+          "Windows says “Windows protected your PC” (SmartScreen) when you run the installer: click More info, then Run anyway. You'll see this once; the app opens normally after that.",
+          "Windows 11 says “Smart App Control blocked an app that may be unsafe”, with no Run anyway button: Smart App Control doesn't allow unsigned apps at all. To use Budget, open Windows Security → App & browser control → Smart App Control settings and choose Off. Recent Windows 11 updates let you turn it back on later in the same place, but Budget, and future updates of it, may then be blocked again.",
+          "Your antivirus quarantines Budget: some antivirus tools are wary of new apps built with Python. Restore it from the antivirus's quarantine and mark it as allowed, or contact us at the support address below.",
         ],
       },
     ],

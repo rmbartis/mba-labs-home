@@ -1,13 +1,18 @@
 // Serves desktop-app downloads (e.g. /downloads/budget/Budget-macOS.zip) from
 // the R2 bucket bound as DOWNLOADS (wrangler.json). Files are too large for
 // Worker static assets (25 MiB limit), so they live in R2 and are uploaded by
-// each app's release workflow. Only known product folders and .zip files are
-// served.
+// each app's release workflow. Only known product folders and .zip / .exe
+// (Windows installer) files are served.
 import type { APIRoute } from "astro";
 
 export const prerender = false;
 
-const ALLOWED = /^(budget)\/[A-Za-z0-9._-]+\.zip$/;
+const ALLOWED = /^(budget)\/[A-Za-z0-9._-]+\.(zip|exe)$/;
+
+const CONTENT_TYPES: Record<string, string> = {
+	zip: "application/zip",
+	exe: "application/vnd.microsoft.portable-executable",
+};
 
 async function serve(path: string | undefined, env: Env, head: boolean): Promise<Response> {
 	const key = path ?? "";
@@ -23,7 +28,7 @@ async function serve(path: string | undefined, env: Env, head: boolean): Promise
 	}
 	const headers = new Headers();
 	obj.writeHttpMetadata(headers);
-	headers.set("content-type", "application/zip");
+	headers.set("content-type", CONTENT_TYPES[key.split(".").pop() ?? ""] ?? "application/octet-stream");
 	headers.set("content-length", String(obj.size));
 	headers.set("etag", obj.httpEtag);
 	headers.set("content-disposition", `attachment; filename="${key.split("/").pop()}"`);

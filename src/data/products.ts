@@ -128,7 +128,7 @@ export const PRODUCTS: Record<string, Product> = {
       "<p>Automatic bank download is optional and uses <a href=\"https://plaid.com/legal/\" target=\"_blank\" rel=\"noopener\">Plaid</a> with your own Plaid account. You sign in to your bank in Plaid's secure window, so the app never sees your bank password, and transactions go from Plaid directly to your computer. Your Plaid keys and bank connection tokens are kept in your system's secure keychain (macOS Keychain or Windows Credential Manager). You can disconnect a bank or delete your data at any time.</p>" +
       "<p>The AI assistant is optional and off until you turn it on. When you ask a question, your question and the figures the app looks up to answer it are sent to the AI company you chose, using your own API key: Groq or Anthropic (Claude), which don't train on it, or Google Gemini's free tier, which may keep and review it — so with Gemini the app sends only totals by category and month, never transaction descriptions, merchants, accounts or rules. The assistant can only read your transactions, rules and budget; it can't see your settings, bank or API keys, and can't change anything. Your API keys are kept in your system's secure keychain, conversations aren't saved, and removing a key turns the assistant off.</p>",
     supportEmail: "locationbudget@mba-labs.com",
-    deck: Array.from({ length: 28 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deck: Array.from({ length: 29 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },
       { label: "Windows", sublabel: "Download for", href: "/downloads/budget/Budget-Setup.exe" },

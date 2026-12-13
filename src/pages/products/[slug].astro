@@ -80,6 +80,7 @@ const deck = p.deck ?? [];
 			<a href="#pv-sec-description">Description</a>
 			<a href="#pv-sec-download">Download</a>
 			<a href="#pv-sec-privacy">Privacy Statement</a>
+			{p.whitePaperUrl && <a href="#pv-sec-calc">Calculation Details</a>}
 			<a href="#pv-sec-support">Support</a>
 			{p.knownIssuesUrl && <a href={p.knownIssuesUrl}>Known Issues</a>}
 		</nav>
@@ -153,6 +154,16 @@ const deck = p.deck ?? [];
 			<h2>Privacy Statement</h2>
 			<div class="privacy-body" set:html={p.privacy} />
 		</div>
+
+		{p.whitePaperUrl && (
+			<div class="pv-section" id="pv-sec-calc">
+				<h2>Calculation Details</h2>
+				<p>How every figure in {p.name} is worked out: budgets and chapters, monthly pace, the confidence rating,
+					investment returns and the retirement projection, each with the path to the screen where you see it
+					or change it.</p>
+				<p><a class="inline-link" href={p.whitePaperUrl}>Read the white paper →</a></p>
+			</div>
+		)}
 
 		<div class="pv-section" id="pv-sec-support">
 			<h2>Support / Contact Us / Feedback / Suggestions</h2>

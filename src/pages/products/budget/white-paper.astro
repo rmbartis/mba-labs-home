@@ -1,0 +1,801 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+// "How Chapters Budget works out its numbers": every calculation in the app, with the path to the
+// control or view it belongs to. Linked from the app's Help (Details) and the product page.
+const updated = 'December 2026';
+const toc = [
+	['wp-about', 'About this paper'],
+	['wp-conventions', 'Conventions used everywhere'],
+	['wp-merge', 'From statements to one list of transactions'],
+	['wp-rules', 'Categories and rules'],
+	['wp-budget', 'Calculated budgets'],
+	['wp-schedules', 'Payment schedules and taxes'],
+	['wp-summary', 'Projected expenses and discretionary'],
+	['wp-planned', 'Planned future expenses'],
+	['wp-confidence', 'Estimate confidence'],
+	['wp-pace', 'Current Month Pace'],
+	['wp-bva', 'Budget vs Actual and the chapter comparisons'],
+	['wp-reports', 'The other spending reports'],
+	['wp-bills', 'Bill Calendar'],
+	['wp-accounts', 'Accounts and savings goals'],
+	['wp-income-check', 'Income check'],
+	['wp-inv-portfolio', 'Investments: overview, allocation and holdings'],
+	['wp-inv-growth', 'Investments: growth and returns'],
+	['wp-inv-history', 'Investments: the past, from statements and prices'],
+	['wp-inv-cash', 'Investments: income, fees and contributions'],
+	['wp-ret-inputs', 'Retirement: what goes in'],
+	['wp-ret-income', 'Retirement: Social Security, pensions and survivors'],
+	['wp-ret-markets', 'Retirement: markets and the 10,000 paths'],
+	['wp-ret-engine', 'Retirement: one year on one path'],
+	['wp-ret-tax', 'Retirement: federal tax and RMDs'],
+	['wp-ret-results', 'Retirement: the results'],
+	['wp-ret-tests', 'Retirement: spending levels, bad timing and scenarios'],
+	['wp-roth', 'Roth conversions'],
+	['wp-1040', 'Your last tax return'],
+	['wp-snapshots', 'Downloads, snapshots and privacy'],
+	['wp-sources', 'Sources'],
+];
+---
+
+<Layout title="Chapters Budget — How the numbers are worked out — MBA-Labs"
+	description="A white paper on every calculation in Chapters Budget: budgets, chapters, pace, confidence, investments returns and the retirement projection, each tied to the screen it appears on.">
+	<div class="product-view wp">
+		<a class="back-link" href="/products/budget">← Back to Chapters Budget</a>
+		<div class="pv-header">
+			<div class="product-icon"><img src="/icons/budget-icon.png" alt="Chapters Budget icon" /></div>
+			<h1>How Chapters Budget works out its numbers</h1>
+		</div>
+		<p class="pv-tagline">A white paper on every calculation in the app: what goes in, the arithmetic, and the
+			screen where you see it or change it. Updated {updated}.</p>
+
+		<nav class="pv-section wp-toc" aria-label="Contents">
+			<h2>Contents</h2>
+			<ol>
+				{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}
+			</ol>
+		</nav>
+
+		<section class="pv-section" id="wp-about">
+			<h2>About this paper</h2>
+			<p>Chapters Budget turns your bank, card and brokerage data into a budget, a set of reports, a picture
+				of your investments and a retirement projection. This paper explains how each figure is worked
+				out, so you (or your accountant or adviser) can follow it and check it by hand.</p>
+			<p><b>How to read the paths.</b> Each section starts with a <span class="crumb-inline">path</span>
+				to the place in the app where the figure appears or where you control it. The app has four
+				workspaces, chosen by the tabs at the top: <b>Budget</b>, <b>Investments</b>, <b>Retirement</b>
+				and <b>Data</b>. Each tab has a ribbon of buttons in labelled groups. A path such as
+				<span class="crumb-inline">Budget › Budget › Edit budget › Taxes</span> means: the Budget tab, the
+				Budget group on its ribbon, the Edit budget button, then the Taxes card inside it. The app's own
+				Help (top right, beside Ask) covers how to use each screen; this paper covers the arithmetic.</p>
+			<p><b>Checking a figure.</b> Every report, table and chart in the app has a download icon at its
+				top right. It writes a CSV with the figures shown, the inputs they were worked out from, the rows
+				behind them and what each column means.</p>
+			<p class="wp-note">Every figure in the app is an estimate under the stated assumptions. It is not
+				financial, investment or tax advice.</p>
+		</section>
+
+		<section class="pv-section" id="wp-conventions">
+			<h2>Conventions used everywhere</h2>
+			<ul>
+				<li><b>A month is 30.437 days</b>, the average length of a month (365.25 ÷ 12). Amounts for
+					periods that don't line up with calendar months are turned into monthly amounts with it.</li>
+				<li><b>Spending is net of refunds.</b> A refund reduces its own category. A category whose refunds
+					exceed its spending counts as $0 in budgets.</li>
+				<li><b>The Exclude category is left out of spending.</b> Transfers, card payments, reimbursements
+					and income are mapped to Exclude by your rules. Taxes are the one exception: tax payments are
+					matched against Exclude rows on purpose (see <a href="#wp-schedules">Payment schedules and
+					taxes</a>), and income sub-categories under Exclude are read as income.</li>
+				<li><b>Home and chapters.</b> A chapter (the app's "label") is a named set of date ranges: a trip, a
+					season somewhere else, a build year. A transaction dated inside a chapter's range belongs to that
+					chapter; everything else belongs to Home.</li>
+				<li><b>Today's dollars and future dollars.</b> Retirement figures are simulated in future
+					(nominal) dollars and shown in today's dollars by default, by dividing each path's amounts by that
+					path's own cumulative inflation. The View control switches between the two.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-merge">
+			<h2>From statements to one list of transactions</h2>
+			<p class="crumb">In the app: <b>Run / Merge</b> (beside the tabs) · <b>Data › Settings › Folders and
+				files</b> · <b>Data › Mapping › Banks</b> · <b>Budget › Plaid › Sync</b></p>
+			<p>Every run follows the same steps, and the result is one file, <code>merged.csv</code>, that all the
+				budget figures are built from.</p>
+			<ol>
+				<li><b>Check the rules file.</b> The mapping file is checked first; a file with errors stops the run
+					before any statement is read.</li>
+				<li><b>Find the statements.</b> Every CSV in the statements folder is read, except the app's own
+					outputs (merged.csv, merged_data.csv). Plaid Sync writes its downloads to the same folder.</li>
+				<li><b>Read each file.</b> The bank profile chosen by the file's name says which columns hold the date,
+					description, amount and category. Each row's date gives its week, month, quarter and year; its
+					chapter comes from the chapter date ranges; and its category comes from your rules (next section).</li>
+				<li><b>Plaid and older statements.</b> When an account has both Plaid downloads and older statement
+					files, the statement rows are used only for dates before Plaid's first day for that account. Later
+					rows are left out and counted as "superseded by Plaid".</li>
+				<li><b>Unknown categories stop the run.</b> If a bank category has no entry in the rules, the run
+					lists every such category at once instead of guessing.</li>
+				<li><b>Duplicates.</b> Rows with the same date, description, amount and source file are kept once
+					(the first).</li>
+				<li><b>Write.</b> merged.csv is written, sorted by year, week and amount, with totals per source file.
+					If an Excel workbook is set, its chosen sheet is replaced with the same rows.</li>
+			</ol>
+			<p><b>Reload from cache</b> skips the steps above and rebuilds every report from the existing merged.csv.
+				<b>Recalculate</b> (<span class="crumb-inline">Budget › Assumptions</span>, and at the top right of
+				the results) does the same after you change an assumption.</p>
+		</section>
+
+		<section class="pv-section" id="wp-rules">
+			<h2>Categories and rules</h2>
+			<p class="crumb">In the app: <b>Budget › Rules › Table editor</b> · <b>Graphic editor</b> ·
+				<b>Find</b> (also under <b>Data › Rules</b>) · <b>Budget › Reports › Uncategorized</b></p>
+			<ul>
+				<li>Each transaction arrives with the bank's (or Plaid's) own category. Your rules are grouped by that
+					bank category; each rule names your Category and Sub-Category and may carry conditions on other
+					columns (description contains or matches a pattern, amount equals, chapter contains…).</li>
+				<li>Within a bank category, rules are tried in order and the <b>first one whose conditions all match</b>
+					decides the category. A rule with no conditions is that bank category's catch-all.</li>
+				<li>Every condition in a rule must match. Amounts compare as numbers (−19.99 and −19.990 are equal);
+					expenses are negative.</li>
+				<li>Transactions that land in an Uncategorized catch-all, or match no rule, are counted in the
+					Uncategorized report and in the confidence rating (below). <b>Add rule…</b> there strips store and
+					reference numbers from the description so the new rule catches every visit, and shows how many
+					transactions it will match before you add it.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-budget">
+			<h2>Calculated budgets</h2>
+			<p class="crumb">In the app: <b>Budget › Budget › Edit budget</b> · <b>Budget › Assumptions › Budget
+				projection timeframe</b> · <b>Budget › Budget › Chapters</b></p>
+			<p>The budget file (budget_projection.yaml) holds a monthly amount for every Category / Sub-Category,
+				separately for Home and for each chapter with a Duration (months a year) above 0. The app calculates
+				it once; after that the file is yours and is read as it is.</p>
+			<div class="formula">
+				<p><b>Timeframe:</b> the last N months counting back from today (N = the projection timeframe,
+					at least 12, default 24), clipped to the dates your data covers. Exclude rows never count.</p>
+				<p><b>Days in each bucket:</b> each chapter gets the calendar days its date ranges cover inside the
+					timeframe; Home gets the rest.</p>
+				<p><b>Calculated monthly amount</b> = the category's spending in that bucket ÷ the bucket's days ×
+					30.437</p>
+				<p class="ex">Example: Groceries at Home, $5,400 over 240 Home days → 5,400 ÷ 240 × 30.437 =
+					<b>$685 a month</b>.</p>
+			</div>
+			<ul>
+				<li>Counting days, not months, means a trip that straddles two months is charged exactly for the days
+					it covers.</li>
+				<li>A chapter with no days inside the timeframe is calculated from its full history and marked
+					<i>full history</i>.</li>
+				<li>Each entry keeps two numbers: <i>calculated</i> (the app's figure) and <i>budget</i> (the one used).
+					Changing a budget marks it <i>edited</i>. <b>Recalculate</b> in the editor refreshes every calculated
+					figure; entries you never edited follow it and edited ones keep your amount. <b>Reset all to
+					calculated</b> clears every edit.</li>
+				<li>Changing the timeframe in <span class="crumb-inline">Budget › Assumptions</span> recalculates the
+					file the same way (edits kept).</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-schedules">
+			<h2>Payment schedules and taxes</h2>
+			<p class="crumb">In the app: <b>Budget › Budget › Edit budget</b> → each line's <b>Paid</b> menu ·
+				<b>Edit budget › Taxes</b></p>
+			<p>Some bills aren't paid monthly. Compared month by month, a quarterly premium would look far over budget
+				in its month and 100% under in the others. A payment schedule makes the app expect the whole payment in
+				its due months and nothing in the others.</p>
+			<ul>
+				<li><b>Quarterly and twice a year:</b> the line keeps a monthly budget; in a due month the whole
+					payment is expected: <span class="mono">monthly × 12 ÷ payments a year</span> ($438 a month,
+					quarterly → $1,314 in each due month).</li>
+				<li><b>Once a year:</b> the yearly amount, all in its due month.</li>
+				<li><b>Any time in the year</b> (travel, gifts, car repairs): the yearly amount is an allowance judged
+					against the year's spending so far, never month by month. The app never sets this itself.</li>
+				<li><b>The same budget in every chapter.</b> A scheduled bill is paid wherever you are, so it gets its
+					average over the whole timeframe in every chapter (yearly lines: yearly ÷ 12 a month). Each
+					chapter's totals count its share of the year, so the shares add up to exactly the yearly amount.</li>
+				<li><b>Timing tolerance:</b> a payment up to 7 days early or late counts for its due month.</li>
+				<li><b>Detection</b> (when the file is created or recalculated): over the last 3 years, a line whose
+					every payment falls in the same months each year, with most due months paid (at least 3 payments, or
+					2 for once a year) and amounts within ±35%, is scheduled quarterly, twice a year or yearly.
+					Anything irregular stays monthly. Lines you change are marked <i>yours</i> and kept.</li>
+				<li><b>Taxes</b> (federal, state, property) have a yearly amount and due months in the budget file.
+					They are compared with your tax payments: Exclude rows with the sub-category Federal Tax, State Tax
+					or Property Tax. Federal and state are due in April unless you change it; property tax is spread over
+					the year until you set its month. The editor shows <i>Paid /yr</i>, what those payments averaged over
+					the timeframe.</li>
+				<li><b>Property tax from assets.</b> Once any asset in <span class="crumb-inline">Retirement › People
+					and income › Assets</span> has a yearly tax, the budget's Property Tax is set to the yearly tax on
+					the assets you hold now, with the payment schedule of the asset with the largest tax.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-summary">
+			<h2>Projected expenses and discretionary</h2>
+			<p class="crumb">In the app: <b>Budget › Results › Summary</b> → Summary &amp; Notes · <b>Budget ›
+				Assumptions › Net Income</b></p>
+			<div class="formula">
+				<p><b>Each bucket's months:</b> a chapter's Duration; Home = 12 − the sum of the chapters'
+					Durations.</p>
+				<p><b>Projected expenses</b> = Σ (each bucket's monthly budget × its months) + taxes + planned future
+					expenses falling in the next 12 months + savings goals counted in projections</p>
+				<p><b>Discretionary</b> = Net Income − projected expenses</p>
+				<p class="ex">Example: Home $5,800 × 10 = $58,000; Winter abroad $4,200 × 2 = $8,400; taxes $9,000;
+					a planned water heater $1,200 → projected <b>$76,600</b> ($6,383 a month). Net income $105,000 →
+					discretionary <b>$28,400</b>.</p>
+			</div>
+			<p>Net Income is a figure you type, or, when <i>Use income from Retirement</i> is ticked, the income
+				arriving now from <span class="crumb-inline">Retirement › People and income › Income</span>.</p>
+		</section>
+
+		<section class="pv-section" id="wp-planned">
+			<h2>Planned future expenses</h2>
+			<p class="crumb">In the app: <b>Budget › Budget › Planned expenses</b> · <b>Investments › Accounts ›
+				Accounts and goals</b> (Count in projections)</p>
+			<ul>
+				<li>Each plan counts the payments that fall between today and a year from now: a one-time cost if its
+					date is inside that year; a monthly, quarterly or yearly one for each payment before its end date.
+					A $400 monthly loan ending in 5 months counts $2,000; a $15,000 roof due in 14 months counts $0 for
+					now.</li>
+				<li>Plans change projected expenses only; Current Month Pace and Budget vs Actual keep comparing what
+					you spend with the budget file.</li>
+				<li><b>Retirement only</b> plans count in the retirement projection in their own year, but not in the
+					budget's projected expenses.</li>
+				<li>A savings goal ticked <i>Count in projections</i> adds its monthly amount (your contribution, or the
+					amount needed to reach the target by its date) from next month to the target date, counting what
+					falls in the next 12 months.</li>
+				<li>When a plan's payments start showing up in your real spending, it is flagged <i>started</i> so it
+					isn't counted twice.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-confidence">
+			<h2>Estimate confidence</h2>
+			<p class="crumb">In the app: <b>Budget › Results › Summary</b> → Budget Period box</p>
+			<p>The rating says how far to trust the projected yearly spending. Every check is turned into <b>dollars a
+				year the projection could be off</b> (its ±/yr), so each counts exactly as much as the money it puts at
+				risk.</p>
+			<div class="formula">
+				<p><b>History</b> (Home and each chapter with planned months): each month with at least 10 days in that
+					bucket gives a monthly rate (spending ÷ days × 30.437).
+					<span class="mono">± = standard deviation of the rates ÷ √(months of data) × months a year planned
+					there</span>. With fewer than two such months, ±50% of the average is assumed.</p>
+				<p><b>Uncategorized:</b> uncategorized spending in the budget period ÷ its months × 12. Also flagged by
+					share: ⚠ from 1% of spending or 2% of transactions, ✗ from 5% of either (✗ caps the rating at
+					Medium).</p>
+				<p><b>Account gaps:</b> for an account averaging at least 4 transactions a month, each empty month
+					(not counting the period's first and last) is worth that account's typical month; total ÷ the
+					period's months × 12.</p>
+				<p><b>Budget file:</b> each category with spending but no budget counts its suggested monthly amount ×
+					12.</p>
+				<p><b>Combined</b> = √(sum of the squares of the parts), the standard way to add independent errors.
+					<span class="mono">± ÷ projected yearly spending</span>: up to 10% <b>High</b>, up to 20%
+					<b>Medium</b>, more <b>Low</b>. Each line: ✓ under 5%, ⚠ 5–10%, ✗ over 10%.</p>
+				<p><b>Caps:</b> newest transaction over 45 days old ⚠, over 90 days ✗ and the rating is at most Medium;
+					the same for budgets calculated more than a year ago or entries that no longer match your data.</p>
+				<p class="ex">Example: Home: 9 months of data varying ±$900, 10 months planned → 900 ÷ 3 × 10 =
+					±$3,000. Winter abroad: 2 months varying ±$1,200, 2 planned → ±$1,697. Account gap ±$500,
+					uncategorized ±$360, missing budget ±$300. √(3,000² + 1,697² + 500² + 360² + 300²) = ±$3,514 on
+					$70,000 = ±5% → <b>High</b>.</p>
+			</div>
+		</section>
+
+		<section class="pv-section" id="wp-pace">
+			<h2>Current Month Pace</h2>
+			<p class="crumb">In the app: <b>Budget › Results › Reports</b> → Current Month Pace</p>
+			<ul>
+				<li><b>The day it is measured on</b> is your newest transaction this month, not the calendar date, so
+					days the bank hasn't sent yet don't look like savings. Share of the month gone = that day ÷ days in
+					the month. With no transactions yet in a new month, last month is shown as finished.</li>
+				<li><b>The month's budget</b> is the budget for where you are on that day (Home, or the chapter whose
+					dates cover it), plus scheduled bills and taxes due this month. Without a budget file each line's
+					budget is its average over the last 12 complete months.</li>
+			</ul>
+			<div class="formula">
+				<p><b>Ordinary line:</b> pace = budget × share gone; projected end of month = spent so far + budget ×
+					share left</p>
+				<p><b>Line with a monthly bill:</b> pace = bill paid + (budget − bill) × share gone; projected = spent +
+					(budget − bill) × share left + the bill if not paid yet</p>
+				<p><b>Quarterly / yearly bills and taxes:</b> in the due month, paid → pace = projected = what was paid;
+					not paid yet → pace $0, projected = the whole payment. Other months: no budget.</p>
+				<p><b>Any time in the year:</b> left out of the month; the row shows the year so far against the yearly
+					budget.</p>
+				<p><b>Over / under pace</b> = spent − pace; <b>% of pace</b> = spent ÷ pace. The ALL SPENDING row sums
+					the lines.</p>
+				<p class="ex">Example: day 3 of 31 (9.7% gone). Groceries, budget $700, spent $120: pace = $68 → $52
+					over (+77%); projected = 120 + 700 × 28/31 = $752.</p>
+			</div>
+			<ul>
+				<li><b>Monthly bills</b> are found automatically: one merchant (the first word of at least 3 letters in
+					the description) paid once a month in at least 4 of the last 6 complete months, every payment within
+					10% of the median. Amount and day are the medians.</li>
+				<li>Bills ticked paid in the Bill Calendar count as spent before the bank sends them.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-bva">
+			<h2>Budget vs Actual and the chapter comparisons</h2>
+			<p class="crumb">In the app: <b>Budget › Results › Reports</b> → Budget vs Actual · Home vs label · Home vs
+				label (by sub-cat)</p>
+			<div class="formula">
+				<p><b>Label-aware month budget</b> (the tick) = Σ (each bucket's monthly lines × its share of the
+					month's days) + quarterly and twice-a-year bills and taxes due that month. A month at home is measured
+					against Home, a month away against that chapter, a mixed month pro rata by days.</p>
+				<p class="ex">Example: a 31-day month with 10 days abroad and a $1,314 quarterly bill due: Home $5,800
+					× 21/31 = $3,929; abroad $4,200 × 10/31 = $1,355; bill $1,314 → tick <b>$6,598</b>.</p>
+				<p><b>ALL SPENDING</b> = everything spent in this year's completed months; its tick = those months'
+					budgets + yearly items due so far (any-time lines' yearly amounts spread 1/12 a month).</p>
+				<p><b>YEARLY ITEMS</b> = spent this year on once-a-year and any-time lines, against their yearly
+					budgets.</p>
+				<p><b>By category</b> = the average of the last 12 complete months for each line, against its budget.</p>
+			</div>
+			<ul>
+				<li>Colours: blue = spent up to the reference, green = room left, yellow / red = over by up to / 25% or
+					more, purple = a scheduled bill paid (pale: due, not paid), grey = no reference.</li>
+				<li><b>Home vs label</b> plots spending in the chapter's months against Home, month by month. <b>By
+					sub-cat</b> shows the 25 sub-categories whose average per month differs most between the chapter and
+					Home.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-reports">
+			<h2>The other spending reports</h2>
+			<p class="crumb">In the app: <b>Budget › Results › Reports</b></p>
+			<ul>
+				<li><b>Cash flow:</b> income = Exclude rows tagged Paycheck, Income, Interest Income or
+					Retirement-Payroll; spending = every other row, refunds counting against it; transfers, card payments
+					and taxes from Exclude rows aren't counted. Net = income − spending; net (savings) rate = net ÷
+					income. <i>Last 12 months</i> means the 12 complete months before this one. In the Flow view,
+					sub-categories under 1% of the total are merged into "Other". With savings goals, a tile compares
+					what they need each month with the period's average net per month.</li>
+				<li><b>YoY cumulative:</b> one line per year, the running total of spending from 1 January to each
+					day.</li>
+				<li><b>Top 15 by year:</b> the 15 sub-categories with the most spending overall, by year. The change
+					column compares with the year before; a year not yet finished is compared with the same months of
+					last year.</li>
+				<li><b>Rolling 12-month:</b> each point is the category's total over the 12 months up to that
+					month.</li>
+				<li><b>Subscriptions:</b> monthly spending on recurring sub-categories (streaming, phone, internet,
+					memberships), one line each.</li>
+				<li><b>Spending explorer:</b> the vendor is worked out from the description by dropping card and
+					payment-processor prefixes, store numbers and places (KROGER #123 CLARKSVILLE TN → Kroger). Top N by
+					dollars or count; the rest is summed as Other. Amount filters compare by size, so refunds count by
+					their size too.</li>
+				<li><b>Anomalies:</b> transactions more than about two standard deviations above their sub-category's
+					usual amount (roughly the top few percent).</li>
+				<li><b>Uncategorized:</b> counts and amounts by bank category and year.</li>
+				<li><b>Bank / account mix:</b> monthly spending stacked by account; a colour that drops to zero is
+					usually a missed download.</li>
+				<li>Every chart point, bar or cell lists the transactions behind it, with a total that matches what you
+					clicked.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-bills">
+			<h2>Bill Calendar</h2>
+			<p class="crumb">In the app: <b>Budget › Results › Bill calendar</b></p>
+			<ul>
+				<li>A <b>recurring bill</b> is any sub-category with spending in at least 3 different months of the last
+					12 (Exclude rows ignored). Its day and amount are the medians of past payments.</li>
+				<li>Lines with a payment schedule appear only in their due months; yearly ones are listed even though
+					they are paid too rarely to be found as recurring.</li>
+				<li>Due this month, Paid and Still due are summed for the month shown. Upcoming &amp; overdue lists
+					bills due in the next two weeks or up to 30 days late; auto-pay bills count as paid unless
+					flagged.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-accounts">
+			<h2>Accounts and savings goals</h2>
+			<p class="crumb">In the app: <b>Investments › Accounts › Accounts and goals</b> · <b>Budget › Results ›
+				Reports</b> → Accounts, Savings goals</p>
+			<ul>
+				<li><b>Balance or Available.</b> Balance is the bank's posted balance (for a card or loan, what you owe
+					on posted charges). Available is what you can use now: for checking and savings the balance less
+					pending items and holds; for a card, the credit left. The one you pick is used for the totals and
+					every goal.</li>
+				<li><b>Totals:</b> Cash (on hand) = checking + savings; Debits = what you owe on cards and loans; Net
+					(available) = what you have − what you owe.</li>
+				<li><b>Past balances.</b> Plaid gives only today's balance, so the app works back (and forward) from a
+					known balance through that account's own transactions to the end of each month. Known balances are
+					those read at each Sync, or ones you enter for accounts that only arrive as statement files; each
+					month uses the nearest one.</li>
+				<li><b>Goal progress:</b> saved so far = the funding accounts' balances × each goal's share of them;
+					needed per month = (target − saved) ÷ months left.</li>
+				<li><b>Your pace</b> = the goal's average growth per month over the last 3 full months.</li>
+				<li><b>Status:</b> On track when, at your pace (or your planned monthly contribution, if you entered
+					one), you reach the target by its date; Behind when up to 3 months late; Off track when later, not
+					growing, or past the date; Reached; Too new to tell until there is a month of history.</li>
+				<li><b>Progress report:</b> the glide path is a straight line from where you started to the target; the
+					dotted line is where you'll be at your current pace.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-income-check">
+			<h2>Income check</h2>
+			<p class="crumb">In the app: the <b>Income</b> badge beside the tabs · <b>Retirement › People and income
+				› Income</b></p>
+			<p>Each deposit must be counted once: as income, or against spending, never both.</p>
+			<ul>
+				<li><b>To fix (red):</b> a figure you typed in Retirement › Income matches deposits of about the same
+					amount that your rules send to a spending category, so the same money would be income and would also
+					lower spending.</li>
+				<li><b>To check (yellow):</b> a rule sends income deposits (pension, Social Security, pay, a distribution)
+					to a spending category, a figure you entered differs from its deposits, or a typed figure could be
+					linked to deposits already excluded.</li>
+				<li>The guard works in memory: deposits identified as income are kept out of spending in the reports even
+					before a rule is changed; merged.csv changes only when your rules do.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-inv-portfolio">
+			<h2>Investments: overview, allocation and holdings</h2>
+			<p class="crumb">In the app: <b>Investments › Portfolio › Overview · Allocation · Holdings</b> ·
+				<b>Investments › Accounts › Settings</b> (targets, drift, fund mixes)</p>
+			<ul>
+				<li><b>Where holdings come from:</b> Plaid's investments data at each Sync; a brokerage positions file
+					when Plaid gives only a balance (quantity, price and cost basis as of the file, value following the
+					latest Plaid balance); or manual accounts you enter with a value and a rough mix.</li>
+				<li><b>Total</b> = the sum of every holding's value. <b>Change this month / year to date</b> = today's
+					total − the total at the end of last month / last year, from the values the app has recorded.</li>
+				<li><b>Asset class.</b> Each holding counts in stocks, bonds, cash, real estate or other by its security
+					type, or by the mix you give a fund (a target-date fund at 55% stocks, 40% bonds, 5% cash, say), so a
+					fund's value is split across classes.</li>
+				<li><b>Allocation:</b> actual % = class value ÷ total; difference = actual % − target % (percentage
+					points); a class is flagged when |difference| is more than your drift setting.</li>
+				<li><b>Mix over time</b> = each class's share at each month end, from the rebuilt history (see
+					<a href="#wp-inv-history">the past</a>).</li>
+				<li><b>Concentration:</b> a single security other than cash above 10% of the total is flagged; funds and
+					cash aren't, since they are already spread.</li>
+				<li><b>Gain</b> = value − cost basis, where the brokerage provides cost basis.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-inv-growth">
+			<h2>Investments: growth and returns</h2>
+			<p class="crumb">In the app: <b>Investments › Portfolio › Growth</b> → 1M · YTD · 3Y · 5Y · All</p>
+			<p>Growth compares what the portfolio is worth with what was there at the start plus everything put in
+				since. The gap is what the market added or took away.</p>
+			<div class="formula">
+				<p><b>Month-end values</b> come from, in this order: your statements (each month's ending value and money
+					in or out as the institution reported them), then the balances recorded at each Sync, or the months
+					rebuilt from prices when that run is longer.</p>
+				<p><b>Money in or out</b> (net flow) = deposits, contributions and rollovers in − withdrawals out, from
+					the account activity (or the statement's own figure). A bond, T-bill or CD maturing, or a cash merger,
+					hands a security back for cash inside the account; Fidelity reports it as a "deposit", but it is
+					not counted as money put in.</p>
+				<p><b>Put in (net)</b> line = the starting value + the running sum of net flows.</p>
+				<p><b>Portfolio return (time-weighted)</b>, monthly Modified Dietz, linked:
+					<span class="mono">rₘ = (V<sub>end</sub> − V<sub>start</sub> − F) ÷ (V<sub>start</sub> + ½F)</span>;
+					<span class="mono">TWR = Π(1 + rₘ) − 1</span>. Over a year or more it is annualised:
+					(1 + TWR)<sup>12 ÷ months</sup> − 1.</p>
+				<p><b>Your return (money-weighted)</b> is the internal rate of return (XIRR): the yearly rate that makes the
+					starting value plus each month's net flow (dated at month end, or today for the current month) grow
+					into the ending value. Found by bisection. Under a year it is reported for the period, the yearly rate
+					compounded over the days actually covered.</p>
+				<p><b>Ranges:</b> each starts from the value at the end of the month before the range: 1M = last month
+					end; YTD = last December; 3Y and 5Y = 36 and 60 months back; All = the first month. A range longer than
+					the history starts at the first month there is, and says so.</p>
+			</div>
+			<p>The two returns differ when money moves: money added just before a rise lifts your (money-weighted)
+				return; the time-weighted one ignores the timing, so it is the figure to compare with a fund or an index.
+				Returns are hidden when an account's deposits and withdrawals aren't known, rather than counting them as
+				market gains or losses.</p>
+		</section>
+
+		<section class="pv-section" id="wp-inv-history">
+			<h2>Investments: the past, from statements and prices</h2>
+			<p class="crumb">In the app: <b>Investments › Accounts › Settings › Statements</b> · <b>Settings ›
+				Price history</b> · <b>Growth</b> and <b>Allocation</b> → Include estimated months</p>
+			<h3>Statements</h3>
+			<ul>
+				<li>A statement gives, per account and month, the beginning value, the change in investment value and the
+					ending value. Money in or out = ending − beginning − change in investment value. Accounts are matched
+					to your linked ones by their last four digits.</li>
+				<li><b>Which months Growth uses:</b> the longest run of consecutive months, ending at the latest, with no
+					account missing. An account is missing from a month between its first and last statement; before its
+					first if that statement starts with money in it (it was open); after its last if it still held money.
+					An account opened or closed along the way doesn't break the run. The month before the first statement
+					takes that statement's beginning value.</li>
+			</ul>
+			<h3>Rebuilt from prices</h3>
+			<ul>
+				<li><b>What you held</b> at each past month end = today's quantity − every later purchase, sale and
+					reinvestment (up to 36 months back, as far as activity goes).</li>
+				<li><b>What it was worth</b> = quantity × that month's price × the quote unit (1 for shares and funds; bonds
+					and CDs are quoted per 100 of face value, so 0.01; options at today's value). Prices come from your own
+					trades (buys and sells only), today's price, and price files you import (the last close of each month,
+					within 10 days of month end; a plain close, not an adjusted one, since reinvested dividends already show
+					as more shares).</li>
+				<li><b>Each month is marked:</b> <i>measured</i> (every price from that month); <i>estimated</i> (some prices
+					drawn on a straight line between two known ones, or holdings worth under 5% of the month standing in at
+					their nearest known price); <i>incomplete</i> (a bigger part had no price); <i>check</i> (more than 5%
+					from a balance the app recorded that month, or quantities below zero worth more than 5%).</li>
+				<li>Cash and money-market funds count at today's value; manual accounts at their recorded value.</li>
+				<li>Incomplete and check months are never drawn or used for returns; they stay in the CSV with the tickers
+					that had no price.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-inv-cash">
+			<h2>Investments: income, fees and contributions</h2>
+			<p class="crumb">In the app: <b>Investments › Cash › Income and fees · Contributions</b></p>
+			<ul>
+				<li><b>Income and fees:</b> dividends, interest and fees from the account activity, summed by month and
+					year. A fund's expense ratio is taken inside its price, so it doesn't appear.</li>
+				<li><b>Contributions</b> = this year's contribution transactions per person and account group, against
+					the IRS limits for the year: 401(k)-type plans share one limit, traditional and Roth IRAs another, each
+					HSA its own (self-only or family). Catch-up amounts apply by age (50+, and 60–63 for 401(k) plans;
+					55+ for HSAs) from the birth years in the plan. 2026: 401(k) $24,500 (+$8,000 at 50+, or $11,250 at
+					60–63); IRA $7,500 (+$1,100 at 50+); HSA $4,400 / $8,750 (+$1,000 at 55+).</li>
+				<li>Transfers between your own accounts, rollovers and maturities aren't contributions. Plaid can't tell
+					your 401(k) money from your employer's, so a 401(k) total may include the employer's share.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-ret-inputs">
+			<h2>Retirement: what goes in</h2>
+			<p class="crumb">In the app: <b>Retirement › Projection</b> · <b>Retirement › People and income ›
+				Household · Income · Assets</b> · <b>Retirement › Assumptions › Markets · Planned expenses</b> ·
+				<b>Retirement › Taxes › Tax setup</b></p>
+			<ul>
+				<li><b>Years:</b> from this year to the last person's plan-to age. The current year counts only its
+					remaining months.</li>
+				<li><b>Spending</b> (today's dollars): the budget's yearly total (Home plus each chapter for its months a
+					year), plus property tax (from your assets when they carry it), plus the budget's federal and state tax
+					lines only when taxes are set to come from the budget. Or, with <i>Spend my Net Income</i> ticked, your
+					Net Income (take-home, so no tax is added). After the first death spending drops to the survivor share
+					(30–100%).</li>
+				<li><b>Planned expenses</b> fall in their own years (triangles on the chart). Unticking one in the
+					projection removes it from the projection only.</li>
+				<li><b>Balances by tax type:</b> taxable, tax-deferred (IRA, 401(k)), tax-free (Roth) and HSA, from your
+					investment accounts; any account can be left out.</li>
+				<li><b>Mix:</b> your accounts' current stocks / bonds / cash mix (real estate counts as stocks;
+					holdings that can't be classified are spread like the rest, or 60/40 when nothing is classified), or
+					your target allocation.</li>
+				<li><b>Distributions</b> you take from your own savings are not income in the projection: the engine draws
+					what is needed from the balances itself.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-ret-income">
+			<h2>Retirement: Social Security, pensions and survivors</h2>
+			<p class="crumb">In the app: <b>Retirement › People and income › Income</b></p>
+			<ul>
+				<li><b>Which figure is used:</b> your own (from your SSA statement or pension letter) always wins; else
+					deposits found in your budget (Social Security by the Treasury's wording; a pension by its wording and a
+					steady monthly rhythm); else, for Social Security not yet claimed, an estimate.</li>
+				<li><b>The estimate:</b> SSA's benefit formula: the primary insurance amount (PIA) from average indexed
+					monthly earnings and the year's bend points, using pay found in your budget.</li>
+				<li><b>Claiming age:</b> claiming before full retirement age reduces the PIA by 5/9 of 1% a month for the
+					first 36 months and 5/12 of 1% a month beyond; delaying adds 8% a year up to 70. Full retirement age
+					follows SSA's table by birth year. A figure you enter is used as entered for the claim age you give.</li>
+				<li><b>Spouses:</b> while both are alive each gets the larger of their own benefit and the spousal benefit.
+					After a death the survivor keeps the larger of their own and the one their spouse was receiving (or the
+					spouse's full benefit if not yet claimed), reduced if taken before full retirement age.</li>
+				<li><b>Pensions</b> continue at their survivor percentage (a joint-and-survivor election) or stop; they rise
+					with inflation only when you say they have a cost-of-living raise. Social Security always rises with
+					inflation.</li>
+				<li><b>Paychecks</b> stop at their owner's retirement date (the plan works by month).</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-ret-markets">
+			<h2>Retirement: markets and the 10,000 paths</h2>
+			<p class="crumb">In the app: <b>Retirement › Assumptions › Markets</b> · <b>Retirement › Projection</b>
+				→ Historical / Cautious</p>
+			<p>The projection runs 10,000 possible market paths. On each path, every year draws its own stock, bond and
+				cash returns and inflation. The same fixed random seed is used every time, so the same inputs always give
+				the same answer, and a change you make shows its own effect rather than new noise.</p>
+			<table class="wp-tbl">
+				<thead><tr><th></th><th>Historical mean</th><th>Volatility</th><th>Cautious mean</th></tr></thead>
+				<tbody>
+					<tr><td>Stocks (S&amp;P 500 with dividends)</td><td>11.86%</td><td>19.4%</td><td>7.78% (5.9% compounded)</td></tr>
+					<tr><td>Bonds (10-year Treasury)</td><td>4.82%</td><td>7.9%</td><td>5.11% (4.8% compounded)</td></tr>
+					<tr><td>Cash (3-month Treasury bills)</td><td>3.42%</td><td>3.04%</td><td>3.35% (3.3% compounded)</td></tr>
+					<tr><td>Inflation (CPI-U)</td><td>3.09%</td><td>3.73%</td><td>same as historical</td></tr>
+				</tbody>
+			</table>
+			<ul>
+				<li><b>Historical</b> values are the 1928–2025 arithmetic averages and standard deviations of yearly
+					returns. <b>Cautious</b> uses Schwab Asset Management's 2026 ten-year forecasts, published as compounded
+					rates and turned into the yearly averages the engine draws from (compounded + volatility² ÷ 2). Only the
+					expected returns change; volatility, inflation and correlations stay historical. Any figure you type in
+					Markets wins.</li>
+				<li><b>The draw:</b> each year's (1 + return) for every class and (1 + inflation) is log-normal with the
+					stated mean and volatility (σ² = ln(1 + vol² ÷ (1 + mean)²); μ = ln(1 + mean) − σ² ÷ 2), and the four are
+					correlated as they were historically (stocks/bonds 0.02, bonds/cash 0.28, cash/inflation 0.42, the rest
+					near zero).</li>
+				<li><b>Portfolio return</b> for a year = the mix-weighted average of the three class returns, the mix held
+					constant (rebalanced each year).</li>
+				<li>No year-by-year market data ships with the app, only these averages (the bad timing test below uses
+					a few actual historical years).</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-ret-engine">
+			<h2>Retirement: one year on one path</h2>
+			<p class="crumb">In the app: <b>Retirement › Projection</b> → click a year on the cash flow chart for its
+				breakdown</p>
+			<ol>
+				<li>Contributions go into their accounts.</li>
+				<li>Income (Social Security, pensions, pay, other income) pays the year's spending first; a surplus is saved
+					to the taxable account.</li>
+				<li>Required minimum distributions are taken from each owner's IRAs and 401(k)s; what isn't needed is
+					reinvested in the taxable account after tax.</li>
+				<li>The rest of the spending, planned expenses and the tax due is withdrawn: <b>taxable first, then
+					tax-deferred, then tax-free, then the HSA</b>. Withdrawals cover the tax they themselves cause.</li>
+				<li>Every account grows by the path's portfolio return for the year:
+					<span class="mono">B<sub>t+1</sub> = (B<sub>t</sub> + contributions + income − spending − tax) × (1 +
+					r<sub>t</sub>)</span>.</li>
+			</ol>
+			<p>A path <b>fails</b> in the first year its spending can't be met, and stays at zero after that. Spending and
+				income rise with each path's own inflation.</p>
+		</section>
+
+		<section class="pv-section" id="wp-ret-tax">
+			<h2>Retirement: federal tax and RMDs</h2>
+			<p class="crumb">In the app: <b>Retirement › Taxes › Tax setup</b> → how taxes are counted, state rate,
+				gains share · <b>Retirement › Projection</b> → Taxes card</p>
+			<p>Taxes are counted once, one of three ways: the <b>federal tax estimate</b> (default), the budget's tax lines
+				added to spending, or a flat rate on IRA and 401(k) withdrawals.</p>
+			<div class="formula">
+				<p><b>1. Taxable Social Security</b> by IRS Publication 915: provisional income (other income, tax-exempt
+					interest and half the benefits) against the thresholds set in law (not inflated).</p>
+				<p><b>2. AGI</b> = pensions, pay, IRA and 401(k) withdrawals, interest and non-qualified dividends + taxable
+					Social Security + qualified dividends and long-term gains. The gains share of taxable-account
+					withdrawals comes from your cost basis (25% when unknown).</p>
+				<p><b>3. Deductions:</b> the standard deduction for the filing status, plus the extra amount for each
+					person 65 or older, plus the 2025–2028 senior deduction ($6,000 a person, reduced by 6% of AGI over
+					$75,000 single / $150,000 joint); or your itemized deduction when larger (from your last return).</p>
+				<p><b>4. Tax:</b> ordinary income through the brackets; qualified dividends and long-term gains stacked on
+					top at 0% / 15% / 20%; plus the 3.8% net investment income tax above $200,000 / $250,000. A capital loss
+					carried over offsets gains first, then up to $3,000 of other income a year.</p>
+				<p><b>Later years:</b> the 2026 tables with brackets, deductions and capital-gains thresholds raised by the
+					path's inflation; Social Security and net investment income thresholds stay as set in law; the senior
+					deduction ends after 2028. Joint filing while both are alive, single after.</p>
+				<p><b>State tax:</b> a flat rate you set (0 for a state with no income tax).</p>
+				<p><b>RMD</b> = last year-end balance ÷ the IRS Uniform Lifetime Table period for the owner's age, from age
+					73 (75 if born 1960 or later), each owner's accounts by their own age.</p>
+			</div>
+		</section>
+
+		<section class="pv-section" id="wp-ret-results">
+			<h2>Retirement: the results</h2>
+			<p class="crumb">In the app: <b>Retirement › Projection</b> → tiles, balance chart, cash flow chart, View</p>
+			<ul>
+				<li><b>Chance the money lasts</b> = the share of the 10,000 paths that pay every year's spending to the end;
+					also shown at 5, 10, 20 and 30 years.</li>
+				<li><b>Middle outcome</b> = the median ending balance. <b>Likely range</b> = the 25th to 75th percentile
+					(the middle half of the paths); <b>Wide range</b> adds the 10th to 90th.</li>
+				<li><b>Sustainable spending</b> = the largest multiple of your planned spending that keeps the chance the
+					money lasts at or above your goal (90% unless you change it), found by bisection on the same paths, shown
+					as the first year's spending in today's dollars.</li>
+				<li><b>Cash flow by year</b> follows one path: <i>typical</i> (the real path whose ending balance is the
+					median, so its money in and out add up) or <i>smooth</i> (average returns and inflation every year, so
+					rules such as RMDs rising with age show on their own).</li>
+				<li><b>Today's dollars:</b> each path's amounts divided by that path's own cumulative inflation.</li>
+				<li><b>Average tax rate</b> over the plan and the <b>top federal bracket</b> next year are read from the same
+					run.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-ret-tests">
+			<h2>Retirement: spending levels, bad timing and scenarios</h2>
+			<p class="crumb">In the app: <b>Retirement › Projection</b> → How much can you spend? · Bad timing test ·
+				Scenarios</p>
+			<ul>
+				<li><b>How much can you spend?</b> runs the same paths at 40% to 200% of your planned spending in 10% steps
+					and plots the chance the money lasts at each. The slider (75–99%) reads the spending that keeps that
+					chance.</li>
+				<li><b>Bad timing test:</b> each row forces an actual bad stretch onto every path from next year, using
+					those years' real stock, bond and cash returns, then lets markets run as usual. 2000–2002: stocks −9.0%,
+					−11.9%, −22.0%. 2008: stocks −36.6%, bonds +20.1%. 1973–1974: stocks −14.3%, −25.9%. Inflation is left
+					to each path. Its middle outcome is in the same dollars as the chart.</li>
+				<li><b>Scenarios</b> (up to three) change markets (Historical or Cautious), yearly spending, the share in
+					stocks, or each person's Social Security claiming age (the benefit resized by SSA's rules). Each runs on
+					the same random paths as your plan, so any difference is the change itself.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-roth">
+			<h2>Roth conversions</h2>
+			<p class="crumb">In the app: <b>Retirement › Taxes › Roth conversions</b></p>
+			<ul>
+				<li><b>Strategies:</b> none, or each year from next year until RMDs start, convert just enough IRA money to
+					fill taxable income up to the top of the 12%, 22% or 24% federal bracket. The conversion is taxed as
+					ordinary income that year, paid from savings (taxable first).</li>
+				<li><b>Best</b> = the strategy that leaves the most after tax at the end of the plan without lowering the
+					chance the money lasts. Money still in an IRA at the end counts at 78% (the 22% tax due when it comes
+					out).</li>
+				<li><b>Medicare surcharge (IRMAA)</b> years are flagged: income above the first threshold ($218,000 joint,
+					$109,000 single, 2026) while someone is 65 or older; premiums rise two years later.</li>
+				<li><i>Use in my plan</i> makes the projection convert that way.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-1040">
+			<h2>Your last tax return</h2>
+			<p class="crumb">In the app: <b>Retirement › Taxes › Tax setup</b> → Your last tax return · Read from a
+				PDF…</p>
+			<ul>
+				<li><b>The check</b> recomputes that year's federal tax with the same tax model from the return's own income
+					and shows it next to line 16. Only the long-term part of a capital gain gets the lower rates: the smaller
+					of Schedule D lines 15 and 16, as the IRS worksheet does (all of line 7 without Schedule D).
+					Unrecaptured section 1250 gain (line 19) and collectibles gain (line 18) are capped at 25% and 28%.
+					Tax-exempt interest (line 2a) counts toward taxable Social Security; the qualified business income
+					deduction (line 13) and other Schedule 1-A deductions lower taxable income.</li>
+				<li><b>Itemizing:</b> when line 12 is more than the standard deduction, the projection uses your itemized
+					amount in years with the same filing status.</li>
+				<li><b>Capital loss carryover:</b> when Schedule D line 16 is a loss bigger than the $3,000 deducted on line
+					7, the rest carries forward (a $8,531 loss: $3,000 deducted, $5,531 carried). The projection uses it from
+					the year after the return: against taxable-account gains first, then up to $3,000 of other income a year.
+					The $3,000 limit isn't raised with prices.</li>
+				<li><b>Reading a PDF:</b> the app finds the 1040's own pages and Schedule D within a full client copy, and
+					reads each amount beside its line number. The file is read in memory and not kept; only line amounts are
+					returned.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-snapshots">
+			<h2>Downloads, snapshots and privacy</h2>
+			<p class="crumb">In the app: the <b>download icon</b> on every report and table · <b>Snapshot</b> and
+				<b>Print</b> (top right)</p>
+			<ul>
+				<li><b>Downloads</b> are CSV files in ~/Chapters Budget/Exports, readable only by you: the figures, the
+					inputs, the rows behind them and what each column means.</li>
+				<li><b>Snapshots</b> are single HTML files with the same charts. Without transaction details they hold totals
+					only; the Retirement report then shows chances, percentages of today's savings and percentages of each
+					year's spending instead of dollar amounts.</li>
+				<li><b>What the app keeps</b> from statements and returns it reads: only the amounts it needs and the last
+					four digits of account numbers. Everything stays on your computer; see the
+					<a href="/products/budget#pv-sec-privacy">privacy statement</a>.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-sources">
+			<h2>Sources</h2>
+			<ul class="wp-src">
+				<li>Market history 1928–2025: Aswath Damodaran, <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html" target="_blank" rel="noopener">Historical Returns on Stocks, Bonds and Bills</a>, NYU Stern.</li>
+				<li>Inflation: Federal Reserve Bank of Minneapolis, <a href="https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-" target="_blank" rel="noopener">Consumer Price Index, 1913–</a> (BLS CPI-U).</li>
+				<li>Cautious markets: Schwab Asset Management, 2026 Long-Term Capital Market Expectations (10-year, as of 31
+					October 2025).</li>
+				<li>Federal tax: IRS 2026 tax brackets, standard deductions and capital-gains thresholds; IRS Publication 915
+					(Social Security); the 2025–2028 senior deduction; IRS Uniform Lifetime Table (RMDs).</li>
+				<li>Contribution limits: <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" target="_blank" rel="noopener">IRS, 2026 limits</a>.</li>
+				<li>Social Security: SSA benefit formula (bend points), full retirement age by birth year, early and delayed
+					claiming adjustments.</li>
+			</ul>
+			<p class="wp-note">Questions or a figure that doesn't add up? Email
+				<a href="mailto:locationbudget@mba-labs.com">locationbudget@mba-labs.com</a> with the CSV from the figure's
+				download icon (remove anything personal first).</p>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.wp { max-width: 960px; }
+	.wp .pv-section { scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
+	.wp h3 { font-size: 16px; margin: 18px 0 6px; color: #fff; }
+	.wp p, .wp li { line-height: 1.6; }
+	.wp ol { margin: 10px 0 0; padding-left: 22px; }
+	.wp ol li, .wp ul li { margin: 4px 0; color: #d5d8ee; font-size: 15px; }
+	.wp a { color: #8fb4ff; }
+	.wp code, .wp .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+	.crumb { background: rgba(143, 180, 255, 0.08); border-left: 3px solid #8fb4ff; border-radius: 6px; padding: 8px 12px;
+		font-size: 14px !important; color: #c9d3f2 !important; margin: 0 0 14px; }
+	.crumb b { color: #fff; font-weight: 600; }
+	.crumb-inline { background: rgba(143, 180, 255, 0.10); border-radius: 4px; padding: 1px 6px; font-size: 14px; color: #fff; white-space: nowrap; }
+	.formula { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;
+		padding: 12px 16px; margin: 12px 0; }
+	.formula p { margin: 6px 0; }
+	.formula .ex { color: #b9c1dd !important; font-size: 14px !important; border-top: 1px dashed rgba(255, 255, 255, 0.12); padding-top: 8px; }
+	.wp-note { color: #b9c1dd !important; font-size: 14px !important; }
+	.wp-toc ol { columns: 2; column-gap: 32px; }
+	.wp-toc li { break-inside: avoid; }
+	.wp-tbl { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 14px; }
+	.wp-tbl th, .wp-tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: #d5d8ee; }
+	.wp-tbl th { color: #9aa3c0; font-weight: 600; }
+	@media (max-width: 700px) { .wp-toc ol { columns: 1; } .crumb-inline { white-space: normal; } }
+	@media print {
+		.wp .back-link { display: none; }
+		.wp .pv-section { break-inside: avoid-page; }
+	}
+</style>

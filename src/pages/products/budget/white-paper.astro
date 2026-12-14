@@ -245,7 +245,12 @@ const toc = [
 					falls in the next 12 months.</li>
 				<li>When a plan's payments start showing up in your real spending, it is flagged <i>started</i> so it
 					isn't counted twice.</li>
-			</ul>
+				<li><b>Loan calculator</b> (Planned expenses › Loan calculator…): monthly rate <i>r</i> = annual rate ÷ 12;
+					with a term of <i>n</i> months, payment = <i>B</i>·<i>r</i> ÷ (1 − (1 + <i>r</i>)<sup>−<i>n</i></sup>)
+					(<i>B</i> ÷ <i>n</i> with no interest), rounded to the cent; with a payment instead, the months run until
+					the balance is paid. Interest is worked out each month on what's owed, rounded to the cent, and the last
+					payment takes what's left. It is added as a monthly planned expense from the first payment to the last.</li>
+				</ul>
 		</section>
 
 		<section class="pv-section" id="wp-confidence">
@@ -566,15 +571,9 @@ const toc = [
 					Net Income (take-home, so no tax is added). After the first death spending drops to the survivor share
 					(30–100%).</li>
 				<li><b>Spending in retirement</b> (Retirement › People and income › Household) changes that figure year by
-					year: spending in year <i>t</i> = (spending × survivor share − costs that have ended) × age factor +
-					health change.
+					year: spending in year <i>t</i> = spending × survivor share × age factor + health change. (A cost with
+					an end, such as a loan, is a planned expense with an end date.)
 					<ul>
-						<li><i>Costs that end:</i> a budget line's yearly budget (Home and each chapter for their months)
-							is left out for every month after its end month. For a loan, the end month is the month of
-							the last payment: <i>n</i> = −ln(1 − <i>r</i>·<i>B</i>/<i>P</i>) ÷ ln(1 + <i>r</i>) payments,
-							rounded up, for balance <i>B</i>, monthly rate <i>r</i> = annual rate ÷ 12 and payment
-							<i>P</i> (with no interest, <i>B</i>/<i>P</i>); a payment that doesn't cover <i>r</i>·<i>B</i>
-							is refused. Only while spending comes from the budget.</li>
 						<li><i>Spending as you age:</i> age factor = (1 − <i>p</i>)<sup><i>k</i></sup>, where <i>p</i> is
 							the yearly fall (1% by default) and <i>k</i> = the older living person's age − the start age
 							(70), between 0 and end age − start age (85 − 70); 0.99<sup>15</sup> ≈ 86%.</li>

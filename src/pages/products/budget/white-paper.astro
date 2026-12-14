@@ -366,7 +366,10 @@ const toc = [
 					one month explains most of it; any other change is <i>lasting</i>. Only a lasting change calls for a
 					new budget. The small line is the rolling 12-month total over the last 36 months; budget for a year
 					= the category's monthly budget lines × 12, and <i>vs budget</i> = last 12 months − that. The
-					sub-categories behind a change are worked out the same way.</li>
+					sub-categories behind a change are worked out the same way. <i>Use as budget</i> proposes, for each
+					of the category's lines in Home and each chapter, the calculated budget over the last 12 complete
+					months (the same per-chapter calculation as Recalculate: spending ÷ days in the window ×
+					30.437); the lines you tick become your budgets.</li>
 				<li><b>Subscriptions:</b> one bar per recognised subscription or recurring sub-category (streaming,
 					phone, internet, insurance, memberships). Total = its spending (net of refunds) in the months of the
 					period; average per month = total ÷ the period's months: 1 for This month or Last month, 6 for Last
@@ -562,6 +565,25 @@ const toc = [
 					lines only when taxes are set to come from the budget. Or, with <i>Spend my Net Income</i> ticked, your
 					Net Income (take-home, so no tax is added). After the first death spending drops to the survivor share
 					(30–100%).</li>
+				<li><b>Spending in retirement</b> (Retirement › People and income › Household) changes that figure year by
+					year: spending in year <i>t</i> = (spending × survivor share − costs that have ended) × age factor +
+					health change.
+					<ul>
+						<li><i>Costs that end:</i> a budget line's yearly budget (Home and each chapter for their months)
+							is left out for every month after its end month. For a loan, the end month is the month of
+							the last payment: <i>n</i> = −ln(1 − <i>r</i>·<i>B</i>/<i>P</i>) ÷ ln(1 + <i>r</i>) payments,
+							rounded up, for balance <i>B</i>, monthly rate <i>r</i> = annual rate ÷ 12 and payment
+							<i>P</i> (with no interest, <i>B</i>/<i>P</i>); a payment that doesn't cover <i>r</i>·<i>B</i>
+							is refused. Only while spending comes from the budget.</li>
+						<li><i>Spending as you age:</i> age factor = (1 − <i>p</i>)<sup><i>k</i></sup>, where <i>p</i> is
+							the yearly fall (1% by default) and <i>k</i> = the older living person's age − the start age
+							(70), between 0 and end age − start age (85 − 70); 0.99<sup>15</sup> ≈ 86%.</li>
+						<li><i>Health at 65:</i> for each person under 65 today, from the year they turn 65 (half that
+							year, as only birth years are known): + their Medicare cost (default $202.90 a month, the 2026
+							Part B standard premium) − their share of today's premium (premium ÷ the people it covers),
+							both × (1 + <i>g</i>)<sup><i>t</i></sup> when health costs rise <i>g</i> a year faster than
+							prices. People already 65 are unchanged (the budget holds their costs).</li>
+					</ul></li>
 				<li><b>Planned expenses</b> fall in their own years (triangles on the chart). Unticking one in the
 					projection removes it from the projection only.</li>
 				<li><b>Balances by tax type:</b> taxable, tax-deferred (IRA, 401(k)), tax-free (Roth) and HSA, from your

@@ -245,11 +245,18 @@ const toc = [
 					falls in the next 12 months.</li>
 				<li>When a plan's payments start showing up in your real spending, it is flagged <i>started</i> so it
 					isn't counted twice.</li>
-				<li><b>Loan calculator</b> (Planned expenses › Loan calculator…): monthly rate <i>r</i> = annual rate ÷ 12;
-					with a term of <i>n</i> months, payment = <i>B</i>·<i>r</i> ÷ (1 − (1 + <i>r</i>)<sup>−<i>n</i></sup>)
-					(<i>B</i> ÷ <i>n</i> with no interest), rounded to the cent; with a payment instead, the months run until
-					the balance is paid. Interest is worked out each month on what's owed, rounded to the cent, and the last
-					payment takes what's left. It is added as a monthly planned expense from the first payment to the last.</li>
+				<li><b>Loan calculator</b> (Planned expenses › Loan calculator…): the same amortization for a car, a
+					home or any fixed-rate loan. Monthly rate <i>r</i> = annual rate ÷ 12; with a term of <i>n</i> months,
+					payment = <i>B</i>·<i>r</i> ÷ (1 − (1 + <i>r</i>)<sup>−<i>n</i></sup>) (<i>B</i> ÷ <i>n</i> with no
+					interest), rounded to the cent; with a payment instead, the months run until the balance is paid.
+					Interest is worked out each month on what's owed, rounded to the cent, and the last payment takes what's
+					left. <i>Car:</i> <i>B</i> = price − down payment − trade-in + sales tax × (price − trade-in) + fees
+					financed. <i>Home:</i> <i>B</i> = price − down payment; under 20% down, PMI = PMI rate × <i>B</i> ÷ 12 a
+					month while the balance is above 78% of the price; extra principal is added to each payment, and the
+					months and interest it saves are the difference from the schedule without it. Escrow (property tax,
+					insurance) isn't added: it is counted from Retirement › Assets and the budget. The payment (with any
+					extra) is added as a monthly planned expense to the last payment, and PMI as a second one until it
+					stops.</li>
 				</ul>
 		</section>
 

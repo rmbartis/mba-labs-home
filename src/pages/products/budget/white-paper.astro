@@ -67,7 +67,9 @@ const toc = [
 				and <b>Data</b>. Each tab has a ribbon of buttons in labelled groups. A path such as
 				<span class="crumb-inline">Budget › Budget › Edit budget › Taxes</span> means: the Budget tab, the
 				Budget group on its ribbon, the Edit budget button, then the Taxes card inside it. The app's own
-				Help (top right, beside Ask) covers how to use each screen; this paper covers the arithmetic.</p>
+				Help (top right, beside Ask, and the <b>Help</b> link on every panel's heading, which opens it at that
+				panel) covers how to use each screen, and the Training guide (Appearance › Enable Training Guide) shows
+				each one on a sample household; this paper covers the arithmetic.</p>
 			<p><b>Checking a figure.</b> Every report, table and chart in the app has a download icon at its
 				top right. It writes a CSV with the figures shown, the inputs they were worked out from, the rows
 				behind them and what each column means.</p>
@@ -312,8 +314,8 @@ const toc = [
 
 		<section class="pv-section" id="wp-bva">
 			<h2>Budget vs Actual and the chapter comparisons</h2>
-			<p class="crumb">In the app: <b>Budget › Results › Reports</b> → Budget vs Actual · Home vs label · Home vs
-				label (by sub-cat)</p>
+			<p class="crumb">In the app: <b>Budget › Results › Reports</b> → Budget vs Actual · Home vs <i>chapter</i> · Home vs
+				<i>chapter</i> (by sub-cat)</p>
 			<div class="formula">
 				<p><b>Label-aware month budget</b> (the tick) = Σ (each bucket's monthly lines × its share of the
 					month's days) + quarterly and twice-a-year bills and taxes due that month. A month at home is measured
@@ -329,7 +331,7 @@ const toc = [
 			<ul>
 				<li>Colours: blue = spent up to the reference, green = room left, yellow / red = over by up to / 25% or
 					more, purple = a scheduled bill paid (pale: due, not paid), grey = no reference.</li>
-				<li><b>Home vs label</b> plots spending in the chapter's months against Home, month by month. <b>By
+				<li><b>Home vs <i>chapter</i></b> (one pair per chapter, named after it) plots spending in the chapter's months against Home, month by month. <b>By
 					sub-cat</b> shows the 25 sub-categories whose average per month differs most between the chapter and
 					Home.</li>
 			</ul>
@@ -345,15 +347,32 @@ const toc = [
 					income. <i>Last 12 months</i> means the 12 complete months before this one. In the Flow view,
 					sub-categories under 1% of the total are merged into "Other". With savings goals, a tile compares
 					what they need each month with the period's average net per month.</li>
-				<li><b>YoY cumulative:</b> one line per year, the running total of spending from 1 January to each
-					day.</li>
+				<li><b>This year's pace:</b> spending from 1 January to your newest transaction this year (day
+					<i>d</i> of the year), against the same days last year and against the budget. Budget for the year =
+					the budget file's monthly lines × 12 (taxes left out, as they are from spending); budget to date =
+					budget for the year × <i>d</i> ÷ days in the year (365 or 366); year-end forecast = spent so far +
+					budget for the year × (days left ÷ days in the year), i.e. at budget from here. The chart draws each
+					year's running total by day and the budget as a straight line. <i>Where the difference comes from</i>
+					is each category's (and sub-category's) spending to day <i>d</i> this year minus the same days last
+					year, largest first.</li>
 				<li><b>Top 15 by year:</b> the 15 sub-categories with the most spending overall, by year. The change
 					column compares with the year before; a year not yet finished is compared with the same months of
 					last year.</li>
-				<li><b>Rolling 12-month:</b> each point is the category's total over the 12 months up to that
-					month.</li>
-				<li><b>Subscriptions:</b> monthly spending on recurring sub-categories (streaming, phone, internet,
-					memberships), one line each.</li>
+				<li><b>What's growing:</b> each category's spending over the last 12 complete months against the 12
+					months before; change = last 12 − the 12 before, % = change ÷ the 12 before. A change smaller than
+					$50 or 5% of the earlier year is <i>little change</i>. Otherwise it is a <i>one-off</i> when the
+					largest single month in the window that rose (the last 12 for an increase, the 12 before for a
+					decrease) is at least twice that window's median month and exceeds it by 60% or more of the change —
+					one month explains most of it; any other change is <i>lasting</i>. Only a lasting change calls for a
+					new budget. The small line is the rolling 12-month total over the last 36 months; budget for a year
+					= the category's monthly budget lines × 12, and <i>vs budget</i> = last 12 months − that. The
+					sub-categories behind a change are worked out the same way.</li>
+				<li><b>Subscriptions:</b> one bar per recognised subscription or recurring sub-category (streaming,
+					phone, internet, insurance, memberships). Total = its spending (net of refunds) in the months of the
+					period; average per month = total ÷ the period's months: 1 for This month or Last month, 6 for Last
+					6 months (the six complete months before this one), the months so far for Year to date and All, and
+					12 for This year and Last year (so This year's average spreads the year so far over 12). Months paid
+					= the period's months with a charge.</li>
 				<li><b>Spending explorer:</b> the vendor is worked out from the description by dropping card and
 					payment-processor prefixes, store numbers and places (KROGER #123 CLARKSVILLE TN → Kroger). Top N by
 					dollars or count; the rest is summed as Other. Amount filters compare by size, so refunds count by
@@ -737,13 +756,30 @@ const toc = [
 		<section class="pv-section" id="wp-snapshots">
 			<h2>Downloads, snapshots and privacy</h2>
 			<p class="crumb">In the app: the <b>download icon</b> on every report and table · <b>Snapshot</b> and
-				<b>Print</b> (top right)</p>
+				<b>Print</b> (top right) · <b>Appearance › Training</b></p>
 			<ul>
 				<li><b>Downloads</b> are CSV files in ~/Chapters Budget/Exports, readable only by you: the figures, the
 					inputs, the rows behind them and what each column means.</li>
 				<li><b>Snapshots</b> are single HTML files with the same charts. Without transaction details they hold totals
 					only; the Retirement report then shows chances, percentages of today's savings and percentages of each
 					year's spending instead of dollar amounts.</li>
+				<li><b>Password-protected snapshots</b> (Save snapshot › Protect with a password): the snapshot is
+					encrypted in the browser before it is saved, with AES-256-GCM; the key is derived from the password
+					with PBKDF2-SHA256, 600,000 iterations and a random 16-byte salt, with a random 12-byte nonce per
+					file. The content is gzip-compressed first where the browser supports it. The saved file opens in any
+					modern browser, decrypting in memory once the password is typed; GCM's authentication tag rejects a
+					wrong password or an altered file. The password is never sent or stored, so it can't be recovered.
+					Passwords must be at least 10 characters.</li>
+				<li><b>Files on your computer:</b> ~/Chapters Budget and everything in it are owner-only (folders 700,
+					files 600 on macOS): the app sets this at each start and creates every file that way (umask 077).
+					Data files it writes in folders you chose elsewhere — merged.csv, the statement CSVs, the budget and
+					rules files, the run log — are made owner-only too.</li>
+				<li><b>Training data</b> (Appearance › Enable Training Guide): a sample household installed in the
+					hidden folder ~/Chapters Budget/.training, with its own statements, cache and settings; while it is
+					on, every file the app reads or writes is in that folder. Its dates are moved forward by whole months
+					so its newest transaction falls in the current month (the month before, early in a month): a month
+					end stays a month end, month names in bill schedules move with the dates, and Week, Month, Quarter
+					and Year are worked out again from each moved date.</li>
 				<li><b>What the app keeps</b> from statements and returns it reads: only the amounts it needs and the last
 					four digits of account numbers. Everything stays on your computer; see the
 					<a href="/products/budget#pv-sec-privacy">privacy statement</a>.</li>

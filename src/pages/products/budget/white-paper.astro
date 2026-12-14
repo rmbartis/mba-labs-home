@@ -667,9 +667,12 @@ const toc = [
 					(<i>Left over income</i> in a year's breakdown) is the household's to use, and the projection assumes it is
 					saved to the taxable account.</li>
 				<li>Required minimum distributions are taken from each owner's IRAs and 401(k)s, as the law requires; what
-					spending and tax don't use (<i>Left over from the RMD</i>) is the household's to use after tax, and the
-					projection assumes it is saved in the taxable account. Spending you plan is set in the budget and
-					Planned expenses.</li>
+					spending and tax don't use is the household's to use after tax. <b>Assumptions › Excess RMD</b> decides
+					what the projection does with it: <i>Save it</i> (the default) adds it to the taxable account
+					(<i>Left over from the RMD</i> in the breakdown); <i>Spend it</i> leaves it as cash for that year
+					(<i>Excess RMD cash</i>, not reinvested), so
+					<span class="mono">saved = max(0, income + RMD − spending − tax) − min(that, RMD)</span>. The RMD is taxed
+					the same either way. Spending you plan is set in the budget and Planned expenses.</li>
 				<li>The rest of the spending, planned expenses and the tax due is withdrawn: <b>taxable first, then
 					tax-deferred, then tax-free, then the HSA</b>. Withdrawals cover the tax they themselves cause.</li>
 				<li>Every account grows by the path's portfolio return for the year:

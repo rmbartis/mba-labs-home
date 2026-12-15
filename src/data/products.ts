@@ -139,9 +139,10 @@ export const PRODUCTS: Record<string, Product> = {
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },
       { label: "Windows", sublabel: "Download for", href: "/downloads/budget/Budget-Setup.exe" },
+      { label: "Android tablet", sublabel: "Download for", href: "/downloads/budget/Budget-Android.apk" },
     ],
     downloadNote:
-      "Free. The app runs on your computer and opens in your web browser. The macOS build is for Apple silicon Macs. Plaid auto-sync needs your own free Plaid account, and the optional AI assistant your own API key (see Help inside the app).",
+      "Free. The app runs on your computer and opens in your web browser; on an Android tablet (Android 10 or later) it's an app with the same screens, and the tablet keeps its own copy of your data. The macOS build is for Apple silicon Macs. Plaid auto-sync needs your own free Plaid account, and the optional AI assistant your own API key (see Help inside the app).",
     installNotes: [
       {
         title: "First launch on a Mac",
@@ -157,6 +158,15 @@ export const PRODUCTS: Record<string, Product> = {
           "Run Budget-Setup.exe. If “Windows protected your PC” appears, click More info, then Run anyway.",
           "Follow the installer: it installs for you only, with no administrator password, and adds Chapters Budget to the Start menu (and, if you like, the desktop). Your web browser shows the Budget page.",
           "While it runs, a Chapters Budget icon sits by the clock: click it to bring the page back, or right-click it to quit. To remove the app, use Settings → Apps; your budget data in your Chapters Budget folder is kept.",
+        ],
+      },
+      {
+        title: "First launch on an Android tablet",
+        steps: [
+          "On the tablet, tap Download for Android tablet. When it finishes, open Budget-Android.apk from the notification or your Downloads.",
+          "Android asks once to allow installs from your browser (Settings → Install unknown apps): allow it, go back and tap Install. The app isn't from Google Play, so Play Protect may ask you to confirm; tap Install anyway.",
+          "Open Chapters Budget. Your data stays on the tablet, separate from your computer's. Add statements with Data → Statement files → Add files… (Downloads, Drive), or connect Plaid. Downloads and snapshots go to Downloads/Chapters Budget and the Share sheet; Print opens Android's print dialog (a printer or Save as PDF).",
+          "To update, download and install the new version over the old one: your data is kept.",
         ],
       },
       {

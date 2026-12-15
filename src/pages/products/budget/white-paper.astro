@@ -922,6 +922,23 @@ const toc = [
 					touched) and checks every file's SHA-256 again. On a computer with another home folder the folder
 					settings are moved to it. Keychain items (Plaid,
 					AI keys) are not included.</li>
+				<li><b>Statements</b> are imported once into the profile's transaction store (SQLite, indexed by
+					account and date, description and amount): only date, description, amount, the bank's category, bank
+					and account type are kept. A row whose (date, description, amount) is already stored for the same
+					account is skipped (counted per occurrence, so two identical purchases in one file both stay); Plaid
+					rows replace that account's earlier Plaid rows. Run / Merge reads the store and applies chapters and
+					categories; an original file is removed only if its exact content (SHA-256) is in the store.</li>
+				<li><b>Profiles</b>: each has its own folder, store, settings and keychain items (service names carry
+					the profile's id); a backup holds one profile.</li>
+				<li><b>Encryption at rest</b> (per profile, Data › Profiles): a random 256-bit key, wrapped with
+					AES-256-GCM under a key from the password (PBKDF2-SHA256, 600,000 iterations, random 16-byte salt);
+					a new password re-wraps the key only. Every file the app reads or writes in the profile goes through
+					one layer: a whole file is "CBENC", a version byte, a 12-byte nonce and AES-256-GCM ciphertext with
+					its tag; logs are append-only records of their own (length, nonce, ciphertext), so they grow without
+					re-encrypting. The transaction store is decrypted into memory and written back encrypted. Exports
+					and the statements inbox stay readable on purpose. Turning it on or off converts each file in place,
+					checking it reads back byte for byte; an interrupted conversion finishes at the next unlock. Five
+					wrong passwords: a minute's wait.</li>
 				<li><b>Files on your computer:</b> ~/Chapters Budget and everything in it are owner-only (folders 700,
 					files 600 on macOS): the app sets this at each start and creates every file that way (umask 077).
 					Data files it writes in folders you chose elsewhere — merged.csv, the statement CSVs, the budget and

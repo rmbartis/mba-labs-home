@@ -1,15 +1,17 @@
 // The product pages' Feedback & Suggestions form. Each message is kept in R2
 // (feedback/<product>/...) and emailed to the product's inbox through Cloudflare
-// Email Sending, from feedback@mail.mba-labs.com (wrangler.json: SEND_EMAIL, which
-// may only send to the verified addresses below). The page says "received" only
-// when this answers ok.
+// Email Sending, from feedback@mail.mba-labs.com to admin@mba-labs.com (wrangler.json:
+// SEND_EMAIL, which may only send to that verified address). The subject and the
+// first line say it came from the website and which product page. The page says
+// "sent" only when this answers ok.
 import type { APIRoute } from "astro";
 
 export const prerender = false;
 
-const TO: Record<string, { to: string; name: string }> = {
-	budget: { to: "rmbartis@gmail.com", name: "Chapters Budget" },
-	geonap: { to: "geonapios@gmail.com", name: "GeoNap" },
+const INBOX = "admin@mba-labs.com";
+const TO: Record<string, { name: string }> = {
+	budget: { name: "Chapters Budget" },
+	geonap: { name: "GeoNap" },
 };
 const FROM = { email: "feedback@mail.mba-labs.com", name: "MBA-Labs website" };
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[A-Za-z]{2,}$/;
@@ -50,10 +52,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	try {
 		await env.SEND_EMAIL.send({
 			from: FROM,
-			to: dest.to,
+			to: INBOX,
 			...(from ? { replyTo: from } : {}),
-			subject: `${dest.name} feedback${from ? " from " + from : ""}`,
-			text: `${message}\n\n--\nSent from the ${dest.name} page at ${when}${from ? "\nReply goes to: " + from : "\nNo reply address given."}${page ? "\nPage: " + page : ""}`,
+			subject: `[Website feedback] ${dest.name}${from ? " from " + from : ""}`,
+			text: `Source: mba-labs.com website, ${dest.name} page, Feedback & Suggestions form\n` +
+				`Sent: ${when}\n${from ? "Reply goes to: " + from : "No reply address given."}${page ? "\nPage: " + page : ""}\n\n--\n\n${message}`,
 		});
 	} catch (e) {
 		console.error("feedback: not emailed", e);

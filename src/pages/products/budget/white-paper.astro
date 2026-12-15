@@ -907,14 +907,20 @@ const toc = [
 					wrong password or an altered file. The password is never sent or stored, so it can't be recovered.
 					Passwords must be at least 8 characters.</li>
 				<li><b>Backups</b> (Data › Backup): every file in ~/Chapters Budget except Backups, Exports and the
-					training sample, zipped with a manifest of each file's SHA-256, the app version and the data format.
+					training sample, plus what the app uses elsewhere (Data › Folders and files): every statement CSV
+					Run / Merge reads, the rules and budget files, merged.csv and the Excel output, each with where it
+					was (relative to the home folder), zipped with a manifest of each file's SHA-256, the app version and
+					the data format.
 					The zip is encrypted in the app's page before it is saved: AES-256-GCM, key from the password by
 					PBKDF2-SHA256 with 600,000 iterations and a random 16-byte salt, a random 12-byte nonce; the file is
 					"CBBACKUP", a version byte, the iteration count, salt and nonce (41 bytes, also authenticated), then
 					the ciphertext and tag. Passwords must be at least 10 characters; they are never sent or stored.
 					A restore decrypts in the page, checks every file against the manifest, refuses unsafe paths and
-					backups from a newer data format, saves the current folder to Backups, then makes the folder exactly
-					the backup's (files it lacks removed) and checks every file's SHA-256 again. Keychain items (Plaid,
+					backups from a newer data format, saves the current folder to Backups (and every outside file it will replace or remove to
+					a second zip there), then makes the folder exactly the backup's (files it lacks removed), puts the
+					outside files back where they were (statement CSVs it lacks removed; nothing else in those folders
+					touched) and checks every file's SHA-256 again. On a computer with another home folder the folder
+					settings are moved to it. Keychain items (Plaid,
 					AI keys) are not included.</li>
 				<li><b>Files on your computer:</b> ~/Chapters Budget and everything in it are owner-only (folders 700,
 					files 600 on macOS): the app sets this at each start and creates every file that way (umask 077).

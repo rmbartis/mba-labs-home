@@ -35,7 +35,7 @@ const toc = [
 	['wp-ret-tests', 'Retirement: spending levels, bad timing and scenarios'],
 	['wp-roth', 'Roth conversions'],
 	['wp-1040', 'Your last tax return'],
-	['wp-snapshots', 'Downloads, snapshots and privacy'],
+	['wp-snapshots', 'Downloads, snapshots, backups and privacy'],
 	['wp-sources', 'Sources'],
 ];
 ---
@@ -506,6 +506,13 @@ const toc = [
 					growing, or past the date; Reached; Too new to tell until there is a month of history.</li>
 				<li><b>Progress report:</b> the glide path is a straight line from where you started to the target; the
 					dotted line is where you'll be at your current pace.</li>
+				<li><b>Owners and the Showing switch</b> (Accounts' Owner column; Investments › Settings): each account
+					belongs to one person or is Joint (the default; an IRA, 401(k) or HSA always has one owner). Showing
+					a person keeps their own accounts and the joint ones; Everyone keeps all. A transaction belongs to its
+					account (Plaid rows by institution, type and last four digits; statement files by bank and account
+					type), so every total, report, drill-down and download is the same arithmetic over the kept rows.
+					Budgets, the projection and the retirement plan always use the whole household; switching changes
+					nothing that is saved.</li>
 			</ul>
 		</section>
 
@@ -885,7 +892,7 @@ const toc = [
 		<section class="pv-section" id="wp-snapshots">
 			<h2>Downloads, snapshots and privacy</h2>
 			<p class="crumb">In the app: the <b>download icon</b> on every report and table · <b>Snapshot</b> and
-				<b>Print</b> (top right) · <b>Appearance › Training</b></p>
+				<b>Print</b> (top right) · <b>Data › Backup</b> · <b>Appearance › Training</b></p>
 			<ul>
 				<li><b>Downloads</b> are CSV files in ~/Chapters Budget/Exports, readable only by you: the figures, the
 					inputs, the rows behind them and what each column means.</li>
@@ -899,6 +906,16 @@ const toc = [
 					modern browser, decrypting in memory once the password is typed; GCM's authentication tag rejects a
 					wrong password or an altered file. The password is never sent or stored, so it can't be recovered.
 					Passwords must be at least 8 characters.</li>
+				<li><b>Backups</b> (Data › Backup): every file in ~/Chapters Budget except Backups, Exports and the
+					training sample, zipped with a manifest of each file's SHA-256, the app version and the data format.
+					The zip is encrypted in the app's page before it is saved: AES-256-GCM, key from the password by
+					PBKDF2-SHA256 with 600,000 iterations and a random 16-byte salt, a random 12-byte nonce; the file is
+					"CBBACKUP", a version byte, the iteration count, salt and nonce (41 bytes, also authenticated), then
+					the ciphertext and tag. Passwords must be at least 10 characters; they are never sent or stored.
+					A restore decrypts in the page, checks every file against the manifest, refuses unsafe paths and
+					backups from a newer data format, saves the current folder to Backups, then makes the folder exactly
+					the backup's (files it lacks removed) and checks every file's SHA-256 again. Keychain items (Plaid,
+					AI keys) are not included.</li>
 				<li><b>Files on your computer:</b> ~/Chapters Budget and everything in it are owner-only (folders 700,
 					files 600 on macOS): the app sets this at each start and creates every file that way (umask 077).
 					Data files it writes in folders you chose elsewhere — merged.csv, the statement CSVs, the budget and

@@ -187,11 +187,14 @@ const deck = p.deck ?? [];
 					<div class="value">Within 3 business days</div>
 				</div>
 			</div>
-			<form class="feedback-form" id="feedback-form">
-				<label class="label" style="display:block;margin-top:18px;font-size:13px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;">Feedback &amp; Suggestions</label>
-				<textarea placeholder="Tell us what you'd like to see, or report an issue..."></textarea>
+			<form class="feedback-form" id="feedback-form" data-product={p.slug} data-mail={p.supportEmail}>
+				<label for="fb-msg" class="label" style="display:block;margin-top:18px;font-size:13px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;">Feedback &amp; Suggestions</label>
+				<textarea id="fb-msg" name="message" required maxlength="5000" placeholder="Tell us what you'd like to see, or report an issue..."></textarea>
+				<label for="fb-email" class="label" style="display:block;margin-top:10px;font-size:13px;color:var(--text-dim);">Your email (optional, if you'd like a reply)</label>
+				<input id="fb-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" style="width:100%;max-width:360px;margin:4px 0 10px;" />
+				<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
 				<button type="submit" class="btn btn-primary">Send Feedback</button>
-				<p class="form-msg">Thanks — your feedback has been received.</p>
+				<p class="form-msg" role="status" aria-live="polite"></p>
 			</form>
 		</div>
 	</div>
@@ -268,11 +271,27 @@ const deck = p.deck ?? [];
 		});
 	}
 
+	// Feedback: sent to /api/feedback; "received" only once the site confirms it
 	const form = document.getElementById('feedback-form');
-	form.addEventListener('submit', (e) => {
+	const opened = Date.now();
+	form.addEventListener('submit', async (e) => {
 		e.preventDefault();
-		form.querySelector('.form-msg').style.display = 'block';
-		form.querySelector('textarea').value = '';
+		const msg = form.querySelector('.form-msg'), btn = form.querySelector('button[type=submit]');
+		const show = (text, ok) => { msg.textContent = text; msg.style.display = 'block'; msg.style.color = ok ? '' : '#ff8a80'; };
+		const message = form.message.value.trim();
+		if (!message) { show('Please write a message first.', false); return; }
+		btn.disabled = true; btn.textContent = 'Sending…';
+		try {
+			const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ product: form.dataset.product, message, email: form.email.value.trim(),
+					website: form.website.value, elapsed: Date.now() - opened }) });
+			const d = await r.json().catch(() => ({}));
+			if (!r.ok || !d.ok) throw new Error(d.error || 'Sorry, it couldn\'t be sent.');
+			show('Thanks, your feedback has been sent.', true);
+			form.message.value = '';
+		} catch (err) {
+			show(err.message + ' You can also email ' + form.dataset.mail + '.', false);
+		} finally { btn.disabled = false; btn.textContent = 'Send Feedback'; }
 	});
 </script>
 

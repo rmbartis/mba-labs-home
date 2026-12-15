@@ -15,6 +15,7 @@ export interface Product {
   downloadNote?: string;
   /** Per-platform first-launch steps shown under the download buttons. */
   installNotes?: { title: string; steps: string[] }[];
+  pastVersions?: string;   // the versions.json the release workflow keeps (Past versions list)
   appStoreUrl?: string;
   appStoreId?: string;
   knownIssuesUrl?: string;
@@ -103,28 +104,37 @@ export const PRODUCTS: Record<string, Product> = {
     tagline:
       "Your life has chapters: time at home, months on the road, a season somewhere else, the year you built a house. See what each one really costs, predict your spending from how you actually live, and find out whether your savings will last.",
     description:
-      "Chapters Budget is a free desktop app for Mac and Windows that brings your budget, your investments and your retirement plan together, privately, on your own computer. It turns your bank and credit-card transactions into a clear, categorized budget, and predicts your spending more accurately when your life doesn't follow one routine. Mark the chapters of your life by date range: traveling, living in more than one place through the year, or a long one-off event such as building a home. Each chapter gets its own per-category budget, calculated from what you actually spent during it and fully editable; your yearly projection weighs each chapter by the months you plan to spend in it, every month is compared with the budget for the chapter you were actually in, and a confidence rating shows, in dollars, how far to trust the forecast. The Investments workspace shows what you own across all your accounts: value over time, your mix against your target, every holding with its gain, dividends and fees, and contributions against the IRS limits. The Retirement workspace runs your savings, Social Security, pensions, assets and budget through 10,000 possible markets, estimates each year's federal tax, takes required minimum distributions, compares Roth conversion strategies and checks itself against your last tax return, so you see the chance your money lasts and where every year's money comes from. Connect your banks once through Plaid, or import the CSV statements and position files your bank and broker already provide; your own rules sort everything into your categories. Every report and table has a download button for the figures behind it, so you, your accountant or your advisor can check the conclusions. Everything runs in your web browser, no Excel needed, and an optional AI assistant answers questions about your spending and the app; it stays off until you choose an AI.",
+      "Chapters Budget is a free app for Mac, Windows and Android tablets that brings your budget, your investments and your retirement plan together, privately, on your own computer. It turns your bank and credit-card transactions into a clear, categorized budget, and predicts your spending more accurately when your life doesn't follow one routine. Mark the chapters of your life by date range: traveling, living in more than one place through the year, or a long one-off event such as building a home. Each chapter gets its own per-category budget, calculated from what you actually spent during it and fully editable; your yearly projection weighs each chapter by the months you plan to spend in it, every month is compared with the budget for the chapter you were actually in, and a confidence rating shows, in dollars, how far to trust the forecast. The Investments workspace shows what you own across all your accounts: value over time, your mix against your target, every holding with its gain, dividends and fees, and contributions against the IRS limits. The Retirement workspace runs your savings, Social Security, pensions, assets and budget through 10,000 possible markets, estimates each year's federal tax, takes required minimum distributions, compares Roth conversion strategies and checks itself against your last tax return, so you see the chance your money lasts and where every year's money comes from. Connect your banks once through Plaid, or import the CSV statements and position files your bank and broker already provide; your own rules sort everything into your categories, and one Update brings in what's new and tells you what changed since you last looked. Every report and table has a download button for the figures behind it, so you, your accountant or your advisor can check the conclusions. Everything runs in your web browser, no Excel needed, and an optional AI assistant answers questions about your spending and the app; it stays off until you choose an AI.",
     features: [
       "Chapters: mark periods of your life by date range (travel, living in more than one place, building a home) and every transaction in them is allocated to that chapter",
       "Per-category budgets for Home and each chapter, calculated from your real spending and fully editable, with bills paid quarterly or yearly expected in the month they're due",
       "Yearly spending projection weighted by the months you plan in each chapter, with a confidence rating in dollars",
       "Budget vs. actual and monthly pace, each month measured against the chapter you were actually in",
       "Planned future expenses: what-ifs like a new roof or a car (one-time, monthly, quarterly or yearly), in this year's budget or only in your retirement plan",
+      "Plan next year: a short wizard for next year's months in each chapter, budget changes and known big costs, previewed against this year before anything changes",
+      "Split / note: split a charge across categories (a Costco trip that was part groceries, part household) or add a note; every report and projection uses the parts",
       "Interactive reports: cash flow, spending explorer, trends, Home vs. each chapter, a top-15 heat map, subscriptions, anomalies and more; click any chart for the transactions behind it",
       "Bill calendar that finds your recurring bills and shows what's paid, due and overdue",
       "Investments: value over time, asset mix against your target with drift alerts, every holding with its gain, your personal and portfolio returns, dividends, interest and fees, and contributions against the IRS limits",
-      "Accounts and savings goals: every balance and your net position in one place, and a target and date for each goal with an honest read on your progress",
-      "Retirement projection: 10,000 possible markets show the chance your money lasts, how much you could spend, what a bad first year would do, and scenarios side by side",
+      "Accounts: every balance in one place, each account's change over any period, and a cash safety net that says how many months of spending your cash covers",
+      "Net worth month by month: cash, investments, your home and car, and debts; click any month for it account by account",
+      "Savings goals: a target and date for each goal, funded from one or more savings accounts, with an honest read on your progress",
+      "Retirement projection: 10,000 possible markets show the chance your money lasts, how much you could spend and what a bad first year would do",
+      "Scenarios: your plan beside up to three what-ifs, changing markets, spending, claiming ages, any setting or the household itself, with Add to plan when one wins",
       "Year-by-year cash flow: click any year to see where its money comes from (Social Security, pensions, required minimum distributions, each account) and where it goes",
-      "Household and income: Social Security for each of you (own, spousal or survivor), pensions with their survivor share, paychecks until retirement, and spending after the first death",
+      "Household: each person's Social Security under their name (own, spousal or survivor, with a compare-claiming-ages tool), children's costs until their support ends, and spending after the first death",
+      "Income: pensions with their survivor share, paychecks until retirement, other income and distributions, and your personal inflation rate beside the official CPI-U",
       "Taxes built in: federal tax estimated every year from the IRS tables, required minimum distributions, a state rate, property tax from the homes and vehicles you own, and Roth conversion strategies compared",
       "Your last tax return, checked: read Form 1040 and Schedule D from a PDF and see the model's tax next to what you paid; a capital-loss carryover is used in the plan",
       "A download button on every report and table: a CSV with the figures, the inputs and what each column means",
-      "Automatic download from your banks via Plaid, or CSV statements from any bank; brokerage positions from Plaid or your broker's file",
-      "Your own categorization rules, in a Table editor or a Graphic editor, with a rule conflict wizard and an Uncategorized report that fixes misses with one-click Add rule",
+      "Automatic download from your banks via Plaid, or CSV statements from any bank; brokerage positions from Plaid or your broker's file, and the months before you connected rebuilt from past prices",
+      "One Update: sync your banks and merge in one click, then a What changed panel lists price rises, possible duplicate charges, new or stopped subscriptions and anything over pace",
+      "One alert indicator that counts what needs your attention, worst first, and a Setup checklist that ticks itself as you get going",
+      "Your own categorization rules, in a Table editor or a Graphic editor, with a rule conflict wizard and an Uncategorized report that fixes misses with one-click Add rule, or one rule for several at once",
       "Shareable snapshots: your summary, charts and reports in one file that opens in any browser, with no individual transactions unless you choose",
       "Optional AI assistant: ask where your spending went up or how to set something up. Off until you turn it on, and you choose what's shared: free Groq (private), free Google Gemini (totals only) or paid Claude. It can only read your data, never change it",
-      "Four workspaces (Budget, Investments, Retirement and Data), all in your web browser; no Excel required, and an optional Excel workbook is kept up to date",
+      "Training guide: learn the app on a sample household, with your own data untouched",
+      "Four workspaces (Budget, Investments, Retirement and Data), in your web browser on a Mac or PC or as an app on an Android tablet; no Excel required, and an optional Excel workbook is kept up to date",
     ],
     privacy:
       "<p>Chapters Budget runs on your own computer. Your transactions, categories and reports are stored in files on your machine. MBA-Labs has no servers that receive or store your financial data, and the app contains no ads or trackers. Nothing leaves your computer unless you turn on one of the optional features below (bank download or the AI assistant).</p>" +
@@ -135,7 +145,8 @@ export const PRODUCTS: Record<string, Product> = {
       "<p>The AI assistant is optional and off until you turn it on. When you ask a question, your question and the figures the app looks up to answer it are sent to the AI company you chose, using your own API key: Groq or Anthropic (Claude), which don't train on it, or Google Gemini's free tier, which may keep and review it — so with Gemini the app sends only totals by category and month, never transaction descriptions, merchants, accounts or rules. The assistant can only read your transactions, rules and budget; it can't see your settings, bank or API keys, and can't change anything. Your API keys are kept in your system's secure keychain, conversations aren't saved, and removing a key turns the assistant off.</p>",
     supportEmail: "locationbudget@mba-labs.com",
     whitePaperUrl: "/products/budget/white-paper",
-    deck: Array.from({ length: 38 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deck: Array.from({ length: 48 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    pastVersions: "/downloads/budget/versions.json",
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },
       { label: "Windows", sublabel: "Download for", href: "/downloads/budget/Budget-Setup.exe" },

@@ -13,12 +13,14 @@ const toc = [
 	['wp-schedules', 'Payment schedules and taxes'],
 	['wp-summary', 'Projected expenses and discretionary'],
 	['wp-planned', 'Planned future expenses'],
+	['wp-nextyear', 'Plan next year'],
 	['wp-confidence', 'Estimate confidence'],
 	['wp-pace', 'Current Month Pace'],
 	['wp-bva', 'Budget vs Actual and the chapter comparisons'],
 	['wp-reports', 'The other spending reports'],
+	['wp-changes', 'Update, What changed and alerts'],
 	['wp-bills', 'Bill Calendar'],
-	['wp-accounts', 'Accounts and savings goals'],
+	['wp-accounts', 'Accounts, net worth and savings goals'],
 	['wp-income-check', 'Income check'],
 	['wp-inv-portfolio', 'Investments: overview, allocation and holdings'],
 	['wp-inv-growth', 'Investments: growth and returns'],
@@ -224,13 +226,13 @@ const toc = [
 					discretionary <b>$28,400</b>.</p>
 			</div>
 			<p>Net Income is a figure you type, or, when <i>Use income from Retirement</i> is ticked, the income
-				arriving now from <span class="crumb-inline">Retirement › People and income › Income</span>.</p>
+				arriving now from <span class="crumb-inline">Retirement › Income and plans › Income</span>.</p>
 		</section>
 
 		<section class="pv-section" id="wp-planned">
 			<h2>Planned future expenses</h2>
-			<p class="crumb">In the app: <b>Budget › Budget › Planned expenses</b> · <b>Investments › Accounts ›
-				Accounts and goals</b> (Count in projections)</p>
+			<p class="crumb">In the app: <b>Budget › Budget › Planned expenses</b> · <b>Investments › Reports ›
+				Savings goals</b> (Count in projections)</p>
 			<ul>
 				<li>Each plan counts the payments that fall between today and a year from now: a one-time cost if its
 					date is inside that year; a monthly, quarterly or yearly one for each payment before its end date.
@@ -258,6 +260,20 @@ const toc = [
 					extra) is added as a monthly planned expense to the last payment, and PMI as a second one until it
 					stops.</li>
 				</ul>
+		</section>
+
+		<section class="pv-section" id="wp-nextyear">
+			<h2>Plan next year</h2>
+			<p class="crumb">In the app: <b>Budget › Budget › Plan next year</b></p>
+			<ul>
+				<li><b>Months per chapter</b> next year; Home is the rest of the 12.</li>
+				<li><b>Budget changes:</b> one percentage for every line (your personal inflation is suggested when there
+					are two years of history, else 3%), and your own monthly amount for any of the biggest Home lines.</li>
+				<li><b>Known big costs:</b> one-time costs and their month, added as Planned expenses.</li>
+				<li><b>Review:</b> next year against this year, chapter by chapter: months, a month's budget and the year
+					(a month × months), and the total with the big costs. Apply writes the budget file (backed up first;
+					changed lines marked as yours so Recalculate keeps them) and the chapters' months.</li>
+			</ul>
 		</section>
 
 		<section class="pv-section" id="wp-confidence">
@@ -399,6 +415,44 @@ const toc = [
 					usually a missed download.</li>
 				<li>Every chart point, bar or cell lists the transactions behind it, with a total that matches what you
 					clicked.</li>
+				<li><b>Split / note</b> on a transaction: its parts (each a category and sub-category) must add up to its
+					amount; every report, the projections and the downloads then use the parts instead of the whole, and a
+					split outranks your rules for that transaction. Splits and notes are kept on this computer, keyed by the
+					transaction's date, description, amount, bank and account type.</li>
+				<li><b>One rule for several</b> uncategorized transactions: the ticked descriptions become one rule
+					(contains, or a regular expression joining them with |).</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-changes">
+			<h2>Update, What changed and alerts</h2>
+			<p class="crumb">In the app: <b>Update</b> and the alert indicator beside the tabs · <b>Data › Settings ›
+				Setup checklist</b></p>
+			<ul>
+				<li><b>Update</b> = Plaid sync (when Plaid is set up), then Run / Merge. If the sync can't run, the merge
+					still runs on the statements already there.</li>
+				<li><b>What changed</b> lists findings not seen before (each has a key; Got it marks every current key as
+					seen, kept on this computer only; the first time, what's there counts as seen):
+					<ul>
+						<li><i>Subscriptions</i>: new and stopped, and <i>price rises</i>: last month's charge at least 5%
+							and $1 above the three months before.</li>
+						<li><i>Possible duplicate charges</i>: the same date, description and amount more than once in the
+							last 90 days.</li>
+						<li><i>Unusual charges</i> in the last 180 days, as in the Anomalies report, except those ticked
+							Valid.</li>
+						<li><i>Over pace</i> this month: more than 5% over the month's budget, or, with three or more charges,
+							25% more than its share for the days gone; $50 or more either way.</li>
+						<li><i>Savings goals behind</i>, and transactions newly <i>uncategorized</i> in the last 180 days.</li>
+					</ul></li>
+				<li><b>Alert indicator:</b> one count and the worst colour (red to fix, amber to look at, blue a heads-up)
+					over goals, income, rules, data upgrades, What changed, Setup and Mix vs age.</li>
+				<li><b>Mix vs age:</b> the share in stocks of the accounts in your plan against the Vanguard Target
+					Retirement glide path for the older of you (90% stocks until 40, down to 50% at 65, then 30% from about
+					72); more than 15 percentage points either way is a heads-up, shown with the projection's chance the
+					money lasts at your mix and at the glide path's.</li>
+				<li><b>Setup checklist:</b> each step is ticked from what the app can see: transactions in (statement files
+					or a Plaid connection), a Run / Merge, 5% or fewer transactions uncategorized, a budget; optional:
+					Plaid, chapters, the household, a savings goal.</li>
 			</ul>
 		</section>
 
@@ -417,9 +471,9 @@ const toc = [
 		</section>
 
 		<section class="pv-section" id="wp-accounts">
-			<h2>Accounts and savings goals</h2>
-			<p class="crumb">In the app: <b>Investments › Accounts › Accounts and goals</b> · <b>Budget › Results ›
-				Reports</b> → Accounts, Savings goals</p>
+			<h2>Accounts, net worth and savings goals</h2>
+			<p class="crumb">In the app: <b>Investments › Accounts › Accounts · Net worth</b> · <b>Investments › Reports ›
+				Savings goals · Accounts report</b></p>
 			<ul>
 				<li><b>Balance or Available.</b> Balance is the bank's posted balance (for a card or loan, what you owe
 					on posted charges). Available is what you can use now: for checking and savings the balance less
@@ -431,6 +485,19 @@ const toc = [
 					known balance through that account's own transactions to the end of each month. Known balances are
 					those read at each Sync, or ones you enter for accounts that only arrive as statement files; each
 					month uses the nearest one.</li>
+				<li><b>Signs.</b> An account's value is what it's worth to you: a card's or loan's is what you owe, as a
+					negative number. Lists show what you owe as a positive amount.</li>
+				<li><b>Change over a period</b> (the period control, with the same choices as Cash flow): an account's
+					month-end value at the end of the period − its month-end value just before it (or its first value
+					inside it, for a newer account). Investment accounts are left out: their history is the Growth series.</li>
+				<li><b>Cash safety net</b> = cash (checking + savings, visible accounts) ÷ average monthly spending over the
+					last 12 complete months (Exclude rows left out, refunds netted, split transactions as split). Green at
+					or above your target (6 months unless you change it), amber from half of it, red below.</li>
+				<li><b>Net worth</b> at each month-end = cash + investments + assets + other accounts + debts (negative).
+					Cash, other and debts are each account's month-end value as above, carried forward from its last known
+					value; investments are the Growth series (statements, balance readings, or values rebuilt from past
+					prices); assets are Retirement › Assets at today's value for the months held (start to end). With
+					investments, net worth starts at the first month of their history, so it doesn't jump when it begins.</li>
 				<li><b>Goal progress:</b> saved so far = the funding accounts' balances × each goal's share of them;
 					needed per month = (target − saved) ÷ months left.</li>
 				<li><b>Your pace</b> = the goal's average growth per month over the last 3 full months.</li>
@@ -444,8 +511,8 @@ const toc = [
 
 		<section class="pv-section" id="wp-income-check">
 			<h2>Income check</h2>
-			<p class="crumb">In the app: the <b>Income</b> badge beside the tabs · <b>Retirement › People and income
-				› Income</b></p>
+			<p class="crumb">In the app: the <b>Income</b> line in the alert indicator beside the tabs · <b>Retirement ›
+				Income and plans › Income</b></p>
 			<p>Each deposit must be counted once: as income, or against spending, never both.</p>
 			<ul>
 				<li><b>To fix (red):</b> a figure you typed in Retirement › Income matches deposits of about the same
@@ -566,8 +633,8 @@ const toc = [
 
 		<section class="pv-section" id="wp-ret-inputs">
 			<h2>Retirement: what goes in</h2>
-			<p class="crumb">In the app: <b>Retirement › Projection</b> · <b>Retirement › People and income ›
-				Household · Income · Assets</b> · <b>Retirement › Assumptions › Markets · Planned expenses</b> ·
+			<p class="crumb">In the app: <b>Retirement › Projection</b> · <b>Retirement › Settings › Household ·
+				Assumptions</b> · <b>Retirement › Income and plans › Income · Assets · Markets · Planned expenses</b> ·
 				<b>Retirement › Taxes › Tax setup</b></p>
 			<ul>
 				<li><b>Years:</b> from this year to the last person's plan-to age. The current year counts only its
@@ -577,7 +644,7 @@ const toc = [
 					lines only when taxes are set to come from the budget. Or, with <i>Spend my Net Income</i> ticked, your
 					Net Income (take-home, so no tax is added). After the first death spending drops to the survivor share
 					(30–100%).</li>
-				<li><b>Spending in retirement</b> (Retirement › People and income › Household) changes that figure year by
+				<li><b>Spending in retirement</b> (Retirement › Settings › Assumptions) changes that figure year by
 					year: spending in year <i>t</i> = spending × survivor share × age factor + health change. (A cost with
 					an end, such as a loan, is a planned expense with an end date.)
 					<ul>
@@ -590,6 +657,12 @@ const toc = [
 							both × (1 + <i>g</i>)<sup><i>t</i></sup> when health costs rise <i>g</i> a year faster than
 							prices. People already 65 are unchanged (the budget holds their costs).</li>
 					</ul></li>
+				<li><b>Children</b> (Retirement › Settings › Household): each one's yearly cost in today's dollars, from the
+					year they're born (or this month) through the year before the age their support ends (18 unless
+					changed), rising with inflation like other spending. A blank cost uses the USDA's <i>Expenditures on
+					Children by Families, 2015</i> figure for a middle-income two-child married family, $12,980 a year,
+					raised to 2025 prices with the CPI-U (× 321.943 ÷ 237.017 ≈ $17,630). A child marked <i>already in my
+					budget</i> adds nothing now; their cost comes off spending from the year after support ends.</li>
 				<li><b>Planned expenses</b> fall in their own years (triangles on the chart). Unticking one in the
 					projection removes it from the projection only.</li>
 				<li><b>Balances by tax type:</b> taxable, tax-deferred (IRA, 401(k)), tax-free (Roth) and HSA, from your
@@ -604,8 +677,12 @@ const toc = [
 
 		<section class="pv-section" id="wp-ret-income">
 			<h2>Retirement: Social Security, pensions and survivors</h2>
-			<p class="crumb">In the app: <b>Retirement › People and income › Income</b></p>
+			<p class="crumb">In the app: <b>Retirement › Settings › Household</b> (Social Security, under each person) ·
+				<b>Retirement › Income and plans › Income</b> (pensions, paychecks)</p>
 			<ul>
+				<li><b>Social Security counts only once it's added</b> for a person on Household. A person without it gets no
+					benefit of their own and no spousal benefit; a survivor benefit from a partner who has one still counts.
+					(Data saved before this rule counts everyone who already had a figure as added.)</li>
 				<li><b>Which figure is used:</b> your own (from your SSA statement or pension letter) always wins; else
 					deposits found in your budget (Social Security by the Treasury's wording; a pension by its wording and a
 					steady monthly rhythm); else, for Social Security not yet claimed, an estimate.</li>
@@ -626,7 +703,7 @@ const toc = [
 
 		<section class="pv-section" id="wp-ret-markets">
 			<h2>Retirement: markets and the 10,000 paths</h2>
-			<p class="crumb">In the app: <b>Retirement › Assumptions › Markets</b> · <b>Retirement › Projection</b>
+			<p class="crumb">In the app: <b>Retirement › Income and plans › Markets</b> · <b>Retirement › Projection</b>
 				→ Historical / Cautious</p>
 			<p>The projection runs 10,000 possible market paths. On each path, every year draws its own stock, bond and
 				cash returns and inflation. The same fixed random seed is used every time, so the same inputs always give
@@ -652,6 +729,11 @@ const toc = [
 					near zero).</li>
 				<li><b>Portfolio return</b> for a year = the mix-weighted average of the three class returns, the mix held
 					constant (rebalanced each year).</li>
+				<li><b>Your personal inflation</b> (Markets): the basket is every sub-category you spent on in at least 6
+					months of each of the last two 12-month periods; the rate = the basket's total in the last 12 complete
+					months ÷ its total in the 12 before − 1. It counts buying more as well as paying more, so it's your cost
+					of living's change rather than a price index. Beside it: the official CPI-U annual average change (U.S.
+					Bureau of Labor Statistics, public domain). Using it puts it in the Inflation row.</li>
 				<li>No year-by-year market data ships with the app, only these averages (the bad timing test below uses
 					a few actual historical years).</li>
 			</ul>
@@ -716,6 +798,8 @@ const toc = [
 			<ul>
 				<li><b>Chance the money lasts</b> = the share of the 10,000 paths that pay every year's spending to the end;
 					also shown at 5, 10, 20 and 30 years.</li>
+				<li><b>Leave at least</b> (a legacy goal, today's dollars): with one, a path counts as a success only if the
+					money lasts and ends with at least that much; sustainable spending and the scenarios use the same rule.</li>
 				<li><b>Middle outcome</b> = the median ending balance. <b>Likely range</b> = the 25th to 75th percentile
 					(the middle half of the paths); <b>Wide range</b> adds the 10th to 90th.</li>
 				<li><b>Sustainable spending</b> = the largest multiple of your planned spending that keeps the chance the
@@ -733,7 +817,7 @@ const toc = [
 		<section class="pv-section" id="wp-ret-tests">
 			<h2>Retirement: spending levels, bad timing and scenarios</h2>
 			<p class="crumb">In the app: <b>Retirement › Projection</b> → How much can you spend? · Bad timing test ·
-				Scenarios</p>
+				<b>Retirement › Projection › Scenarios</b></p>
 			<ul>
 				<li><b>How much can you spend?</b> runs the same paths at 40% to 200% of your planned spending in 10% steps
 					and plots the chance the money lasts at each. The slider (75–99%) reads the spending that keeps that
@@ -743,8 +827,13 @@ const toc = [
 					−11.9%, −22.0%. 2008: stocks −36.6%, bonds +20.1%. 1973–1974: stocks −14.3%, −25.9%. Inflation is left
 					to each path. Its middle outcome is in the same dollars as the chart.</li>
 				<li><b>Scenarios</b> (up to three) change markets (Historical or Cautious), yearly spending, the share in
-					stocks, or each person's Social Security claiming age (the benefit resized by SSA's rules). Each runs on
-					the same random paths as your plan, so any difference is the change itself.</li>
+					stocks, each person's Social Security claiming age (the benefit resized by SSA's rules), or any other
+					projection input. A scenario can leave a person out (with their paychecks, pensions and Social Security,
+					not their accounts), add a person or a child, and add items only in the scenario: an expense or gift,
+					money coming in (saved), a loan (standard amortization), buying an asset (price less any amount
+					borrowed, the loan's payments, and the asset with its tax and value change) or selling one. Each runs on
+					the same random paths as your plan, so any difference is the change itself; <i>Add to plan</i> copies a
+					change into the plan.</li>
 			</ul>
 		</section>
 

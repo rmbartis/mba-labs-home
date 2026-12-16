@@ -178,6 +178,14 @@ export const PRODUCTS: Record<string, Product> = {
       "Free. The app runs on your computer and opens in your web browser; on an Android tablet (Android 10 or later) it's an app with the same screens, and the tablet keeps its own copy of your data. The macOS build is for Apple silicon Macs. Plaid auto-sync needs your own free Plaid account, and the optional AI assistant your own API key (see Help inside the app).",
     installNotes: [
       {
+        title: "Warnings - what do I do?",
+        steps: [
+          "Your browser, Windows or Android may warn that the file “might be harmful”, is “unverified” or “isn't commonly downloaded”. This is expected for apps that don't come from the system's own app store (Microsoft Store or Google Play). The file comes straight from this site and hence warnings are normal. The Mac version is signed by Apple, so it doesn't show these warnings.",
+          "You'll see these warnings only while you download and install, not each time you open the app. To carry on, choose Keep, Download anyway, Install anyway, or More info → Run anyway.",
+          "If a warning gives you no way to carry on (Windows 11's Smart App Control, for example), or your antivirus quarantines the app, contact us at the support address below.",
+        ],
+      },
+      {
         title: "First launch on a Mac",
         steps: [
           "Double-click Budget-macOS.zip to unzip it, then drag Budget to your Applications folder.",
@@ -200,17 +208,6 @@ export const PRODUCTS: Record<string, Product> = {
           "Android asks once to allow installs from your browser (Settings → Install unknown apps): allow it, go back and tap Install. The app isn't from Google Play, so Play Protect may ask you to confirm; tap Install anyway.",
           "Open Chapters Budget. Your data stays on the tablet, separate from your computer's. Add statements with Data → Statement files → Add files… (Downloads, Drive), or connect Plaid. Downloads and snapshots go to Downloads/Chapters Budget and the Share sheet; Print opens Android's print dialog (a printer or Save as PDF).",
           "To update, download and install the new version over the old one: your data is kept.",
-        ],
-      },
-      {
-        title: "If Windows or your browser warns you",
-        steps: [
-          "Why: the Windows version isn't yet signed with a paid Microsoft code-signing certificate, so Windows and your browser don't recognise the publisher and warn about any new, unsigned app, for example with a “suspicious download” message. For Chapters Budget these warnings are expected and can be ignored; the download comes straight from this site.",
-          "Microsoft Edge says “Budget-Setup.exe isn't commonly downloaded”: in the Downloads panel, point at the file, click … (More actions) → Keep, then Show more → Keep anyway.",
-          "Your browser says “Suspicious download blocked” (or that the file may be dangerous or is unverified): this is only because the app isn't signed, and it's safe to ignore for Chapters Budget. In Chrome, open the downloads list (the ⬇ icon), click the arrow or ⋮ beside Budget-Setup.exe and choose Download suspicious file (or Keep).",
-          "Windows says “Windows protected your PC” (SmartScreen) when you run the installer: click More info, then Run anyway. You'll see this once; the app opens normally after that.",
-          "Windows 11 says “Smart App Control blocked an app that may be unsafe”, with no Run anyway button: Smart App Control doesn't allow unsigned apps at all. To use Budget, open Windows Security → App & browser control → Smart App Control settings and choose Off. Recent Windows 11 updates let you turn it back on later in the same place, but Budget, and future updates of it, may then be blocked again.",
-          "Your antivirus quarantines Budget: some antivirus tools are wary of new apps built with Python. Restore it from the antivirus's quarantine and mark it as allowed, or contact us at the support address below.",
         ],
       },
     ],

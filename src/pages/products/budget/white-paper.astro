@@ -901,7 +901,8 @@ const toc = [
 					inputs, the rows behind them and what each column means.</li>
 				<li><b>Snapshots</b> are single HTML files with the same charts. Without transaction details they hold totals
 					only; the Retirement report then shows chances, percentages of today's savings and percentages of each
-					year's spending instead of dollar amounts.</li>
+					year's spending instead of dollar amounts. <i>Show which profile it's from</i> (on by default) puts the
+					profile's name in the header and the file name; unticked, the file doesn't name it.</li>
 				<li><b>Password-protected snapshots</b> (Save snapshot › Protect with a password): the snapshot is
 					encrypted in the browser before it is saved, with AES-256-GCM; the key is derived from the password
 					with PBKDF2-SHA256, 600,000 iterations and a random 16-byte salt, with a random 12-byte nonce per

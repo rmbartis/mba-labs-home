@@ -932,7 +932,13 @@ const toc = [
 					outside files back where they were (statement CSVs it lacks removed; nothing else in those folders
 					touched) and checks every file's SHA-256 again. On a computer with another home folder the folder
 					settings are moved to it. Keychain items (Plaid,
-					AI keys) are not included.</li>
+					AI keys) are not included. A restore can also bring back only some parts: the rules (with the
+					overlaps marked as intended), the budget (with its earlier versions), the chapters (their own
+					section of the settings file), saved Spending explorer views and Ask history, each of which nothing
+					else depends on. Everything else is one part, Program data, restored together; restoring it with a
+					part unticked keeps that part as it is. Each part is compared before and checked after (by SHA-256,
+					or for chapters by their names and dates), and the current folder is saved to Backups first. The
+					app's own safety copies in Backups can be restored the same way, as an undo.</li>
 				<li><b>Statements</b> are imported once into the profile's transaction store (SQLite, indexed by
 					account and date, description and amount): only date, description, amount, the bank's category, bank
 					and account type are kept. A row whose (date, description, amount) is already stored for the same

@@ -96,6 +96,11 @@ const toc = [
 				<li><b>Today's dollars and future dollars.</b> Retirement figures are simulated in future
 					(nominal) dollars and shown in today's dollars by default, by dividing each path's amounts by that
 					path's own cumulative inflation. The View control switches between the two.</li>
+				<li><b>Every typed value is range-checked, twice.</b> Each box has limits (for example a birth year
+					from 1900 to this year, a claiming age from 62 to 70, a return from &minus;10% to 20% a year, no single
+					amount over $100,000,000). The page checks a value as you leave the box, and the app checks it again
+					before saving, so a value outside its limits never reaches a calculation in this paper. Unusual but
+					possible values are kept and flagged. The app's Help lists every box and its limits.</li>
 			</ul>
 		</section>
 

@@ -947,9 +947,9 @@ const toc = [
 					checking it reads back byte for byte; an interrupted conversion finishes at the next unlock. Five
 					wrong passwords: a minute's wait. The unlock screen is an ordinary sign-in form (user name = the
 					profile's name, current-password), so password managers fill and save it.</li>
-				<li><b>Touch ID / Windows Hello</b> (per profile, turned on with its password): the profile's key is
+				<li><b>Touch ID / Windows Hello / fingerprint</b> (per profile, turned on with its password): the profile's key is
 					stored in the system keychain under the profile's name and read only after the operating system
-					confirms the person (LocalAuthentication on macOS, UserConsentVerifier on Windows); the first 24 hex
+					confirms the person (LocalAuthentication on macOS, UserConsentVerifier on Windows, the KeyguardManager confirm screen on an Android tablet); the first 24 hex
 					characters of SHA-256("CBBIO1" ‖ key), kept in the profile list, reject any other key. The keychain
 					item itself is protected by the computer login, as the Plaid and AI keys are. Changing the password
 					keeps it; turning encryption off or deleting the profile removes it.</li>

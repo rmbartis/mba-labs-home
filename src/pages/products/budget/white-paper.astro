@@ -70,7 +70,7 @@ const toc = [
 				<span class="crumb-inline">Budget › Budget › Edit budget › Taxes</span> means: the Budget tab, the
 				Budget group on its ribbon, the Edit budget button, then the Taxes card inside it. The app's own
 				Help (top right, beside Ask, and the <b>Help</b> link on every panel's heading, which opens it at that
-				panel) covers how to use each screen, and the Training guide (Appearance › Enable Training Guide) shows
+				panel) covers how to use each screen, and the Training guide (Settings › Enable Training Guide) shows
 				each one on a sample household; this paper covers the arithmetic.</p>
 			<p><b>Checking a figure.</b> Every report, table and chart in the app has a download icon at its
 				top right. It writes a CSV with the figures shown, the inputs they were worked out from, the rows
@@ -892,7 +892,7 @@ const toc = [
 		<section class="pv-section" id="wp-snapshots">
 			<h2>Downloads, snapshots and privacy</h2>
 			<p class="crumb">In the app: the <b>download icon</b> on every report and table · <b>Snapshot</b> and
-				<b>Print</b> (top right) · <b>Data › Backup</b> · <b>Appearance › Training</b></p>
+				<b>Print</b> (top right) · <b>Data › Backup</b> · <b>Data › Profiles</b> · <b>Settings › Training</b></p>
 			<ul>
 				<li><b>Downloads</b> are CSV files in ~/Chapters Budget/Exports, readable only by you: the figures, the
 					inputs, the rows behind them and what each column means.</li>
@@ -929,7 +929,14 @@ const toc = [
 					rows replace that account's earlier Plaid rows. Run / Merge reads the store and applies chapters and
 					categories; an original file is removed only if its exact content (SHA-256) is in the store.</li>
 				<li><b>Profiles</b>: each has its own folder, store, settings and keychain items (service names carry
-					the profile's id); a backup holds one profile.</li>
+					the profile's id); a backup holds one profile. A new profile can start from a backup: the backup's
+					folder files are written as they are, the files it kept in other folders (statements, rules, budget
+					file, merged.csv, workbook) go inside the new profile's folder, its folder settings are pointed there,
+					and every file is checked against the manifest's SHA-256; nothing outside the new folder is written,
+					and a backup that doesn't check out makes no profile.</li>
+				<li><b>Plaid key sets</b>: more than one set of Plaid keys per profile, all in the profile's single
+					keychain item; each bank remembers the set it was linked with and is reconnected, synced and
+					disconnected with that set's keys.</li>
 				<li><b>Encryption at rest</b> (per profile, Data › Profiles): a random 256-bit key, wrapped with
 					AES-256-GCM under a key from the password (PBKDF2-SHA256, 600,000 iterations, random 16-byte salt);
 					a new password re-wraps the key only. Every file the app reads or writes in the profile goes through
@@ -938,12 +945,23 @@ const toc = [
 					re-encrypting. The transaction store is decrypted into memory and written back encrypted. Exports
 					and the statements inbox stay readable on purpose. Turning it on or off converts each file in place,
 					checking it reads back byte for byte; an interrupted conversion finishes at the next unlock. Five
-					wrong passwords: a minute's wait.</li>
+					wrong passwords: a minute's wait. The unlock screen is an ordinary sign-in form (user name = the
+					profile's name, current-password), so password managers fill and save it.</li>
+				<li><b>Touch ID / Windows Hello</b> (per profile, turned on with its password): the profile's key is
+					stored in the system keychain under the profile's name and read only after the operating system
+					confirms the person (LocalAuthentication on macOS, UserConsentVerifier on Windows); the first 24 hex
+					characters of SHA-256("CBBIO1" ‖ key), kept in the profile list, reject any other key. The keychain
+					item itself is protected by the computer login, as the Plaid and AI keys are. Changing the password
+					keeps it; turning encryption off or deleting the profile removes it.</li>
+				<li><b>Auto-lock</b> (per encrypted profile: never, 5, 15 or 30 minutes, 1 or 4 hours): clicks and typing
+					in the app count as use, the page's own checks don't, and time asleep counts as no use (wall-clock
+					time). The page warns 60 seconds before; then the key is dropped from memory and every request but the
+					unlock screen's is refused until it's unlocked again. Closing the app's tab, or quitting, locks it too.</li>
 				<li><b>Files on your computer:</b> ~/Chapters Budget and everything in it are owner-only (folders 700,
 					files 600 on macOS): the app sets this at each start and creates every file that way (umask 077).
 					Data files it writes in folders you chose elsewhere — merged.csv, the statement CSVs, the budget and
 					rules files, the run log — are made owner-only too.</li>
-				<li><b>Training data</b> (Appearance › Enable Training Guide): a sample household installed in the
+				<li><b>Training data</b> (Settings › Enable Training Guide): a sample household installed in the
 					hidden folder ~/Chapters Budget/.training, with its own statements, cache and settings; while it is
 					on, every file the app reads or writes is in that folder. Its dates are moved forward by whole months
 					so its newest transaction falls in the current month (the month before, early in a month): a month

@@ -912,8 +912,10 @@ const toc = [
 					Passwords must be at least 8 characters.</li>
 				<li><b>Backups</b> (Data › Backup): every file in ~/Chapters Budget except Backups, Exports and the
 					training sample, plus what the app uses elsewhere (Data › Folders and files): every statement CSV
-					Run / Merge reads, the rules and budget files, merged.csv and the Excel output, each with where it
-					was (relative to the home folder), zipped with a manifest of each file's SHA-256, the app version and
+					Run / Merge reads and the Excel output, each with where it was (relative to the home folder). The
+					rules file, the budget file and merged.csv are always in the profile's own folder (no setting can
+					point them elsewhere, so nothing outside the app can change or replace them); an older backup that
+					held them from another folder restores them into the profile's folder. All of it is zipped with a manifest of each file's SHA-256, the app version and
 					the data format.
 					The zip is encrypted in the app's page before it is saved: AES-256-GCM, key from the password by
 					PBKDF2-SHA256 with 600,000 iterations and a random 16-byte salt, a random 12-byte nonce; the file is
@@ -963,8 +965,8 @@ const toc = [
 					unlock screen's is refused until it's unlocked again. Closing the app's tab, or quitting, locks it too.</li>
 				<li><b>Files on your computer:</b> ~/Chapters Budget and everything in it are owner-only (folders 700,
 					files 600 on macOS): the app sets this at each start and creates every file that way (umask 077).
-					Data files it writes in folders you chose elsewhere — merged.csv, the statement CSVs, the budget and
-					rules files, the run log — are made owner-only too.</li>
+					Statement CSVs in a statements folder you chose elsewhere are made owner-only too; the rules, the
+					budget, merged.csv and the run log are always inside ~/Chapters Budget.</li>
 				<li><b>Training data</b> (Settings › Enable Training Guide): a sample household installed in the
 					hidden folder ~/Chapters Budget/.training, with its own statements, cache and settings; while it is
 					on, every file the app reads or writes is in that folder. Its dates are moved forward by whole months

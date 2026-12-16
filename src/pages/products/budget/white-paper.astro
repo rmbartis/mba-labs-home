@@ -970,10 +970,14 @@ const toc = [
 					characters of SHA-256("CBBIO1" ‖ key), kept in the profile list, reject any other key. The keychain
 					item itself is protected by the computer login, as the Plaid and AI keys are. Changing the password
 					keeps it; turning encryption off or deleting the profile removes it.</li>
-				<li><b>Auto-lock</b> (per encrypted profile: never, 5, 15 or 30 minutes, 1 or 4 hours): clicks and typing
-					in the app count as use, the page's own checks don't, and time asleep counts as no use (wall-clock
-					time). The page warns 60 seconds before; then the key is dropped from memory and every request but the
-					unlock screen's is refused until it's unlocked again. Closing the app's tab, or quitting, locks it too.</li>
+				<li><b>Auto-lock and keep running</b> (per profile: never, 5, 15 or 30 minutes, 1 or 4 hours; 30 by
+					default): clicks and typing in the app count as use, the page's own checks don't, and time asleep counts
+					as no use (wall-clock time). The page warns 60 seconds before. An encrypted profile then drops its key
+					from memory; one that isn't encrypted is put away behind a Welcome back page. Either way every request but
+					the lock page's is refused until it's unlocked or continued, and the app itself keeps running: it no
+					longer quits when its page goes quiet (browsers throttle hidden tabs, so silence says nothing). Closing
+					the window locks an encrypted profile and keeps the app running in the Dock or tray, or quits it if set
+					to. A newer version opened while it runs replaces it.</li>
 				<li><b>Files on your computer:</b> ~/Chapters Budget and everything in it are owner-only (folders 700,
 					files 600 on macOS): the app sets this at each start and creates every file that way (umask 077).
 					Statement CSVs in a statements folder you chose elsewhere are made owner-only too; the rules, the

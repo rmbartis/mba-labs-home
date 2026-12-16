@@ -137,7 +137,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Profiles: completely separate budgets (say, a parent's), each with its own data, folders and keys, started empty, from your settings or from a backup",
       "Encryption at rest, if you want it: each profile encrypted on disk with its own password, unlocked with your password manager, Touch ID, Windows Hello or the tablet's fingerprint",
       "Always ready: the app keeps running; after a time of no use the page locks (an encrypted profile asks for its password) and you carry on where you left off",
-      "Backup and restore: one file with everything, encrypted with a password you choose; restore all of it or only the parts you pick (rules, budget, chapters…), compared first, checked byte for byte, and undone from the app's own safety copies",
+      "Backup/Restore: one file with everything, encrypted with a password you choose; restore all of it or only the parts you pick (rules, budget, chapters…), compared first, checked byte for byte, and undone from the app's own safety copies",
       "Checks what you type: every box knows its range, so an extra zero, a month 13 or a typo is caught before it's saved",
       "Training guide: learn the app on a sample household, with your own data untouched",
       "Four workspaces (Budget, Investments, Retirement and Data), in your web browser on a Mac or PC or as an app on an Android tablet; no Excel required, and an optional Excel workbook is kept up to date",

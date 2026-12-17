@@ -108,7 +108,7 @@ const toc = [
 		<section class="pv-section" id="wp-merge">
 			<h2>From statements to one list of transactions</h2>
 			<p class="crumb">In the app: <b>Run / Merge</b> (beside the tabs) · <b>Data › Folders and
-				files</b> · <b>Data › Banks</b> · <b>Budget › Sync</b></p>
+				files</b> · <b>Data › Statement formats</b> · <b>Budget › Sync</b></p>
 			<p>Every run follows the same steps, and the result is one file, <code>merged.csv</code>, that all the
 				budget figures are built from.</p>
 			<ol>
@@ -479,7 +479,7 @@ const toc = [
 
 		<section class="pv-section" id="wp-accounts">
 			<h2>Accounts, net worth and savings goals</h2>
-			<p class="crumb">In the app: <b>Investments › Accounts · Net worth</b> · <b>Investments › Savings goals · Accounts report</b></p>
+			<p class="crumb">In the app: <b>Data › Accounts</b> · <b>Investments › Net worth · Savings goals · Accounts report</b></p>
 			<ul>
 				<li><b>One table for every account,</b> in two sections: Banking (checking, savings, cards and loans)
 					and Investments (with each one's plan type, tax type, whose money it is and, for an HSA, its coverage),
@@ -520,7 +520,7 @@ const toc = [
 					growing, or past the date; Reached; Too new to tell until there is a month of history.</li>
 				<li><b>Progress report:</b> the glide path is a straight line from where you started to the target; the
 					dotted line is where you'll be at your current pace.</li>
-				<li><b>Owners and the Showing switch</b> (Investments › Accounts, Owner column): each account
+				<li><b>Owners and the Showing switch</b> (Data › Accounts, Owner column): each account
 					belongs to one person or is Joint (the default; an IRA, 401(k) or HSA always has one owner), with one
 					owner setting for bank and investment accounts alike. Showing
 					a person keeps their own accounts and the joint ones; Everyone keeps all. A transaction belongs to its
@@ -555,7 +555,7 @@ const toc = [
 			<ul>
 				<li><b>Where holdings come from:</b> Plaid's investments data at each Sync; a brokerage positions file
 					when Plaid gives only a balance (quantity, price and cost basis as of the file, value following the
-					latest Plaid balance); or accounts you type in (Investments › Accounts) with a value and a rough mix.</li>
+					latest Plaid balance); or accounts you type in (Data › Accounts) with a value and a rough mix.</li>
 				<li><b>Total</b> = the sum of every holding's value. <b>Change this month / year to date</b> = today's
 					total − the total at the end of last month / last year, from the values the app has recorded.</li>
 				<li><b>Asset class.</b> Each holding counts in stocks, bonds, cash, real estate or other by its security
@@ -650,6 +650,46 @@ const toc = [
 					60–63); IRA $7,500 (+$1,100 at 50+); HSA $4,400 / $8,750 (+$1,000 at 55+).</li>
 				<li>Transfers between your own accounts, rollovers and maturities aren't contributions. Plaid can't tell
 					your 401(k) money from your employer's, so a 401(k) total may include the employer's share.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="wp-college">
+			<h2>College plan</h2>
+			<p class="crumb">In the app: <b>Investments › College</b> (⚙ Settings, Recommendations)</p>
+			<ul>
+				<li><b>The children</b> are the household's (Retirement › Household › Children), each with a birth date
+					(1 July of the birth year when only the year is known). College starts on the first 1 September on
+					or after the birthday at the start age (18 unless you change it), for a number of years (4).</li>
+				<li><b>Saved now</b> = the balances of the accounts linked to the child (a vehicle's account, and
+					investment accounts whose <i>For whom</i> is the child's name), an amount typed in, or both.</li>
+				<li><b>Vehicles</b>: a savings account, an investment, a 529, a Coverdell ESA, a custodial (UTMA/UGMA)
+					account or other, each adding an amount weekly (×52 a year), bi-weekly (×26), monthly (×12),
+					semi-annually (×2) or annually. Each month a vehicle grows by its yearly rate as a monthly compound
+					rate, (1 + rate)<sup>1/12</sup> − 1, and gets a twelfth of its yearly amount; the yearly amount can
+					rise by a set percentage each year.</li>
+				<li><b>Rates</b> come from the expected returns in Retirement › Markets: a savings account earns the
+					cash rate; a 529 or Coverdell follows an age-based mix, the share in stocks falling evenly from 90% at
+					birth to 20% when college starts (the rest in bonds), or the account's own mix; another linked account
+					uses its own stocks/bonds/cash mix from its holdings, or 60/40 without one; any vehicle can have its own
+					rate. Rate = Σ (share × that asset class's expected return).</li>
+				<li><b>The need on the first day</b> = Σ over the college years k = 0 … n−1 of (cost per year in today's
+					dollars × (1 + cost rise)<sup>t + k</sup>) ÷ (1 + r)<sup>k</sup>, where t is the years until college
+					starts, the cost rise is 5% a year unless you change it, and r is the savings' blended rate when
+					college starts (money not yet spent keeps growing). If contributions continue during college, their
+					value on the same basis is taken off. The need is a total for all years, or a cost per year × years.</li>
+				<li><b>Status:</b> On track when the projected savings on the first day ≥ the need; Short by the
+					difference otherwise.</li>
+				<li><b>The chart's need line</b> = the first-day need ÷ (1 + cost rise)<sup>(time still to go)</sup>:
+					the need in each month's college prices. Where a child's savings line reaches it, the savings would
+					pay for college at that month's prices. Click for a readout of every child on that month; click a
+					line for that child's year-by-year table and its CSV.</li>
+				<li><b>Today's dollars</b> (an option) divide each month's figures by (1 + inflation)<sup>years from
+					now</sup>, with the inflation in Retirement › Markets.</li>
+				<li><b>Recommendations</b> change one vehicle per child, the one adding the most: for a child who is
+					short, the smallest whole-dollar amount (at its own frequency) that makes the projected savings meet
+					the need, found by bisection on the projection itself (a new 529 when there is no vehicle); for a
+					child who is ahead, the smallest amount that still meets it. A dialog shows each change and its
+					effect; nothing changes until you accept.</li>
 			</ul>
 		</section>
 

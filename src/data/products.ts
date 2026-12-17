@@ -120,6 +120,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Net worth month by month: cash, investments, your home and car, and debts; click any month for it account by account",
       "Every account in one table, bank and investment, including ones you type in, with one owner each",
       "529 and custodial accounts kept apart: a 529 counts in net worth but not as retirement money, and a child's custodial account counts in neither",
+      "College plan for each child: what college will cost, what's saved and what each 529 or savings account adds, a chart of savings against the need, and recommendations you can accept",
       "Savings goals: a target and date for each goal, funded from one or more savings accounts, with an honest read on your progress",
       "Retirement projection: 10,000 possible markets show the chance your money lasts, how much you could spend and what a bad first year would do",
       "Scenarios: your plan beside up to three what-ifs, changing markets, spending, claiming ages, any setting or the household itself, with Add to plan when one wins",

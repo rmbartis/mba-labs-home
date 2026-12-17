@@ -485,7 +485,9 @@ const toc = [
 					and Investments (with each one's plan type, tax type, whose money it is and, for an HSA, its coverage),
 					including accounts you type in: an investment one with a value, a date and a rough mix, a bank one
 					(a CD, cash, a loan) with a balance on a date, carried forward until a newer one. Changing an account's
-					type moves it between the sections.</li>
+					type moves it between the sections. Any heading sorts the table (each section on its own, remembered).
+					One <i>Label / For whom</i> box names each account; for money that isn't for retirement it is also who
+					the money is for, and a child's name in it links the account to their college plan.</li>
 				<li><b>Balance or Available.</b> Balance is the bank's posted balance (for a card or loan, what you owe
 					on posted charges). Available is what you can use now: for checking and savings the balance less
 					pending items and holds; for a card, the credit left. The one you pick is used for the totals and
@@ -661,9 +663,11 @@ const toc = [
 					(1 July of the birth year when only the year is known). College starts on the first 1 September on
 					or after the birthday at the start age (18 unless you change it), for a number of years (4).</li>
 				<li><b>Saved now</b> = the balances of the accounts linked to the child (a vehicle's account, and
-					investment accounts whose <i>For whom</i> is the child's name), an amount typed in, or both.</li>
-				<li><b>Vehicles</b>: a savings account, an investment, a 529, a Coverdell ESA, a custodial (UTMA/UGMA)
-					account or other, each adding an amount weekly (×52 a year), bi-weekly (×26), monthly (×12),
+					investment accounts whose <i>Label / For whom</i> names the child as a whole word), an amount typed in,
+					or both.</li>
+				<li><b>Vehicles</b>: a linked account (its name, balance and kind: a 529 plan a 529, an education savings
+					account a Coverdell, UTMA/UGMA custodial, a bank account savings, else an investment) or one typed in as
+					a savings account, an investment, a 529, a Coverdell ESA, a custodial (UTMA/UGMA) account or other, each adding an amount weekly (×52 a year), bi-weekly (×26), monthly (×12),
 					semi-annually (×2) or annually. Each month a vehicle grows by its yearly rate as a monthly compound
 					rate, (1 + rate)<sup>1/12</sup> − 1, and gets a twelfth of its yearly amount; the yearly amount can
 					rise by a set percentage each year.</li>

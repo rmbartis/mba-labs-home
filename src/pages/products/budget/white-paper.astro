@@ -503,7 +503,10 @@ const toc = [
 					Cash, other and debts are each account's month-end value as above, carried forward from its last known
 					value; investments are the Growth series (statements, balance readings, or values rebuilt from past
 					prices); assets are Retirement › Assets at today's value for the months held (start to end). With
-					investments, net worth starts at the first month of their history, so it doesn't jump when it begins.</li>
+					investments, net worth starts at the first month of their history, so it doesn't jump when it begins.
+					Each investment account says <i>whose money</i> it is: <i>Ours, for retirement</i> (counted);
+					<i>Ours, set aside</i>, such as a 529 (counted, on its own Set aside line); or <i>Held for someone
+					else</i>, such as a custodial UTMA/UGMA account (shown below the total, not counted).</li>
 				<li><b>Goal progress:</b> saved so far = the funding accounts' balances × each goal's share of them;
 					needed per month = (target − saved) ÷ months left.</li>
 				<li><b>Your pace</b> = the goal's average growth per month over the last 3 full months.</li>
@@ -679,7 +682,9 @@ const toc = [
 				<li><b>Planned expenses</b> fall in their own years (triangles on the chart). Unticking one in the
 					projection removes it from the projection only.</li>
 				<li><b>Balances by tax type:</b> taxable, tax-deferred (IRA, 401(k)), tax-free (Roth) and HSA, from your
-					investment accounts; any account can be left out.</li>
+					investment accounts; any account can be left out. Accounts <i>set aside</i> for something else (a 529
+					starts that way) are out unless ticked, and ones <i>held for someone else</i> (custodial accounts) are
+					never in it, so college money isn't counted as tax-free retirement money.</li>
 				<li><b>Mix:</b> your accounts' current stocks / bonds / cash mix (real estate counts as stocks;
 					holdings that can't be classified are spread like the rest, or 60/40 when nothing is classified), or
 					your target allocation.</li>

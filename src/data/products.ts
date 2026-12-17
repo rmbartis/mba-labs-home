@@ -118,6 +118,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Investments: value over time, asset mix against your target with drift alerts, every holding with its gain, your personal and portfolio returns, dividends, interest and fees, and contributions against the IRS limits",
       "Accounts: every balance in one place, each account's change over any period, and a cash safety net that says how many months of spending your cash covers",
       "Net worth month by month: cash, investments, your home and car, and debts; click any month for it account by account",
+      "Every account in one table, bank and investment, including ones you type in, with one owner each",
       "529 and custodial accounts kept apart: a 529 counts in net worth but not as retirement money, and a child's custodial account counts in neither",
       "Savings goals: a target and date for each goal, funded from one or more savings accounts, with an honest read on your progress",
       "Retirement projection: 10,000 possible markets show the chance your money lasts, how much you could spend and what a bad first year would do",

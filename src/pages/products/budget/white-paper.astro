@@ -481,6 +481,10 @@ const toc = [
 			<h2>Accounts, net worth and savings goals</h2>
 			<p class="crumb">In the app: <b>Investments › Accounts · Net worth</b> · <b>Investments › Savings goals · Accounts report</b></p>
 			<ul>
+				<li><b>One table for every account,</b> in two sections: Banking (checking, savings, cards and loans)
+					and Investments (with each one's plan type, tax type, whose money it is and, for an HSA, its coverage),
+					including investment accounts you type in with a value, a date and a rough mix. Changing an account's
+					type moves it between the sections.</li>
 				<li><b>Balance or Available.</b> Balance is the bank's posted balance (for a card or loan, what you owe
 					on posted charges). Available is what you can use now: for checking and savings the balance less
 					pending items and holds; for a card, the credit left. The one you pick is used for the totals and
@@ -505,7 +509,7 @@ const toc = [
 					prices); assets are Retirement › Assets at today's value for the months held (start to end). With
 					investments, net worth starts at the first month of their history, so it doesn't jump when it begins.
 					Each investment account says <i>whose money</i> it is: <i>Ours, for retirement</i> (counted);
-					<i>Ours, exclude from retirement</i>, such as a 529 (counted, on its own Set aside line); or <i>Held for someone
+					<i>Ours, exclude from retirement</i>, such as a 529 (counted, on its own Excluded from retirement line); or <i>Held for someone
 					else</i>, such as a custodial UTMA/UGMA account (shown below the total, not counted).</li>
 				<li><b>Goal progress:</b> saved so far = the funding accounts' balances × each goal's share of them;
 					needed per month = (target − saved) ÷ months left.</li>
@@ -515,8 +519,9 @@ const toc = [
 					growing, or past the date; Reached; Too new to tell until there is a month of history.</li>
 				<li><b>Progress report:</b> the glide path is a straight line from where you started to the target; the
 					dotted line is where you'll be at your current pace.</li>
-				<li><b>Owners and the Showing switch</b> (Accounts' Owner column; Investments › Settings): each account
-					belongs to one person or is Joint (the default; an IRA, 401(k) or HSA always has one owner). Showing
+				<li><b>Owners and the Showing switch</b> (Investments › Accounts, Owner column): each account
+					belongs to one person or is Joint (the default; an IRA, 401(k) or HSA always has one owner), with one
+					owner setting for bank and investment accounts alike. Showing
 					a person keeps their own accounts and the joint ones; Everyone keeps all. A transaction belongs to its
 					account (Plaid rows by institution, type and last four digits; statement files by bank and account
 					type), so every total, report, drill-down and download is the same arithmetic over the kept rows.
@@ -549,7 +554,7 @@ const toc = [
 			<ul>
 				<li><b>Where holdings come from:</b> Plaid's investments data at each Sync; a brokerage positions file
 					when Plaid gives only a balance (quantity, price and cost basis as of the file, value following the
-					latest Plaid balance); or manual accounts you enter with a value and a rough mix.</li>
+					latest Plaid balance); or accounts you type in (Investments › Accounts) with a value and a rough mix.</li>
 				<li><b>Total</b> = the sum of every holding's value. <b>Change this month / year to date</b> = today's
 					total − the total at the end of last month / last year, from the values the app has recorded.</li>
 				<li><b>Asset class.</b> Each holding counts in stocks, bonds, cash, real estate or other by its security
@@ -682,7 +687,7 @@ const toc = [
 				<li><b>Planned expenses</b> fall in their own years (triangles on the chart). Unticking one in the
 					projection removes it from the projection only.</li>
 				<li><b>Balances by tax type:</b> taxable, tax-deferred (IRA, 401(k)), tax-free (Roth) and HSA, from your
-					investment accounts; any account can be left out. Accounts <i>set aside</i> for something else (a 529
+					investment accounts; any account can be left out. Accounts <i>excluded from retirement</i> (a 529
 					starts that way) are out unless ticked, and ones <i>held for someone else</i> (custodial accounts) are
 					never in it, so college money isn't counted as tax-free retirement money.</li>
 				<li><b>Mix:</b> your accounts' current stocks / bonds / cash mix (real estate counts as stocks;

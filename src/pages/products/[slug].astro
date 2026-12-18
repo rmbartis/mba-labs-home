@@ -303,7 +303,17 @@ const deck = p.deck ?? [];
 		if (!box) return;
 		const OS = { 'Budget-macOS.zip': 'macOS', 'Budget-Setup.exe': 'Windows', 'Budget-Android.apk': 'Android tablet' };
 		fetch(box.dataset.src, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
-			const vs = ((d && d.versions) || []).slice(1);          // the first is the current download above
+			// a release made again with the same notes (e.g. after a failed check) is listed once: the newest
+			// (the list is newest first, so the first time a note is seen is its latest release)
+			const seen = new Set();
+			const uniq = ((d && d.versions) || []).filter((v) => {
+				const k = String(v.notes || '').replace(/\s+/g, ' ').trim();
+				if (!k) return true;
+				if (seen.has(k)) return false;
+				seen.add(k);
+				return true;
+			});
+			const vs = uniq.slice(1);                                  // the first is the current download above
 			if (!vs.length) return;
 			const ul = box.querySelector('ul');
 			for (const v of vs) {

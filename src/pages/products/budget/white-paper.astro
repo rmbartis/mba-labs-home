@@ -496,6 +496,11 @@ const toc = [
 					on posted charges). Available is what you can use now: for checking and savings the balance less
 					pending items and holds; for a card, the credit left. The one you pick is used for the totals and
 					every goal.</li>
+				<li><b>How fresh a balance is.</b> Under each Plaid balance: <i>as of</i> when Plaid last got fresh data
+					from the bank (Plaid's own record, read free with each Sync, not the time you synced) and the account's
+					newest transaction. It turns amber when the bank was more than 2 days behind at your last Sync. Not
+					having synced lately is shown once, at the top of every screen: <i>Last Sync Dec 11 (7 days ago) ·
+					Update now</i>.</li>
 				<li><b>Totals:</b> Cash (on hand) = checking + savings; Debits = what you owe on cards and loans; Net
 					(available) = what you have − what you owe.</li>
 				<li><b>Past balances.</b> Plaid gives only today's balance, so the app works back (and forward) from a
@@ -927,6 +932,12 @@ const toc = [
 					out).</li>
 				<li><b>Medicare surcharge (IRMAA)</b> years are flagged: income above the first threshold ($218,000 joint,
 					$109,000 single, 2026) while someone is 65 or older; premiums rise two years later.</li>
+				<li><b>In words:</b> under the table, written from the results each time: which strategy comes out ahead in
+					the model and the one your plan uses (strategies within $1,000 or 0.1% are called effectively the same,
+					not a win); why, for each strategy with its own numbers (what it converts and when, the first RMD, lifetime
+					tax, what's left, the chance the money lasts, surcharge years); the method; and the assumptions (tax tables'
+					year, when it was worked out, estimates not advice). The CSV download carries the same words in a
+					<i>Summary</i> section, so it stands on its own when shared.</li>
 				<li><i>Use in my plan</i> makes the projection convert that way.</li>
 			</ul>
 		</section>

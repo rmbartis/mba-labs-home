@@ -129,7 +129,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Income: pensions with their survivor share, paychecks until retirement, other income and distributions, and your personal inflation rate beside the official CPI-U",
       "Taxes built in: federal tax estimated every year from the IRS tables, required minimum distributions, a state rate, property tax from the homes and vehicles you own, and Roth conversion strategies compared",
       "Your last tax return, checked: read Form 1040 and Schedule D from a PDF and see the model's tax next to what you paid; a capital-loss carryover is used in the plan",
-      "A download button on every report and table: a CSV with the figures, the inputs and what each column means",
+      "A download button on every report and table: a CSV with the figures, the inputs and what each column means; and every table sorts by any column",
       "Automatic download from your banks via Plaid, or CSV statements from any bank; brokerage positions from Plaid or your broker's file, and the months before you connected rebuilt from past prices",
       "One Update: sync your banks and merge in one click, then a What changed panel lists price rises, possible duplicate charges, new or stopped subscriptions and anything over pace",
       "One alert indicator that counts what needs your attention, worst first, and a Setup checklist that ticks itself as you get going",

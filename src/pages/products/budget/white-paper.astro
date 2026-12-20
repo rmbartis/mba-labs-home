@@ -97,7 +97,10 @@ const toc = [
 					season somewhere else, a build year. A transaction dated inside a chapter's range belongs to that
 					chapter; everything else belongs to Home. A range may leave its start blank (from your first
 					transaction) or its end blank (ongoing), so "Working years" and "Retired" can split your whole
-					history at one date.</li>
+					history at one date. Each chapter is one of three kinds: a <i>place</i> (where you are; it gets its
+					own budget), a <i>period</i> (a stage of life; it decides which months count) or a <i>project</i>
+					(paid for alongside normal life). Two chapters of the same kind can't share a day, so a day is in at
+					most one place; a day in no place is Home.</li>
 				<li><b>Today's dollars and future dollars.</b> Retirement figures are simulated in future
 					(nominal) dollars and shown in today's dollars by default, by dividing each path's amounts by that
 					path's own cumulative inflation. The View control switches between the two.</li>
@@ -183,6 +186,9 @@ const toc = [
 					retired months only. If that leaves fewer months than the timeframe asks for, the months field is
 					outlined in yellow with the reason, and Summary's Budget Period shows the months actually used, with
 					a note. One-time charges you mark as one-offs (Exclude / One-offs) are never in a budget.</p>
+				<p><b>Projects:</b> a project's transactions are taken out of every ongoing budget, average,
+					confidence band and the payment schedules, but its days stay in the timeframe: life went on at home
+					(or in a place) while the remodel was paid for, so those months still count for everyday spending.</p>
 				<p><b>Calculated monthly amount</b> = the category's spending in that bucket ÷ the bucket's days ×
 					30.437</p>
 				<p class="ex">Example: Groceries at Home, $5,400 over 240 Home days → 5,400 ÷ 240 × 30.437 =

@@ -182,7 +182,7 @@ const toc = [
 					ticked chapter, unticked wins. So with "Working years" unticked, the budget is built from your
 					retired months only. If that leaves fewer months than the timeframe asks for, the months field is
 					outlined in yellow with the reason, and Summary's Budget Period shows the months actually used, with
-					a note.</p>
+					a note. One-time charges you mark as one-offs (Exclude / One-offs) are never in a budget.</p>
 				<p><b>Calculated monthly amount</b> = the category's spending in that bucket ÷ the bucket's days ×
 					30.437</p>
 				<p class="ex">Example: Groceries at Home, $5,400 over 240 Home days → 5,400 ÷ 240 × 30.437 =
@@ -478,6 +478,20 @@ const toc = [
 					words of the description, digits removed) with the same original bank category landing in two or more
 					of your categories, at least 4 transactions; the same merchant under a different bank category counts
 					as a different merchant. "It's right: keep the split" ignores it.</li>
+				<li><b>Your income changed</b> (in Alerts): a payer that paid you in at least 6 of the 12 months before
+					its last payment (an Income or Paycheck sub-category) and then nothing for 60 days has <i>stopped</i>; a
+					payer never seen before, paid 3 months in a row and still paying, has <i>started</i>. The change date is the
+					day after the last stopped payment. <i>Set up chapters…</i> adds "Working years" (no start, to the day
+					before) and "Retired" (from it, no end), both Duration 0, and can untick Working years so budgets come from
+					the months since. Not shown when a chapter already starts or ends within a month of the date, or when the
+					date is older than the budget history.</li>
+				<li><b>Large one-time charges</b> (in Alerts): within the budget history, one charge of $1,000 or more that
+					is at least half the median month's spending, or 5× its sub-category's average month without it, from a
+					payee paid in fewer than 3 of the last 12 months, on a line that isn't paid on a schedule. <i>Adds a
+					month</i> = amount ÷ days of history × 30.437. Amber when together they add 10% or more to the monthly
+					budget. <i>One-off</i> moves the charge to Exclude / One-offs (kept as a one-part split, so it never
+					counts in a budget and its own category comes back if it's marked Regular); <i>Regular</i> keeps it and
+					stops asking.</li>
 				<li><b>Mix vs age:</b> the share in stocks of the accounts in your plan against the Vanguard Target
 					Retirement glide path for the older of you (90% stocks until 40, down to 50% at 65, then 30% from about
 					72); more than 15 percentage points either way is a heads-up, shown with the projection's chance the

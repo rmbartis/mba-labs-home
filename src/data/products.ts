@@ -170,7 +170,7 @@ export const PRODUCTS: Record<string, Product> = {
       "<p>Questions about privacy or data handling: <a href=\"mailto:locationbudget@mba-labs.com\">locationbudget@mba-labs.com</a>.</p>",
     supportEmail: "locationbudget@mba-labs.com",
     whitePaperUrl: "/products/budget/white-paper",
-    deck: Array.from({ length: 52 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deck: Array.from({ length: 53 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
     pastVersions: "/downloads/budget/versions.json",
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },

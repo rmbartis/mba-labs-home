@@ -186,9 +186,23 @@ const toc = [
 					retired months only. If that leaves fewer months than the timeframe asks for, the months field is
 					outlined in yellow with the reason, and Summary's Budget Period shows the months actually used, with
 					a note. One-time charges you mark as one-offs (Exclude / One-offs) are never in a budget.</p>
-				<p><b>Projects:</b> a project's transactions are taken out of every ongoing budget, average,
-					confidence band and the payment schedules, but its days stay in the timeframe: life went on at home
-					(or in a place) while the remodel was paid for, so those months still count for everyday spending.</p>
+				<p><b>Projects:</b> a transaction belongs to a project when it falls in the project's dates (any date if
+					it has none) and any of its matchers match: payee contains, category is, account is, amount over. Your
+					own Add to project / Not in it on a transaction win over the matchers; anything already in Exclude never
+					belongs through a matcher. In a project a transaction is shown as Exclude / &lt;project&gt;, so it's out
+					of every ongoing budget, average, confidence band and the payment schedules; its rule category is kept
+					beside it. Its days stay in the timeframe: life went on at home (or in a place) while the remodel was
+					paid for, so those months still count for everyday spending.</p>
+				<p><b>A project's figures:</b> spent = what's in it, net of refunds; left = estimate − spent; time used =
+					days gone ÷ days in its dates. Status: on track while spent ÷ estimate is no more than 10 points ahead
+					of time used, ahead of pace beyond that, over once spent passes the estimate, done after its last date.
+					<b>Maybe</b> lists transactions in its dates not in it whose category is already in the project, or
+					whose payee (the description's first two words, without store numbers) was first seen during the
+					project, for $250 or more.</p>
+				<p><b>Funding:</b> spending uses the savings goals' share first, whichever account paid. Still to pay
+					from cash flow = (estimate − the goals' share) − max(0, spent − the goals' share), never below 0; it's
+					spread evenly over the months from next month to the project's end (next month if it has no end) and
+					counted like a planned expense. A finished project adds nothing.</p>
 				<p><b>Calculated monthly amount</b> = the category's spending in that bucket ÷ the bucket's days ×
 					30.437</p>
 				<p class="ex">Example: Groceries at Home, $5,400 over 240 Home days → 5,400 ÷ 240 × 30.437 =

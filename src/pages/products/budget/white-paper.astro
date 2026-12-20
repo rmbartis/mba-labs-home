@@ -365,8 +365,8 @@ const toc = [
 
 		<section class="pv-section" id="wp-bva">
 			<h2>Budget vs Actual and the chapter comparisons</h2>
-			<p class="crumb">In the app: <b>Budget › Reports</b> → Budget vs Actual · Home vs <i>chapter</i> · Home vs
-				<i>chapter</i> (by sub-cat)</p>
+			<p class="crumb">In the app: <b>Budget › Reports</b> → Budget vs Actual · Home vs Chapter (By month · By
+				sub-category)</p>
 			<div class="formula">
 				<p><b>Label-aware month budget</b> (the tick) = Σ (each bucket's monthly lines × its share of the
 					month's days) + quarterly and twice-a-year bills and taxes due that month. A month at home is measured
@@ -382,9 +382,13 @@ const toc = [
 			<ul>
 				<li>Colours: blue = spent up to the reference, green = room left, yellow / red = over by up to / 25% or
 					more, purple = a scheduled bill paid (pale: due, not paid), grey = no reference.</li>
-				<li><b>Home vs <i>chapter</i></b> (one pair per chapter, named after it) plots spending in the chapter's months against Home, month by month. <b>By
-					sub-cat</b> shows the 25 sub-categories whose average per month differs most between the chapter and
-					Home.</li>
+				<li><b>Home vs Chapter</b> compares the picks you make (two or more): Home and any chapters, or chapters
+					against each other. <b>Home</b> = spending in none of the chapters picked; a chapter = the transactions
+					tagged with it, so one in two picked chapters counts in both. <b>By month</b>: a line per pick, a
+					chapter's line only in its own months. <b>By sub-category</b>: each pick's average a month = its spending
+					÷ the months it has spending in; the 25 sub-categories with the largest spread (highest − lowest pick)
+					are shown. Two picks: bar = the chapter (or the first chapter), tick = the other; three or more: a bar
+					each.</li>
 			</ul>
 		</section>
 

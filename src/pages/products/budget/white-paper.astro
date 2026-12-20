@@ -188,8 +188,9 @@ const toc = [
 					a note. One-time charges you mark as one-offs (Exclude / One-offs) are never in a budget.</p>
 				<p><b>Projects:</b> a transaction belongs to a project when it falls in the project's dates (any date if
 					it has none) and any of its matchers match: payee contains, category is, account is, amount over. Your
-					own Add to project / Not in it on a transaction win over the matchers; anything already in Exclude never
-					belongs through a matcher. In a project a transaction is shown as Exclude / &lt;project&gt;, so it's out
+					own Add to project / Not in it on a transaction win over the matchers; anything already in Exclude
+					belongs through a matcher only when the project's "Also match transactions in Exclude" is ticked, and
+					then only money going out, never income. In a project a transaction is shown as Exclude / &lt;project&gt;, so it's out
 					of every ongoing budget, average, confidence band and the payment schedules; its rule category is kept
 					beside it. Its days stay in the timeframe: life went on at home (or in a place) while the remodel was
 					paid for, so those months still count for everyday spending.</p>

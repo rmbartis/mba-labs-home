@@ -95,7 +95,9 @@ const toc = [
 					taxes</a>), and income sub-categories under Exclude are read as income.</li>
 				<li><b>Home and chapters.</b> A chapter (the app's "label") is a named set of date ranges: a trip, a
 					season somewhere else, a build year. A transaction dated inside a chapter's range belongs to that
-					chapter; everything else belongs to Home.</li>
+					chapter; everything else belongs to Home. A range may leave its start blank (from your first
+					transaction) or its end blank (ongoing), so "Working years" and "Retired" can split your whole
+					history at one date.</li>
 				<li><b>Today's dollars and future dollars.</b> Retirement figures are simulated in future
 					(nominal) dollars and shown in today's dollars by default, by dividing each path's amounts by that
 					path's own cumulative inflation. The View control switches between the two.</li>
@@ -175,6 +177,12 @@ const toc = [
 					at least 12, default 24), clipped to the dates your data covers. Exclude rows never count.</p>
 				<p><b>Days in each bucket:</b> each chapter gets the calendar days its date ranges cover inside the
 					timeframe; Home gets the rest.</p>
+				<p><b>Chapters you leave out:</b> Assumptions lists Home (always used) and every chapter with a tick.
+					An unticked chapter's transactions and days are taken out of the timeframe, and where it overlaps a
+					ticked chapter, unticked wins. So with "Working years" unticked, the budget is built from your
+					retired months only. If that leaves fewer months than the timeframe asks for, the months field is
+					outlined in yellow with the reason, and Summary's Budget Period shows the months actually used, with
+					a note.</p>
 				<p><b>Calculated monthly amount</b> = the category's spending in that bucket ÷ the bucket's days ×
 					30.437</p>
 				<p class="ex">Example: Groceries at Home, $5,400 over 240 Home days → 5,400 ÷ 240 × 30.437 =
@@ -463,6 +471,13 @@ const toc = [
 					choice that's yours (Mix vs age, Setup) can be ignored; it comes back when the stocks share moves more
 					than 5 percentage points from the value it was ignored at, or when more Setup steps are left to do. Red
 					and amber alerts can't be ignored.</li>
+				<li><b>Rules checks</b> (in Alerts, over the budget's timeframe): <i>the share of spending dollars your
+					rules don't sort</i> (only a bank catch-all placed them): under 10% is fine, 10–25% a heads-up you can
+					ignore (it comes back if the share grows 5 points), 25% or more amber. Review lists the bank categories
+					with their top merchants and an Add rule… button. <i>Split merchants:</i> one merchant (the first
+					words of the description, digits removed) with the same original bank category landing in two or more
+					of your categories, at least 4 transactions; the same merchant under a different bank category counts
+					as a different merchant. "It's right: keep the split" ignores it.</li>
 				<li><b>Mix vs age:</b> the share in stocks of the accounts in your plan against the Vanguard Target
 					Retirement glide path for the older of you (90% stocks until 40, down to 50% at 65, then 30% from about
 					72); more than 15 percentage points either way is a heads-up, shown with the projection's chance the

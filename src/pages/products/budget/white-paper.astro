@@ -199,10 +199,14 @@ const toc = [
 					<b>Maybe</b> lists transactions in its dates not in it whose category is already in the project, or
 					whose payee (the description's first two words, without store numbers) was first seen during the
 					project, for $250 or more.</p>
-				<p><b>Funding:</b> spending uses the savings goals' share first, whichever account paid. Still to pay
-					from cash flow = (estimate − the goals' share) − max(0, spent − the goals' share), never below 0; it's
-					spread evenly over the months from next month to the project's end (next month if it has no end) and
-					counted like a planned expense. A finished project adds nothing.</p>
+				<p><b>Funding:</b> a savings goal, retirement savings and/or cash flow. Spending uses the goals' share
+					first, then retirement savings', then cash flow, whichever account paid. Still to come from retirement
+					savings = its share − min(its share, max(0, spent − the goals' share)); still to pay from cash flow =
+					(estimate − goals − retirement) − max(0, spent − goals − retirement), never below 0. Each is spread
+					evenly over the months from next month to the project's end (next month if it has no end). The
+					cash-flow part counts like a planned expense; the retirement part counts in the retirement projection
+					only, withdrawn in the plan's usual order (taxable, tax-deferred with its tax, then Roth). A finished
+					project adds nothing.</p>
 				<p><b>Calculated monthly amount</b> = the category's spending in that bucket ÷ the bucket's days ×
 					30.437</p>
 				<p class="ex">Example: Groceries at Home, $5,400 over 240 Home days → 5,400 ÷ 240 × 30.437 =

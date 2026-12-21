@@ -404,17 +404,32 @@ const toc = [
 				<p><b>YEARLY ITEMS</b> = spent this year on once-a-year and any-time lines, against their yearly
 					budgets.</p>
 				<p><b>By category</b> = the average of the last 12 complete months for each line, against its budget.</p>
+				<p><b>Home vs Chapter, a month's rate</b> = the month's spending in a place ÷ the days you were there ×
+					30.4. A month with fewer than 7 days there isn't drawn for it. <b>Actual dollars</b> = the spending as
+					is.</p>
+				<p class="ex">Example: $4,260 spent over 12 days in Portugal → $4,260 ÷ 12 × 30.4 = <b>$10,792 a
+					month</b>; the other 19 days at home, $3,100 → $3,100 ÷ 19 × 30.4 = <b>$4,960</b>.</p>
+				<p><b>A pick's average a month</b> (the dotted line) = all its spending ÷ all its days × 30.4 (a month's
+					rate), or the mean of its months (actual dollars). The difference shown = (pick − first pick) ÷ first
+					pick.</p>
 			</div>
 			<ul>
 				<li>Colours: blue = spent up to the reference, green = room left, yellow / red = over by up to / 25% or
 					more, purple = a scheduled bill paid (pale: due, not paid), grey = no reference.</li>
-				<li><b>Home vs Chapter</b> compares the picks you make (two or more): Home and any chapters, or chapters
-					against each other. <b>Home</b> = spending in none of the chapters picked; a chapter = the transactions
-					tagged with it, so one in two picked chapters counts in both. <b>By month</b>: a line per pick, a
-					chapter's line only in its own months. <b>By sub-category</b>: each pick's average a month = its spending
-					÷ the months it has spending in; the 25 sub-categories with the largest spread (highest − lowest pick)
-					are shown. Two picks: bar = the chapter (or the first chapter), tick = the other; three or more: a bar
-					each.</li>
+				<li><b>Home vs Chapter</b> has two modes. <b>Places</b>: Home and up to 4 places, all <b>Within</b> one
+					period or all time. <b>Home</b> = spending on days in none of your places; a place = the transactions
+					tagged with it. <b>Periods</b>: two periods, the first compared with; <b>Home only</b> leaves out time
+					in places, <b>Everywhere</b> keeps it. Projects are left out (they have their own report), and so is
+					Exclude.</li>
+				<li><b>By month</b>: a line per pick, only in its own months; a grey dash joins a move from one to
+					another, and every month between the first and last is on the axis.</li>
+				<li><b>By sub-category</b>: each pick's average a month = its spending ÷ the months it has spending in;
+					the 25 sub-categories with the largest spread (highest − lowest pick) are shown, read like Current
+					Month Pace: the tick is the first pick (Home, or the first period), each other pick a bar. An average
+					below $0 (refunds larger than spending) shows as $0, marked "refunds".</li>
+				<li>One value far above the rest (over 1.6× the 90th percentile of the month values, or a sub-category over
+					3× the next largest) no longer sets the scale: it stops at about 1.3× that next level and an arrow gives
+					the figure.</li>
 			</ul>
 		</section>
 

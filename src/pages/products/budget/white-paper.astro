@@ -316,8 +316,8 @@ const toc = [
 			<p class="crumb">In the app: <b>Budget › Plan next year</b></p>
 			<ul>
 				<li><b>Months per chapter</b> next year; Home is the rest of the 12.</li>
-				<li><b>Budget changes:</b> one percentage for every line (your personal inflation is suggested when there
-					are two years of history, else 3%), and your own monthly amount for any of the biggest Home lines.</li>
+				<li><b>Budget changes:</b> one percentage for every line (your personal inflation is suggested when each
+					of the last two years has 6 months at home, else 3%), and your own monthly amount for any of the biggest Home lines.</li>
 				<li><b>Known big costs:</b> one-time costs and their month, added as Planned expenses.</li>
 				<li><b>Review:</b> next year against this year, chapter by chapter: months, a month's budget and the year
 					(a month × months), and the total with the big costs. Apply writes the budget file (backed up first;
@@ -886,11 +886,21 @@ const toc = [
 					near zero).</li>
 				<li><b>Portfolio return</b> for a year = the mix-weighted average of the three class returns, the mix held
 					constant (rebalanced each year).</li>
-				<li><b>Your personal inflation</b> (Markets): the basket is every sub-category you spent on in at least 6
-					months of each of the last two 12-month periods; the rate = the basket's total in the last 12 complete
-					months ÷ its total in the 12 before − 1. It counts buying more as well as paying more, so it's your cost
-					of living's change rather than a price index. Beside it: the official CPI-U annual average change (U.S.
-					Bureau of Labor Statistics, public domain). Using it puts it in the Inflation row.</li>
+				<li><b>Inflation in the plan</b> (Markets): one box, 0 to 100% a year; blank = the long-run average of
+					the consumer price index over the same years as the market figures (3.1%). Over 10% is flagged but saved.</li>
+				<li><b>Your personal inflation</b> (shown beside it, for reference): each year (the last 12 complete
+					months, and the 12 before) counts only months at home: from the first full month of your transactions,
+					with at least 7 days not in a place; a month partly in a place counts as that share of a month, and
+					spending tagged with a place is left out. A sub-category's <i>average a month</i> = its spending in
+					those months ÷ the months at home. The basket is every sub-category paid in at least half the counted
+					months of both years; the rate = Σ averages now ÷ Σ averages a year before − 1, so each weighs by what
+					it cost before. It needs 6 months at home in each year. It counts buying more as well as paying more,
+					so it's your cost of living's change rather than a price index. Beside it: the official CPI-U annual
+					average change (U.S. Bureau of Labor Statistics, public domain).</li>
+				<li><b>Real estate value</b> (Markets): % a year for each home or piece of land on Assets whose own box
+					is blank (blank here: with prices). An asset's value in year t, today's dollars = value now × ((1 +
+					growth) ÷ (1 + inflation))<sup>t</sup>; its property tax follows the same factor. A vehicle with no
+					figure of its own falls 15% a year.</li>
 				<li>No year-by-year market data ships with the app, only these averages (the bad timing test below uses
 					a few actual historical years).</li>
 			</ul>

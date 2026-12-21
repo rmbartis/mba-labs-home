@@ -255,8 +255,8 @@ const toc = [
 					or Property Tax. Federal and state are due in April unless you change it; property tax is spread over
 					the year until you set its month. The editor shows <i>Paid /yr</i>, what those payments averaged over
 					the timeframe.</li>
-				<li><b>Property tax from assets.</b> Once any asset in <span class="crumb-inline">Retirement › People
-					and income › Assets</span> has a yearly tax, the budget's Property Tax is set to the yearly tax on
+				<li><b>Property tax from assets.</b> Once any asset in <span class="crumb-inline">Investments ›
+					Assets</span> has a yearly tax, the budget's Property Tax is set to the yearly tax on
 					the assets you hold now, with the payment schedule of the asset with the largest tax.</li>
 			</ul>
 		</section>
@@ -305,7 +305,7 @@ const toc = [
 					financed. <i>Home:</i> <i>B</i> = price − down payment; under 20% down, PMI = PMI rate × <i>B</i> ÷ 12 a
 					month while the balance is above 78% of the price; extra principal is added to each payment, and the
 					months and interest it saves are the difference from the schedule without it. Escrow (property tax,
-					insurance) isn't added: it is counted from Retirement › Assets and the budget. The payment (with any
+					insurance) isn't added: it is counted from Investments › Assets and the budget. The payment (with any
 					extra) is added as a monthly planned expense to the last payment, and PMI as a second one until it
 					stops.</li>
 				</ul>
@@ -598,7 +598,7 @@ const toc = [
 				<li><b>Net worth</b> at each month-end = cash + investments + assets + other accounts + debts (negative).
 					Cash, other and debts are each account's month-end value as above, carried forward from its last known
 					value; investments are the Growth series (statements, balance readings, or values rebuilt from past
-					prices); assets are Retirement › Assets at today's value for the months held (start to end). With
+					prices); assets are Investments › Assets, each month's value worked out from its price paid and dated value (below), for the months held (bought to sold). With
 					investments, net worth starts at the first month of their history, so it doesn't jump when it begins.
 					Each investment account says <i>whose money</i> it is: <i>Ours, for retirement</i> (counted);
 					<i>Ours, exclude from retirement</i>, such as a 529 (counted, on its own Excluded from retirement line); or <i>Held for someone
@@ -789,7 +789,7 @@ const toc = [
 		<section class="pv-section" id="wp-ret-inputs">
 			<h2>Retirement: what goes in</h2>
 			<p class="crumb">In the app: <b>Retirement › Projection</b> · <b>Retirement › Household ·
-				Assumptions</b> · <b>Retirement › Income · Assets · Markets · Planned expenses</b> ·
+				Assumptions</b> · <b>Retirement › Income · Markets · Planned expenses</b> · <b>Investments › Assets</b> ·
 				<b>Retirement › Tax setup</b></p>
 			<ul>
 				<li><b>Years:</b> from this year to the last person's plan-to age. The current year counts only its
@@ -897,10 +897,14 @@ const toc = [
 					it cost before. It needs 6 months at home in each year. It counts buying more as well as paying more,
 					so it's your cost of living's change rather than a price index. Beside it: the official CPI-U annual
 					average change (U.S. Bureau of Labor Statistics, public domain).</li>
-				<li><b>Real estate value</b> (Markets): % a year for each home or piece of land on Assets whose own box
-					is blank (blank here: with prices). An asset's value in year t, today's dollars = value now × ((1 +
-					growth) ÷ (1 + inflation))<sup>t</sup>; its property tax follows the same factor. A vehicle with no
-					figure of its own falls 15% a year.</li>
+				<li><b>Assets</b> (Investments › Assets): each has a price paid (in the month bought), a value you know
+					with its month (an appraisal), or both, and its own value change, % a year. Its value in any month:
+					between the price and a later value, at the rate the two imply (value = price × (value ÷ price)<sup>m ÷ n</sup>,
+					m months after buying, n months to the value); after the latest, × (1 + value change)<sup>years</sup>.
+					Blank value change: a home or land rises 4.3% a year (the FHFA House Price Index, US, purchase-only,
+					compounded from 1991 to 2026), a vehicle falls 15% a year, anything else keeps pace with prices. In the
+					projection, today's dollars = that year's value ÷ (1 + inflation)<sup>t</sup>; its property tax
+					follows ((1 + value change) ÷ (1 + inflation))<sup>t</sup>. There is no separate real estate setting.</li>
 				<li>No year-by-year market data ships with the app, only these averages (the bad timing test below uses
 					a few actual historical years).</li>
 			</ul>

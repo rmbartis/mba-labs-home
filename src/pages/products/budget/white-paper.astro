@@ -33,6 +33,7 @@ const toc = [
 	['wp-ret-tax', 'Retirement: federal tax and RMDs'],
 	['wp-ret-results', 'Retirement: the results'],
 	['wp-ret-tests', 'Retirement: spending levels, bad timing and scenarios'],
+	['wp-taxmap', 'Tax map'],
 	['wp-roth', 'Roth conversions'],
 	['wp-1040', 'Your last tax return'],
 	['wp-snapshots', 'Downloads, snapshots, backups and privacy'],
@@ -145,7 +146,7 @@ const toc = [
 					If an Excel workbook is set, its chosen sheet is replaced with the same rows.</li>
 			</ol>
 			<p><b>Reload from cache</b> skips the steps above and rebuilds every report from the existing merged.csv.
-				<b>Recalculate</b> (<span class="crumb-inline">Budget › Assumptions</span>, and at the top right of
+				<b>Recalculate</b> (<span class="crumb-inline">Budget › Budget basis</span>, and at the top right of
 				the results) does the same after you change an assumption.</p>
 		</section>
 
@@ -165,13 +166,17 @@ const toc = [
 					Uncategorized report and in the confidence rating (below). <b>Add rule…</b> there strips store and
 					reference numbers from the description so the new rule catches every visit, and shows how many
 					transactions it will match before you add it.</li>
+				<li><b>Rule conflict wizard:</b> for each rule in a pair, <i>matches</i> = transactions in the bank category that
+					fit it, and <i>sorts</i> = those left for it after the rules above it (the first match wins). Two rules with the
+					same filters count as a conflict, since the second can never apply. <i>Delete</i> re-sorts the rule's
+					transactions without it and shows where each would go before you confirm.</li>
 			</ul>
 		</section>
 
 		<section class="pv-section" id="wp-budget">
 			<h2>Calculated budgets</h2>
-			<p class="crumb">In the app: <b>Budget › Edit budget</b> · <b>Budget › Assumptions › Budget
-				projection timeframe</b> · <b>Budget › Chapters</b></p>
+			<p class="crumb">In the app: <b>Budget › Edit budget</b> · <b>Budget › Budget basis › Budget
+				history</b> · <b>Budget › Chapters</b></p>
 			<p>The budget file (budget_projection.yaml) holds a monthly amount for every Category / Sub-Category,
 				separately for Home and for each chapter with a Duration (months a year) above 0. The app calculates
 				it once; after that the file is yours and is read as it is.</p>
@@ -180,7 +185,7 @@ const toc = [
 					at least 12, default 24), clipped to the dates your data covers. Exclude rows never count.</p>
 				<p><b>Days in each bucket:</b> each chapter gets the calendar days its date ranges cover inside the
 					timeframe; Home gets the rest.</p>
-				<p><b>Chapters you leave out:</b> Assumptions lists Home (always used) and every chapter with a tick.
+				<p><b>Chapters you leave out:</b> Budget basis lists Home (always used) and every chapter with a tick.
 					An unticked chapter's transactions and days are taken out of the timeframe, and where it overlaps a
 					ticked chapter, unticked wins. So with "Working years" unticked, the budget is built from your
 					retired months only. If that leaves fewer months than the timeframe asks for, the months field is
@@ -223,7 +228,7 @@ const toc = [
 					Changing a budget marks it <i>edited</i>. <b>Recalculate</b> in the editor refreshes every calculated
 					figure; entries you never edited follow it and edited ones keep your amount. <b>Reset all to
 					calculated</b> clears every edit.</li>
-				<li>Changing the timeframe in <span class="crumb-inline">Budget › Assumptions</span> recalculates the
+				<li>Changing the timeframe in <span class="crumb-inline">Budget › Budget basis</span> recalculates the
 					file the same way (edits kept).</li>
 			</ul>
 		</section>
@@ -264,7 +269,7 @@ const toc = [
 		<section class="pv-section" id="wp-summary">
 			<h2>Projected expenses and discretionary</h2>
 			<p class="crumb">In the app: <b>Budget › Summary</b> → Summary &amp; Notes · <b>Budget ›
-				Assumptions › Net Income</b></p>
+				Budget basis › Net Income</b></p>
 			<div class="formula">
 				<p><b>Each bucket's months:</b> a chapter's Duration; Home = 12 − the sum of the chapters'
 					Durations.</p>
@@ -317,7 +322,9 @@ const toc = [
 			<ul>
 				<li><b>Months per chapter</b> next year; Home is the rest of the 12.</li>
 				<li><b>Budget changes:</b> one percentage for every line (your personal inflation is suggested when each
-					of the last two years has 6 months at home, else 3%), and your own monthly amount for any of the biggest Home lines.</li>
+					of the last two years has 6 months at home, else 3%), and your own monthly amount for any of the biggest Home lines.
+					<i>Leave fixed bills as they are</i> keeps the percentage off lines where at least 10 of the last 12 complete
+					months were within 1% of the median month (a mortgage, say).</li>
 				<li><b>Known big costs:</b> one-time costs and their month, added as Planned expenses.</li>
 				<li><b>Review:</b> next year against this year, chapter by chapter: months, a month's budget and the year
 					(a month × months), and the total with the big costs. Apply writes the budget file (backed up first;
@@ -642,7 +649,7 @@ const toc = [
 		<section class="pv-section" id="wp-inv-portfolio">
 			<h2>Investments: overview, allocation and holdings</h2>
 			<p class="crumb">In the app: <b>Investments › Overview · Allocation · Holdings</b> ·
-				<b>Investments › Settings</b> (targets, drift, fund mixes)</p>
+				<b>Investments › Targets and imports</b> (targets, drift, fund mixes)</p>
 			<ul>
 				<li><b>Where holdings come from:</b> Plaid's investments data at each Sync; a brokerage positions file
 					when Plaid gives only a balance (quantity, price and cost basis as of the file, value following the
@@ -696,7 +703,7 @@ const toc = [
 
 		<section class="pv-section" id="wp-inv-history">
 			<h2>Investments: the past, from statements and prices</h2>
-			<p class="crumb">In the app: <b>Investments › Settings › Statements</b> · <b>Settings ›
+			<p class="crumb">In the app: <b>Investments › Targets and imports › Statements</b> · <b>Targets and imports ›
 				Price history</b> · <b>Growth</b> and <b>Allocation</b> → Include estimated months</p>
 			<h3>Statements</h3>
 			<ul>
@@ -746,7 +753,7 @@ const toc = [
 
 		<section class="pv-section" id="wp-college">
 			<h2>College plan</h2>
-			<p class="crumb">In the app: <b>Investments › College</b> (⚙ Settings, Recommendations)</p>
+			<p class="crumb">In the app: <b>Investments › College</b> (College costs, Recommendations)</p>
 			<ul>
 				<li><b>The children</b> are the household's (Retirement › Household › Children), each with a birth date
 					(1 July of the birth year when only the year is known). College starts on the first 1 September on
@@ -764,7 +771,12 @@ const toc = [
 					cash rate; a 529 or Coverdell follows an age-based mix, the share in stocks falling evenly from 90% at
 					birth to 20% when college starts (the rest in bonds), or the account's own mix; another linked account
 					uses its own stocks/bonds/cash mix from its holdings, or 60/40 without one; any vehicle can have its own
-					rate. Rate = Σ (share × that asset class's expected return).</li>
+					rate. The average rate = Σ (share × that asset class's expected return), a. What it grows at over time is the
+					<b>compound rate</b>, (1 + a) ÷ √(1 + v² ÷ (1 + a)²) − 1, where v is the mix's volatility: about a − v² ÷ 2.</li>
+				<li><b>Yearly tax:</b> a savings, investment or custodial account also loses the tax on what it pays out:
+					stocks' share × dividend yield × (15% + state rate) + (bonds' and cash's shares × their yields) × (22% +
+					state rate), with the yields in Retirement › Markets. A 529 or Coverdell loses nothing, and a rate you type
+					is used as typed.</li>
 				<li><b>The need on the first day</b> = Σ over the college years k = 0 … n−1 of (cost per year in today's
 					dollars × (1 + cost rise)<sup>t + k</sup>) ÷ (1 + r)<sup>k</sup>, where t is the years until college
 					starts, the cost rise is 5% a year unless you change it, and r is the savings' blended rate when
@@ -772,6 +784,14 @@ const toc = [
 					value on the same basis is taken off. The need is a total for all years, or a cost per year × years.</li>
 				<li><b>Status:</b> On track when the projected savings on the first day ≥ the need; Short by the
 					difference otherwise.</li>
+				<li><b>The chance and the usual range:</b> 2,000 market paths, each month drawn from the same yearly returns,
+					volatilities and correlations as the retirement plan (a fixed seed, so the same inputs give the same answer).
+					The chance = the share of paths that end at or above the need; the usual range, shaded on the chart, is the
+					10th to the 90th percentile.</li>
+				<li><b>Already in college:</b> the terms still to start (September and January, two a year) are counted, so years
+					left = terms ÷ 2, and the need is for those years only.</li>
+				<li><b>In the retirement projection</b> (off unless chosen in College costs): what a child is short, in today's
+					dollars ÷ the years of college left, is a cost in each of those years.</li>
 				<li><b>The chart's need line</b> = the first-day need ÷ (1 + cost rise)<sup>(time still to go)</sup>:
 					the need in each month's college prices. Where a child's savings line reaches it, the savings would
 					pay for college at that month's prices. Click for a readout of every child on that month; click a
@@ -789,7 +809,7 @@ const toc = [
 		<section class="pv-section" id="wp-ret-inputs">
 			<h2>Retirement: what goes in</h2>
 			<p class="crumb">In the app: <b>Retirement › Projection</b> · <b>Retirement › Household ·
-				Assumptions</b> · <b>Retirement › Income · Markets · Planned expenses</b> · <b>Investments › Assets</b> ·
+				Spending in retirement</b> · <b>Retirement › Income · Markets · Planned expenses</b> · <b>Investments › Assets</b> ·
 				<b>Retirement › Tax setup</b></p>
 			<ul>
 				<li><b>Years:</b> from this year to the last person's plan-to age. The current year counts only its
@@ -799,18 +819,20 @@ const toc = [
 					lines only when taxes are set to come from the budget. Or, with <i>Spend my Net Income</i> ticked, your
 					Net Income (take-home, so no tax is added). After the first death spending drops to the survivor share
 					(30–100%).</li>
-				<li><b>Spending in retirement</b> (Retirement › Assumptions) changes that figure year by
+				<li><b>Spending in retirement</b> (its own screen) changes that figure year by
 					year: spending in year <i>t</i> = spending × survivor share × age factor + health change. (A cost with
 					an end, such as a loan, is a planned expense with an end date.)
 					<ul>
 						<li><i>Spending as you age:</i> age factor = (1 − <i>p</i>)<sup><i>k</i></sup>, where <i>p</i> is
 							the yearly fall (1% by default) and <i>k</i> = the older living person's age − the start age
 							(70), between 0 and end age − start age (85 − 70); 0.99<sup>15</sup> ≈ 86%.</li>
-						<li><i>Health at 65:</i> for each person under 65 today, from the year they turn 65 (half that
-							year, as only birth years are known): + their Medicare cost (default $202.90 a month, the 2026
+						<li><i>Switch to Medicare:</i> for each person not yet at their start age (65, or a later age up to
+							75), from the birthday month at that age (half the first year with no birth month): + their
+							Medicare cost (default $202.90 a month, the 2026
 							Part B standard premium) − their share of today's premium (premium ÷ the people it covers),
 							both × (1 + <i>g</i>)<sup><i>t</i></sup> when health costs rise <i>g</i> a year faster than
-							prices. People already 65 are unchanged (the budget holds their costs).</li>
+							prices. People past their start age are unchanged (the budget holds their costs). The late-enrollment
+							penalty isn't added.</li>
 					</ul></li>
 				<li><b>Children</b> (Retirement › Household): each one's yearly cost in today's dollars, from the
 					year they're born (or this month) through the year before the age their support ends (18 unless
@@ -850,7 +872,10 @@ const toc = [
 					follows SSA's table by birth year. A figure you enter is used as entered for the claim age you give.</li>
 				<li><b>Spouses:</b> while both are alive each gets the larger of their own benefit and the spousal benefit.
 					After a death the survivor keeps the larger of their own and the one their spouse was receiving (or the
-					spouse's full benefit if not yet claimed), reduced if taken before full retirement age.</li>
+					spouse's full benefit if not yet claimed), reduced if taken before full retirement age: 71.5% at 60 rising to
+					100%. The share is fixed at the age it's first taken.</li>
+				<li><b>The first year:</b> payments start the month after the birthday at the claiming age. Born in March 1960
+					and claiming at 67: from April 2027, 9 months that year. With no birth month on Household, 6 months.</li>
 				<li><b>Pensions</b> continue at their survivor percentage (a joint-and-survivor election) or stop; they rise
 					with inflation only when you say they have a cost-of-living raise. Social Security always rises with
 					inflation.</li>
@@ -920,7 +945,7 @@ const toc = [
 					(<i>Left over income</i> in a year's breakdown) is the household's to use, and the projection assumes it is
 					saved to the taxable account.</li>
 				<li>Required minimum distributions are taken from each owner's IRAs and 401(k)s, as the law requires; what
-					spending and tax don't use is the household's to use after tax. <b>Retirement › Projection › Settings › Excess RMD</b> decides
+					spending and tax don't use is the household's to use after tax. <b>Retirement › Projection › View and choices › Excess RMD</b> decides
 					what the projection does with it: <i>Save it</i> (the default) adds it to the taxable account
 					(<i>Left over from the RMD</i> in the breakdown); <i>Spend it</i> leaves it as cash for that year
 					(<i>Excess RMD cash</i>, not reinvested), so
@@ -928,9 +953,14 @@ const toc = [
 					the same either way. Spending you plan is set in the budget and Planned expenses.</li>
 				<li>The rest of the spending, planned expenses and the tax due is withdrawn: <b>taxable first, then
 					tax-deferred, then tax-free, then the HSA</b>. Withdrawals cover the tax they themselves cause.</li>
-				<li>Every account grows by the path's portfolio return for the year:
-					<span class="mono">B<sub>t+1</sub> = (B<sub>t</sub> + contributions + income − spending − tax) × (1 +
-					r<sub>t</sub>)</span>.</li>
+				<li>What was in an account all year earns the path's portfolio return; money in and out moves mid-year on
+					average, so it earns half a year:
+					<span class="mono">B<sub>t+1</sub> = B<sub>t</sub> × (1 + r<sub>t</sub>) + (in − out) × √((1 + r<sub>t</sub>)
+					× (1 + i<sub>t</sub>))</span>, with amounts at the prices of the start of the year and i the year's
+					inflation. $500,000 with $40,000 taken out, 6% return and 3% inflation: 530,000 − 41,796 = $488,204.</li>
+				<li><b>An asset sold</b> with <i>Add the sale money to savings</i> ticked brings in value × (1 − costs) − what's
+					owed, in its Sold year. The taxed gain = value × (1 − costs) − price paid, less $250,000 a person for a
+					main home, never below 0. Without a price paid no gain is taxed.</li>
 			</ol>
 			<p>A path <b>fails</b> in the first year its spending can't be met, and stays at zero after that. Spending and
 				income rise with each path's own inflation.</p>
@@ -947,19 +977,32 @@ const toc = [
 					interest and half the benefits) against the thresholds set in law (not inflated).</p>
 				<p><b>2. AGI</b> = pensions, pay, IRA and 401(k) withdrawals, interest and non-qualified dividends + taxable
 					Social Security + qualified dividends and long-term gains. The gains share of taxable-account
-					withdrawals comes from your cost basis (25% when unknown).</p>
+					withdrawals starts from your cost basis (25% when unknown) and is worked out again each year as 1 − basis ÷
+					balance, so it grows with the account.</p>
+				<p><b>Dividends and interest</b> of taxable accounts are taxed each year: balance at the start of the year ×
+					each class's share × its yield (1.3% stocks, 4.0% bonds, 3.4% cash unless changed in Markets). They are part
+					of the return, not added to it, and raise the cost basis.</p>
 				<p><b>3. Deductions:</b> the standard deduction for the filing status, plus the extra amount for each
 					person 65 or older, plus the 2025–2028 senior deduction ($6,000 a person, reduced by 6% of AGI over
 					$75,000 single / $150,000 joint); or your itemized deduction when larger (from your last return).</p>
 				<p><b>4. Tax:</b> ordinary income through the brackets; qualified dividends and long-term gains stacked on
 					top at 0% / 15% / 20%; plus the 3.8% net investment income tax above $200,000 / $250,000. A capital loss
 					carried over offsets gains first, then up to $3,000 of other income a year.</p>
-				<p><b>Later years:</b> the 2026 tables with brackets, deductions and capital-gains thresholds raised by the
+				<p><b>Later years:</b> the latest published tables (2026 and 2027) with brackets, deductions and capital-gains thresholds raised by the
 					path's inflation; Social Security and net investment income thresholds stay as set in law; the senior
 					deduction ends after 2028. Joint filing while both are alive, single after.</p>
 				<p><b>State tax:</b> a flat rate you set (0 for a state with no income tax).</p>
 				<p><b>RMD</b> = last year-end balance ÷ the IRS Uniform Lifetime Table period for the owner's age, from age
-					73 (75 if born 1960 or later), each owner's accounts by their own age.</p>
+					73 (75 if born 1960 or later), each owner's accounts by their own age. When you're married and your spouse is
+					more than 10 years younger, the Joint Life and Last Survivor period is used instead (your spouse taken as
+					sole beneficiary): owner 75, spouse 60: 28.3 rather than 24.6.</p>
+				<p><b>Early withdrawals:</b> 10% of IRA and 401(k) money taken before 59½ is added to the tax. With two people the
+					older one's money, once free of it, is used first. Conversions, RMDs and inherited money don't pay it;
+					exceptions such as leaving a job at 55 aren't modelled.</p>
+				<p><b>Medicare surcharge (IRMAA)</b> = people on Medicare × the monthly Part B and Part D extra for the level that
+					AGI reached two years before × 12, added to spending. 2026 levels start at $218,000 joint and $109,000
+					single, at $95.70 a month a person. The published table is used for its years and rises with inflation
+					after. The first two years use the income on your last return when it's entered.</p>
 			</div>
 		</section>
 
@@ -1014,18 +1057,37 @@ const toc = [
 			</ul>
 		</section>
 
+		<section class="pv-section" id="wp-taxmap">
+			<h2>Tax map</h2>
+			<p class="crumb">In the app: <b>Retirement › Tax map</b> · the <b>Before December 31</b> alert, from October</p>
+			<ul>
+				<li><b>This year's income</b> = income received so far + what the plan expects for the rest of the year + the RMD
+					taken + <i>Other taxable money taken</i>, which you type and which clears itself in January.</li>
+				<li><b>Room in your bracket</b> = the bracket's top − taxable income. Up to the 12% bracket, long-term gains count
+					too, as they fill the same room; above it, only income taxed at the ordinary rates.</li>
+				<li><b>Room at the 0% gains rate</b> = its top − taxable income. <b>Medicare room</b> = the next surcharge level −
+					AGI; it sets the premium two years later, and the level is an estimate until that year's table is out.
+					<b>RMD still to take</b> = the year's RMD − what has been taken.</li>
+				<li class="ex">Example: 2026, joint, taxable income $90,000. 12% bracket: 100,800 − 90,000 = <b>$10,800</b>. 0% gains:
+					98,900 − 90,000 = <b>$8,900</b>. The two share the same room.</li>
+				<li><b>The chart</b> is the smooth path (average returns and inflation), in today's dollars, one bar a year split by
+					the rate it's taxed at, against the tops of the 12% and 22% brackets for that year's filing status.</li>
+			</ul>
+		</section>
+
 		<section class="pv-section" id="wp-roth">
 			<h2>Roth conversions</h2>
 			<p class="crumb">In the app: <b>Retirement › Roth conversions</b></p>
 			<ul>
-				<li><b>Strategies:</b> none, or each year from next year until RMDs start, convert just enough IRA money to
+				<li><b>Strategies:</b> none, or each year from next year until RMDs start (or to the end of the plan with
+					<i>Keep converting after RMDs start</i>, once that year's RMD is out), convert just enough IRA money to
 					fill taxable income up to the top of the 12%, 22% or 24% federal bracket. The conversion is taxed as
 					ordinary income that year, paid from savings (taxable first).</li>
 				<li><b>Best</b> = the strategy that leaves the most after tax at the end of the plan without lowering the
-					chance the money lasts. Money still in an IRA at the end counts at 78% (the 22% tax due when it comes
-					out).</li>
-				<li><b>Medicare surcharge (IRMAA)</b> years are flagged: income above the first threshold ($218,000 joint,
-					$109,000 single, 2026) while someone is 65 or older; premiums rise two years later.</li>
+					chance the money lasts. Money still in an IRA at the end counts at 1 − the tax due when it comes out:
+					22% unless you change it in Tax setup.</li>
+				<li><b>Medicare surcharge (IRMAA)</b> years are flagged, and every strategy pays the surcharge two years later,
+					so its cost is in what's left at the end.</li>
 				<li><b>In words:</b> under the table, written from the results each time: which strategy comes out ahead in
 					the model and the one your plan uses (strategies within $1,000 or 0.1% are called effectively the same,
 					not a win); why, for each strategy with its own numbers (what it converts and when, the first RMD, lifetime
@@ -1177,8 +1239,9 @@ const toc = [
 				<li>Inflation: Federal Reserve Bank of Minneapolis, <a href="https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-" target="_blank" rel="noopener">Consumer Price Index, 1913–</a> (BLS CPI-U).</li>
 				<li>Cautious markets: Schwab Asset Management, 2026 Long-Term Capital Market Expectations (10-year, as of 31
 					October 2025).</li>
-				<li>Federal tax: IRS 2026 tax brackets, standard deductions and capital-gains thresholds; IRS Publication 915
-					(Social Security); the 2025–2028 senior deduction; IRS Uniform Lifetime Table (RMDs).</li>
+				<li>Federal tax: IRS 2026 and 2027 tax brackets, standard deductions and capital-gains thresholds; IRS Publication 915
+					(Social Security); the 2025–2028 senior deduction; IRS Uniform Lifetime and Joint Life
+					tables (RMDs, Publication 590-B); Medicare surcharge: <a href="https://secure.ssa.gov/poms.nsf/lnx/0601101020" target="_blank" rel="noopener">SSA, IRMAA tables</a>.</li>
 				<li>Contribution limits: <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" target="_blank" rel="noopener">IRS, 2026 limits</a>.</li>
 				<li>Social Security: SSA benefit formula (bend points), full retirement age by birth year, early and delayed
 					claiming adjustments.</li>

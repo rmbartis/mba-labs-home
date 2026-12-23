@@ -111,7 +111,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Yearly spending projection weighted by the months you plan in each chapter, with a confidence rating in dollars",
       "Budget vs. actual and monthly pace, each month measured against the chapter you were actually in",
       "Planned future expenses: what-ifs like a new roof or a car (one-time, monthly, quarterly or yearly), in this year's budget or only in your retirement plan",
-      "Plan next year: a short wizard for next year's months in each chapter, budget changes and known big costs, previewed against this year before anything changes",
+      "Plan next year: a short wizard for next year's months in each place, budget changes and known big costs, previewed against this year before anything changes",
       "Split / note: split a charge across categories (a Costco trip that was part groceries, part household) or add a note; every report and projection uses the parts",
       "Interactive reports: cash flow, spending explorer, trends, Home vs. each chapter, a top-15 heat map, subscriptions, anomalies and more; click any chart for the transactions behind it",
       "Bill calendar that finds your recurring bills and shows what's paid, due and overdue",

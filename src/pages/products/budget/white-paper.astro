@@ -33,6 +33,7 @@ const toc = [
 	['wp-ret-tax', 'Retirement: federal tax and RMDs'],
 	['wp-ret-results', 'Retirement: the results'],
 	['wp-ret-tests', 'Retirement: spending levels, bad timing and scenarios'],
+	['wp-ret-decide', 'Retirement: the choices'],
 	['wp-taxmap', 'Tax map'],
 	['wp-roth', 'Roth conversions'],
 	['wp-1040', 'Your last tax return'],
@@ -609,7 +610,8 @@ const toc = [
 					investments, net worth starts at the first month of their history, so it doesn't jump when it begins.
 					Each investment account says <i>whose money</i> it is: <i>Ours, for retirement</i> (counted);
 					<i>Ours, exclude from retirement</i>, such as a 529 (counted, on its own Excluded from retirement line); or <i>Held for someone
-					else</i>, such as a custodial UTMA/UGMA account (shown below the total, not counted).</li>
+					else</i>, such as a custodial UTMA/UGMA account (shown below the total, not counted). Each account is counted
+					in one line only.</li>
 				<li><b>Goal progress:</b> saved so far = the funding accounts' balances × each goal's share of them;
 					needed per month = (target − saved) ÷ months left.</li>
 				<li><b>Your pace</b> = the goal's average growth per month over the last 3 full months.</li>
@@ -661,6 +663,13 @@ const toc = [
 					fund's value is split across classes.</li>
 				<li><b>Allocation:</b> actual % = class value ÷ total; difference = actual % − target % (percentage
 					points); a class is flagged when |difference| is more than your drift setting.</li>
+				<li><b>Asset types</b> (Allocation › Show › Asset types) split the classes further, under the names advisors' reports
+					use: large, mid and small cap, hedged, international and emerging markets equity; core fixed income, private
+					credit, non-traditional income and high yield bonds; cash; real estate funds. A holding's type comes from its
+					ticker or its name; one the app can't tell counts as Large cap, and is listed for you to choose. A type you give
+					one holding wins over the type you give its whole account. A fund with a mix of your own is split first: its
+					bonds and cash count as Core fixed income and Cash. You can rename any type, add your own, and set each a target;
+					the difference is actual % − target %, said when it's over 2 points. The projection uses only stocks, bonds and cash.</li>
 				<li><b>Mix over time</b> = each class's share at each month end, from the rebuilt history (see
 					<a href="#wp-inv-history">the past</a>).</li>
 				<li><b>Concentration:</b> a single security other than cash above 10% of the total is flagged; funds and
@@ -755,7 +764,7 @@ const toc = [
 			<h2>College plan</h2>
 			<p class="crumb">In the app: <b>Investments › College</b> (College costs, Recommendations)</p>
 			<ul>
-				<li><b>The children</b> are the household's (Retirement › Household › Children), each with a birth date
+				<li><b>The children</b> are the household's (Data › Household › Children), each with a birth date
 					(1 July of the birth year when only the year is known). College starts on the first 1 September on
 					or after the birthday at the start age (18 unless you change it), for a number of years (4).</li>
 				<li><b>Saved now</b> = the balances of the accounts the child's vehicles are linked to + any <i>seed money</i>
@@ -808,7 +817,7 @@ const toc = [
 
 		<section class="pv-section" id="wp-ret-inputs">
 			<h2>Retirement: what goes in</h2>
-			<p class="crumb">In the app: <b>Retirement › Projection</b> · <b>Retirement › Household ·
+			<p class="crumb">In the app: <b>Retirement › Projection</b> · <b>Data › Household ·
 				Spending in retirement</b> · <b>Retirement › Income · Markets · Planned expenses</b> · <b>Investments › Assets</b> ·
 				<b>Retirement › Tax setup</b></p>
 			<ul>
@@ -834,7 +843,7 @@ const toc = [
 							prices. People past their start age are unchanged (the budget holds their costs). The late-enrollment
 							penalty isn't added.</li>
 					</ul></li>
-				<li><b>Children</b> (Retirement › Household): each one's yearly cost in today's dollars, from the
+				<li><b>Children</b> (Data › Household): each one's yearly cost in today's dollars, from the
 					year they're born (or this month) through the year before the age their support ends (18 unless
 					changed), rising with inflation like other spending. A blank cost uses the USDA's <i>Expenditures on
 					Children by Families, 2015</i> figure for a middle-income two-child married family, $12,980 a year,
@@ -856,7 +865,7 @@ const toc = [
 
 		<section class="pv-section" id="wp-ret-income">
 			<h2>Retirement: Social Security, pensions and survivors</h2>
-			<p class="crumb">In the app: <b>Retirement › Household</b> (Social Security, under each person) ·
+			<p class="crumb">In the app: <b>Data › Household</b> (Social Security, under each person) ·
 				<b>Retirement › Income</b> (pensions, paychecks)</p>
 			<ul>
 				<li><b>Social Security counts only once it's added</b> for a person on Household. A person without it gets no
@@ -952,7 +961,8 @@ const toc = [
 					<span class="mono">saved = max(0, income + RMD − spending − tax) − min(that, RMD)</span>. The RMD is taxed
 					the same either way. Spending you plan is set in the budget and Planned expenses.</li>
 				<li>The rest of the spending, planned expenses and the tax due is withdrawn: <b>taxable first, then
-					tax-deferred, then tax-free, then the HSA</b>. Withdrawals cover the tax they themselves cause.</li>
+					tax-deferred, then tax-free, then the HSA</b>, unless you choose another
+					<a href="#wp-ret-decide">withdrawal order</a>. Withdrawals cover the tax they themselves cause.</li>
 				<li>What was in an account all year earns the path's portfolio return; money in and out moves mid-year on
 					average, so it earns half a year:
 					<span class="mono">B<sub>t+1</sub> = B<sub>t</sub> × (1 + r<sub>t</sub>) + (in − out) × √((1 + r<sub>t</sub>)
@@ -1057,6 +1067,42 @@ const toc = [
 			</ul>
 		</section>
 
+		<section class="pv-section" id="wp-ret-decide">
+			<h2>Retirement: the choices</h2>
+			<p class="crumb">In the app: <b>Retirement › What matters most · Claiming ages · Withdrawal order · Guardrails</b> ·
+				<b>Retirement › Scenarios</b> → If one of us dies early · <b>Retirement › Projection</b> → What changed ·
+				<b>Budget › Reports › Projects › Cash by month</b></p>
+			<p>Each of these runs the plan again with something changed, on the same market paths, so a difference comes from the
+				change and not from luck. All are estimates under your plan's assumptions, not advice.</p>
+			<ul>
+				<li><b>What matters most</b> moves one input at a time, both ways: stock returns and inflation by 1 point, yearly
+					spending by 10%, how long you live by 5 years, each claiming age to its earliest and to 70, the share in stocks by
+					10 points, retirement by a year. A bar's length is the change in the chance the money lasts (points), or in the
+					middle amount left at the end.</li>
+				<li><b>Claiming ages</b> runs every pair of ages from 62 to 70 on the first 4,000 paths, each benefit resized by SSA's
+					rules. The best pair has the highest chance; among equals, the most left after tax. Someone who has claimed has
+					one age. On fewer paths, a chance can differ from the Projection's by a fraction of a point.</li>
+				<li><b>Withdrawal order.</b> <i>Taxable first</i>: taxable, then IRA, then Roth and HSA. <i>IRA first</i>: IRA before
+					taxable. <i>Blend</i>: the IRA up to the top of the 12% bracket each year, then taxable. In all three, required
+					minimum distributions come first, and IRA money isn't moved ahead while it would cost the 10% early-withdrawal
+					penalty. Each is run in full, with its yearly tax.</li>
+				<li><b>Guardrails</b> are two amounts of savings, found by searching for the balance at which the plan's chance equals
+					your lower percentage (75% unless you change it) and your upper one (97%), on 4,000 paths; the lines through later
+					years use 1,500. At a line, the view shows the chance after spending changes by your step (10%). The alert compares
+					today's balances with the lines from the last time the screen was opened.</li>
+				<li><b>If one of us dies early</b> runs the plan for each survivor from the year you choose: the larger of the two Social
+					Security benefits, the pension's survivor share, single tax brackets from the year after, and spending at your
+					<i>after the first death</i> percentage.</li>
+				<li><b>What changed</b> takes a saved day's inputs and swaps in today's one group at a time (balances, spending,
+					markets, Social Security, income and dates, planned expenses, taxes), running the plan after each; each group's part is
+					the change its step made. What's left is time passing or an app update. One small record is kept a day, for 60
+					days, then one a month.</li>
+				<li><b>Cash by month</b> for a project: cash at a month's end = the month before's + income that arrives − spending in
+					the month it's due − planned expenses − the project's payments, topped up from the accounts you allow (taxable, then
+					IRA; taxable only; or none, to see how low cash gets). Savings aren't assumed to grow.</li>
+			</ul>
+		</section>
+
 		<section class="pv-section" id="wp-taxmap">
 			<h2>Tax map</h2>
 			<p class="crumb">In the app: <b>Retirement › Tax map</b> · the <b>Before December 31</b> alert, from October</p>
@@ -1128,17 +1174,25 @@ const toc = [
 			<ul>
 				<li><b>Downloads</b> are CSV files in ~/Chapters Budget/Exports, readable only by you: the figures, the
 					inputs, the rows behind them and what each column means.</li>
-				<li><b>Snapshots</b> are single HTML files with the same charts. Without transaction details they hold totals
-					only; the Retirement report then shows chances, percentages of today's savings and percentages of each
-					year's spending instead of dollar amounts. <i>Show which profile it's from</i> (on by default) puts the
-					profile's name in the header and the file name; unticked, the file doesn't name it.</li>
+				<li><b>Snapshots</b> are single HTML files with the same charts, in two kinds. <i>Someone else</i> (without details):
+					spending in dollars; savings, goals and the plan only as percentages, points and chances; banks, goals and people
+					numbered; no transactions, stores, balances, income or tax amounts. The Cash flow report is left out, because
+					beside the spending it would give away the income. <i>My own records</i> (with details): everything, by name.
+					<i>Show which profile it's from</i> (on by default) puts the profile's name in the header and the file name.</li>
+				<li><b>The check.</b> Before a snapshot to share is saved, every report and view in it is searched for the payees in your
+					transactions, your banks, accounts, people, children and goals by name, and your account balances. A part that holds
+					one is left out, and the app says which and why.</li>
+				<li><b>Compare</b> reads two snapshots in the browser. Yearly spending in a category = its monthly average over that
+					snapshot's last 12 complete months × 12, income tax left out. Chances, the mix and goals are compared in percentage
+					points; with details in both, net worth and savings in dollars. A figure one of them doesn't hold is said to be
+					missing, not counted as zero. A comparison to share holds only what a snapshot to share would.</li>
 				<li><b>Password-protected snapshots</b> (Save snapshot › Protect with a password): the snapshot is
 					encrypted in the browser before it is saved, with AES-256-GCM; the key is derived from the password
 					with PBKDF2-SHA256, 600,000 iterations and a random 16-byte salt, with a random 12-byte nonce per
 					file. The content is gzip-compressed first where the browser supports it. The saved file opens in any
 					modern browser, decrypting in memory once the password is typed; GCM's authentication tag rejects a
 					wrong password or an altered file. The password is never sent or stored, so it can't be recovered.
-					Passwords must be at least 8 characters.</li>
+					Passwords must be at least 10 characters.</li>
 				<li><b>Backups</b> (Data › Backup/Restore): every file in the profile's data folder except the
 					training sample, plus what the app uses elsewhere (Data › Folders and files): every statement CSV
 					Run / Merge reads and the Excel output, each with where it was (relative to the home folder). The

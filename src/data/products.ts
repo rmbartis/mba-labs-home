@@ -115,7 +115,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Split / note: split a charge across categories (a Costco trip that was part groceries, part household) or add a note; every report and projection uses the parts",
       "Interactive reports: cash flow, spending explorer, trends, Home vs. each chapter, a top-15 heat map, subscriptions, anomalies and more; click any chart for the transactions behind it",
       "Bill calendar that finds your recurring bills and shows what's paid, due and overdue",
-      "Investments: value over time, asset mix against your target with drift alerts, every holding with its gain, your personal and portfolio returns, dividends, interest and fees, and contributions against the IRS limits",
+      "Investments: value over time, asset mix against your target with drift alerts, asset types under the names your advisor uses, every holding with its gain, your personal and portfolio returns, dividends, interest and fees, and contributions against the IRS limits",
       "Accounts: every balance in one place, each account's change over any period, and a cash safety net that says how many months of spending your cash covers",
       "Net worth month by month: cash, investments, your home and car, and debts; click any month for it account by account",
       "Every account in one table, bank and investment, including ones you type in, with one owner each",
@@ -124,6 +124,9 @@ export const PRODUCTS: Record<string, Product> = {
       "Savings goals: a target and date for each goal, funded from one or more savings accounts, with an honest read on your progress",
       "Retirement projection: 10,000 possible markets show the chance your money lasts, how much you could spend and what a bad first year would do",
       "Scenarios: your plan beside up to three what-ifs, changing markets, spending, claiming ages, any setting or the household itself, with Add to plan when one wins",
+      "Retirement choices, answered: what matters most to your plan, every pair of Social Security claiming ages, which account to draw from first, and what happens if one of you dies early",
+      "Guardrails: the savings level where it's time to cut back and the one where you can spend more, with an alert when you cross either",
+      "What changed in your plan: why today's chance differs from last month's, reason by reason",
       "Year-by-year cash flow: click any year to see where its money comes from (Social Security, pensions, required minimum distributions, each account) and where it goes",
       "Household: each person's Social Security under their name (own, spousal or survivor, with a compare-claiming-ages tool), children's costs until their support ends, and spending after the first death",
       "Income: pensions with their survivor share, paychecks until retirement, other income and distributions, and your personal inflation rate beside the official CPI-U",
@@ -135,7 +138,8 @@ export const PRODUCTS: Record<string, Product> = {
       "One Update: sync your banks and merge in one click, then a What changed panel lists price rises, possible duplicate charges, new or stopped subscriptions and anything over pace",
       "One alert indicator that counts what needs your attention, worst first, and a Setup checklist that ticks itself as you get going",
       "Your own categorization rules, in a Table editor or a Graphic editor, with a rule conflict wizard that counts what each rule catches and an Uncategorized report that fixes misses with one-click Add rule, or one rule for several at once",
-      "Shareable snapshots: your summary, charts and reports in one file that opens in any browser, with no individual transactions unless you choose",
+      "Shareable snapshots: one file that opens in any browser. The one to share shows spending in dollars and savings in percentages, names no store, bank or person, and is checked before it's saved; the one for your records holds everything",
+      "Compare two snapshots: what changed in spending, savings goals and the chance your money lasts, in the app or inside a snapshot you were sent, with no app needed",
       "Optional AI assistant: ask where your spending went up or how to set something up. Off until you turn it on, and you choose what's shared: free Groq (private), free Google Gemini (totals only) or paid Claude. It can only read your data, never change it",
       "For couples and partners: both of you in one app, with taxes, the budget and retirement planned for the household and a Showing switch for each person's own spending; each of you can bring your own Plaid keys",
       "Profiles: completely separate budgets (say, a parent's), each with its own data, folders and keys, started empty, from your settings or from a backup",
@@ -148,7 +152,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Four workspaces (Budget, Investments, Retirement and Data), in your web browser on a Mac or PC or as an app on an Android tablet; no Excel required, and an optional Excel workbook is kept up to date",
     ],
     privacy:
-      "<p class=\"privacy-updated\">Last updated: December 15, 2026</p>" +
+      "<p class=\"privacy-updated\">Last updated: December 22, 2026</p>" +
       "<p>Chapters Budget runs on your own computer, or on your Android tablet. Your transactions, categories, plans and reports are stored in files on that device. MBA-Labs has no servers that receive or store your financial data, and the app contains no ads, trackers, analytics or crash reporting. Nothing leaves your device unless you turn on one of the optional features below (bank download or the AI assistant) or share a file yourself.</p>" +
       "<h3>Where your data lives</h3>" +
       "<p>On a Mac or PC, the app keeps its data in its own folder, out of the way (Mac: Library › Application Support; Windows: AppData). The folders you use yourself, Statements, Backups and Exports, are in <em>Chapters Budget</em> in your home folder. Neither is in Documents, so iCloud or OneDrive doesn't copy them to the cloud, and both folders and their files are readable only by your account. The app's screens are served only to your own computer, and only to the browser window the app opens itself with a one-time link: other devices on your network, other programs on your computer, other apps on your tablet and web pages can't reach them. On an Android tablet, your data is in the app's private storage, which other apps can't read; nothing is synced, and uninstalling the app removes it.</p>" +
@@ -160,7 +164,7 @@ export const PRODUCTS: Record<string, Product> = {
       "<p>A tax return you read into the app is read in memory and never kept: only the line amounts you save are stored, never names, Social Security numbers or account numbers. Statements and brokerage position files keep only the last four digits of each account number with the amounts, and a downloaded file that contains full account numbers is deleted after import. When you pick files on a computer, the app only looks inside your home folder.</p>" +
       "<h3>Downloads and snapshots</h3>" +
       "<p>CSV downloads are saved in an Exports folder inside your Chapters Budget folder, readable only by you. On a tablet they go to Downloads and the Share sheet, so you choose where they go.</p>" +
-      "<p>Snapshots you share contain totals only (charts, summaries and tables by month and category) unless you choose otherwise. Including transaction details takes an extra confirmation, and those files are clearly marked. You can protect a snapshot with a password: it is encrypted (AES-256) in your browser before it is saved, and the password is never sent or stored, so nobody, MBA-Labs included, can recover a forgotten one. A snapshot opens in any browser with no internet connection.</p>" +
+      "<p>Snapshots you share contain totals only (charts, summaries and tables by month and category) unless you choose otherwise. They name no store, bank, account or person, and the app checks for that before saving. Files with transaction details are clearly marked. You can protect a snapshot with a password: it is encrypted (AES-256) in your browser before it is saved, and the password is never sent or stored, so nobody, MBA-Labs included, can recover a forgotten one. A snapshot opens in any browser with no internet connection.</p>" +
       "<h3>Bank download (optional)</h3>" +
       "<p>Automatic bank download uses <a href=\"https://plaid.com/legal/\" target=\"_blank\" rel=\"noopener\">Plaid</a> with your own Plaid account. You sign in to your bank in Plaid's secure window, so the app never sees your bank password, and transactions go from Plaid directly to your device. Your Plaid keys (each set, if you add more than one) and bank connection tokens are kept in your system's secure keychain (macOS Keychain or Windows Credential Manager; on a tablet, encrypted with a key held in the Android Keystore). You can disconnect a bank or delete your data at any time.</p>" +
       "<h3>AI assistant (optional)</h3>" +
@@ -171,7 +175,7 @@ export const PRODUCTS: Record<string, Product> = {
       "<p>Questions about privacy or data handling: <a href=\"mailto:locationbudget@mba-labs.com\">locationbudget@mba-labs.com</a>.</p>",
     supportEmail: "locationbudget@mba-labs.com",
     whitePaperUrl: "/products/budget/white-paper",
-    deck: Array.from({ length: 56 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deck: Array.from({ length: 61 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
     pastVersions: "/downloads/budget/versions.json",
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },

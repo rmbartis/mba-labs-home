@@ -485,8 +485,11 @@ const toc = [
 					payment-processor prefixes, store numbers and places (KROGER #123 CLARKSVILLE TN → Kroger). Top N by
 					dollars or count; the rest is summed as Other. Amount filters compare by size, so refunds count by
 					their size too.</li>
-				<li><b>Anomalies:</b> transactions more than about two standard deviations above their sub-category's
-					usual amount (roughly the top few percent).</li>
+				<li><b>Anomalies:</b> each charge is compared with your other charges: the same payee's when there are three or
+					more, else the sub-category's when there are five or more. Usual is the middle one. Listed from 1.5 times a
+					payee's usual (2.5 times a sub-category's), when it's also outside the normal spread and $25 or more above. A
+					payee paid only once is listed from $500, or 10 times your middle charge if that's more. Rules you change
+					there take effect together, when you leave the report.</li>
 				<li><b>Uncategorized:</b> counts and amounts by bank category and year.</li>
 				<li><b>Bank / account mix:</b> monthly spending stacked by account; a colour that drops to zero is
 					usually a missed download.</li>

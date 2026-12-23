@@ -199,6 +199,7 @@ export const PRODUCTS: Record<string, Product> = {
           "Double-click Budget-macOS.zip to unzip it, then drag Budget to your Applications folder.",
           "Open Budget. It's signed and notarized by Apple, so it opens like any other app; your web browser shows the Budget page.",
           "If you use Plaid auto-sync, macOS asks once to let Budget use its keychain item. Enter your Mac login password and click Always Allow.",
+          "The first time you click its Dock icon while it's already open, macOS asks whether the app may control your browser. Click Allow, so the icon returns to the tab you have open. If a second tab opens instead, turn it on in System Settings → Privacy & Security → Automation.",
         ],
       },
       {

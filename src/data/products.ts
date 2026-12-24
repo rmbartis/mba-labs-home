@@ -91,7 +91,7 @@ export const PRODUCTS: Record<string, Product> = {
       <hr>
       <h3>Questions</h3>
       <p>If you have questions about privacy or data handling, you can reach the developer through the App Store support link on GeoNap's product page.</p>
-      <p class="privacy-footer">&copy; 2026 Robert Bartis. All rights reserved.</p>
+      <p class="privacy-footer">&copy; 2026 MBA Labs. All rights reserved.</p>
     `,
     supportEmail: "geonap@mba-labs.com",
     deck: Array.from({ length: 19 }, (_, i) => `/deck/geonap/slide-${String(i + 1).padStart(2, "0")}.jpg`),

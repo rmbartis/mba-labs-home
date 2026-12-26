@@ -1,0 +1,167 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+// "Set up free bank downloads with Plaid": getting a Plaid Trial account's keys and putting them in the app.
+// Linked from the app's Help (Plaid bank sync), its Data > Plaid panel and the product page.
+// Plaid's pages change: check the steps against plaid.com/docs/account/billing/#trial-plans when they do.
+const updated = 'December 26, 2026';
+---
+
+<Layout title="Chapters Budget — Set up free bank downloads with Plaid — MBA-Labs"
+	description="Step by step: create a free Plaid Trial account, find your client ID and Production secret, and put them in Chapters Budget so your bank transactions download by themselves.">
+	<div class="product-view howto">
+		<a class="back-link" href="/products/budget">← Back to Chapters Budget</a>
+		<div class="pv-header">
+			<div class="product-icon"><img src="/icons/budget-icon.png" alt="Chapters Budget icon" /></div>
+			<h1>Set up free bank downloads with Plaid</h1>
+		</div>
+		<p class="pv-tagline">Plaid is the service that lets Chapters Budget download your transactions. This is optional:
+			you can always add statement files yourself. Checked against Plaid's site on {updated}.</p>
+
+		<section class="pv-section" id="before">
+			<h2>Before you start</h2>
+			<ul>
+				<li><b>What you'll get:</b> two codes from Plaid, a <b>client ID</b> and a <b>secret</b>. Together they're your
+					"keys". You paste them into the app once.</li>
+				<li><b>Cost:</b> free, on Plaid's Trial plan. It covers up to <b>10 bank connections</b>. One connection is one
+					sign-in at one bank, however many accounts you have there.</li>
+				<li><b>Who can use it:</b> people in the United States or Canada, with US and Canadian banks, who don't already
+					have a Plaid account with Production access.</li>
+				<li><b>You'll need:</b> an email address you can open now. Plaid also checks who you are.</li>
+			</ul>
+		</section>
+
+		<section class="pv-section" id="account">
+			<h2>Part 1: Create your Plaid account</h2>
+			<ol>
+				<li>Go to <a href="https://dashboard.plaid.com/signup" target="_blank" rel="noopener">dashboard.plaid.com/signup</a>.
+					It opens in a new tab, so you can keep these steps open.</li>
+				<li>Under <b>How will you use Plaid?</b> click <b>Personal use</b>, then <b>Next</b>.
+					<span class="why">Not <i>App user</i>: that one is for people signing in to someone else's app. You need keys of your own.</span></li>
+				<li>Under <b>Create your account</b>, type your email and click <b>Continue</b>, or click <b>Sign up with Google</b>.
+					Fill in what Plaid asks next.</li>
+				<li>Open the email Plaid sends you and confirm your address.</li>
+			</ol>
+		</section>
+
+		<section class="pv-section" id="trial">
+			<h2>Part 2: Ask for the free Trial plan</h2>
+			<p>A new account can only use pretend banks until you do this.</p>
+			<ol>
+				<li>Go to <a href="https://dashboard.plaid.com/trial-plan" target="_blank" rel="noopener">dashboard.plaid.com/trial-plan</a>,
+					or use the Trial plan button on Plaid's home page.</li>
+				<li>Answer the questions about you. If it asks what you're building, say so plainly, for example: <i>a personal
+					budget app that downloads my own transactions</i>.</li>
+				<li>At <b>Agreements</b>, read Plaid's Master Services Agreement. To go on, you have to agree to it and confirm
+					you'll keep your account and data secure.</li>
+				<li>Submit the application. Most are approved automatically, often within a minute. If Plaid wants a closer look,
+					it emails you within 2 to 3 business days.</li>
+			</ol>
+			<p class="note"><b>Don't click <i>Get production access</i> or <i>Request access</i>.</b> Those apply for Plaid's
+				paid plan, and an account that moves to it can't go back to the free Trial.</p>
+		</section>
+
+		<section class="pv-section" id="keys">
+			<h2>Part 3: Find your keys</h2>
+			<ol>
+				<li>Go to <a href="https://dashboard.plaid.com/developers/keys" target="_blank" rel="noopener">dashboard.plaid.com/developers/keys</a>.
+					In Plaid's menu it's called <b>Keys</b>.</li>
+				<li>Find your <b>client ID</b>. Leave the page open: you'll copy it in Part 4.</li>
+				<li>Find the <b>Production</b> secret. Plaid also shows a <b>Sandbox</b> secret, which only works with
+					pretend banks. The app needs the Production one.</li>
+			</ol>
+			<p class="note"><b>Treat the secret like a password.</b> Don't email it or put it in a note or screenshot. We'll never
+				ask you for it.</p>
+		</section>
+
+		<section class="pv-section" id="app">
+			<h2>Part 4: Put the keys in Chapters Budget</h2>
+			<ol>
+				<li>Open Chapters Budget. If the top of the window says <b>Training Data</b>, turn the Training guide off first:
+					Plaid is off while you use the sample data.</li>
+				<li>Click <b>Data</b>, then <b>Plaid</b>.</li>
+				<li>On Plaid's page, copy the client ID. In the app, paste it into <b>Client ID</b>.</li>
+				<li>Copy the Production secret and paste it into <b>Secret</b>.</li>
+				<li>Click <b>Verify &amp; save</b>. The app checks the keys with Plaid, then keeps them in your computer's own secure
+					keychain. From then on it shows only the last 4 characters.</li>
+			</ol>
+		</section>
+
+		<section class="pv-section" id="bank">
+			<h2>Part 5: Connect your first bank</h2>
+			<ol>
+				<li>Still on <b>Data › Plaid</b>, click <b>+ Connect a bank</b>.</li>
+				<li>In Plaid's window, search for your bank and sign in. Some banks open their own sign-in page in a new window; if
+					nothing appears, allow pop-ups and try again. The app never sees your bank password.</li>
+				<li>Tick the accounts you want to share and finish.</li>
+				<li>Click <b>Sync now</b>. When it's done, click <b>Update</b> at the top of the window.</li>
+				<li>Repeat for each bank.</li>
+			</ol>
+			<p class="note"><b>Connect with care: you have 10.</b> Disconnecting a bank doesn't give its connection back. If a bank
+				later asks you to sign in again, use <b>Reconnect</b> on its row instead of adding it a second time.</p>
+		</section>
+
+		<section class="pv-section" id="trouble">
+			<h2>If something doesn't work</h2>
+			<dl>
+				<dt>The app says the keys aren't right</dt>
+				<dd>Check that you copied the <b>Production</b> secret and not the Sandbox one, with no space before or after it, and
+					that the client ID and secret aren't swapped.</dd>
+				<dt>There's no Production secret</dt>
+				<dd>Your Trial plan isn't approved yet. Look for an email from Plaid, or open the
+					<a href="https://dashboard.plaid.com/trial-plan" target="_blank" rel="noopener">Trial plan page</a> again.</dd>
+				<dt>Plaid doesn't offer you the Trial plan</dt>
+				<dd>It's for new Plaid accounts, made on or after April 15, 2026, in the US or Canada. An older account, or one that
+					has asked for Production access, can't switch to it.</dd>
+				<dt>Your bank isn't there, or won't connect</dt>
+				<dd>A few banks and brokerages don't work with every Plaid account. Download a statement file (CSV) from the bank's site
+					and add it under <b>Data › Folders and files</b> instead.</dd>
+				<dt>You and your partner each want your own</dt>
+				<dd>Each of you can make a Plaid account. In the app, <b>Data › Plaid › Add a key set</b> stores the second one's
+					keys under a name you choose.</dd>
+			</dl>
+			<p>Still stuck? Email <a href="mailto:locationbudget@mba-labs.com">locationbudget@mba-labs.com</a> and say which step
+				you're on. Please leave your keys out of the email.</p>
+		</section>
+
+		<section class="pv-section" id="about">
+			<h2>About this page</h2>
+			<p>Plaid is a separate company, and MBA Labs isn't part of it. Plaid sets the rules of its Trial plan and can change them
+				or its pages at any time. For Plaid's own description, see
+				<a href="https://support.plaid.com/hc/en-us/articles/39994173227159-What-is-the-Plaid-Trial-plan" target="_blank" rel="noopener">What
+				is the Plaid Trial plan?</a> and <a href="https://plaid.com/docs/account/billing/" target="_blank" rel="noopener">Plaid's
+				pricing and billing</a>.</p>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.howto { max-width: 820px; }
+	.howto .pv-section { scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
+	.howto p, .howto li, .howto dd { line-height: 1.6; font-size: 16px; color: #d5d8ee; }
+	.howto b { color: #fff; }
+	.howto a { color: #8fb4ff; }
+	.howto ul { padding-left: 22px; margin: 8px 0 0; }
+	.howto ul li { margin: 6px 0; }
+	.howto ol { list-style: none; counter-reset: step; padding: 0; margin: 14px 0 0; }
+	.howto ol li { counter-increment: step; position: relative; padding: 4px 0 14px 46px; }
+	.howto ol li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%;
+		background: rgba(143, 180, 255, 0.14); border: 1px solid rgba(143, 180, 255, 0.5); color: #fff; font-weight: 600; font-size: 15px;
+		display: flex; align-items: center; justify-content: center; }
+	.howto .why { display: block; color: #b9c1dd; font-size: 14.5px; }
+	.howto .note { background: rgba(143, 180, 255, 0.08); border-left: 3px solid #8fb4ff; border-radius: 6px; padding: 10px 14px; margin: 8px 0 0; }
+	.howto dt { color: #fff; font-weight: 600; margin-top: 14px; }
+	.howto dd { margin: 2px 0 0; }
+	.howto .product-icon { flex: none; }
+	.howto a, .howto dd, .howto li { overflow-wrap: anywhere; }
+	@media (max-width: 600px) {
+		.howto h1 { font-size: 27px; line-height: 1.25; }
+		.howto .pv-section { padding-left: 18px; padding-right: 18px; }
+		.howto ol li { padding-left: 40px; }
+	}
+	@media print {
+		.howto .back-link { display: none; }
+		.howto .pv-section { break-inside: avoid-page; }
+		.howto p, .howto li, .howto dd, .howto b, .howto dt, .howto .why { color: #000 !important; }
+	}
+</style>

@@ -122,6 +122,7 @@ const deck = p.deck ?? [];
 						))}
 					</div>
 					{p.downloadNote && <p class="download-note">{p.downloadNote}</p>}
+					{p.setupGuide && <p class="download-note"><a class="inline-link" href={p.setupGuide.url}>{p.setupGuide.label} →</a></p>}
 					{p.installNotes?.map((n) => (
 						<div class="install-note">
 							<h3>{n.title}</h3>

@@ -21,6 +21,7 @@ export interface Product {
   knownIssuesUrl?: string;
   /** "Calculation Details": a white paper on how every figure is worked out. */
   whitePaperUrl?: string;
+  setupGuide?: { url: string; label: string }; // a how-to page linked under the downloads
 }
 
 export const PRODUCTS: Record<string, Product> = {
@@ -175,6 +176,7 @@ export const PRODUCTS: Record<string, Product> = {
       "<p>Questions about privacy or data handling: <a href=\"mailto:locationbudget@mba-labs.com\">locationbudget@mba-labs.com</a>.</p>",
     supportEmail: "locationbudget@mba-labs.com",
     whitePaperUrl: "/products/budget/white-paper",
+    setupGuide: { url: "/products/budget/plaid-setup", label: "Set up free bank downloads with Plaid, step by step" },
     deck: Array.from({ length: 61 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
     pastVersions: "/downloads/budget/versions.json",
     downloads: [

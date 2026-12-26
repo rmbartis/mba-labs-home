@@ -114,7 +114,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Planned future expenses: what-ifs like a new roof or a car (one-time, monthly, quarterly or yearly), in this year's budget or only in your retirement plan",
       "Plan next year: a short wizard for next year's months in each place, budget changes and known big costs, previewed against this year before anything changes",
       "Split / note: split a charge across categories (a Costco trip that was part groceries, part household) or add a note; every report and projection uses the parts",
-      "Interactive reports: cash flow, spending explorer, trends, Home vs. each chapter, a top-15 heat map, subscriptions, anomalies and more; click any chart for the transactions behind it",
+      "Interactive reports: cash flow, where the money went and which months ran short, spending explorer, trends, Home vs. each chapter, a top-15 heat map, subscriptions, anomalies and more; click any chart for the transactions behind it",
       "Bill calendar that finds your recurring bills and shows what's paid, due and overdue",
       "Investments: value over time, asset mix against your target with drift alerts, asset types under the names your advisor uses, every holding with its gain, your personal and portfolio returns, dividends, interest and fees, and contributions against the IRS limits",
       "Accounts: every balance in one place, each account's change over any period, and a cash safety net that says how many months of spending your cash covers",
@@ -177,7 +177,7 @@ export const PRODUCTS: Record<string, Product> = {
     supportEmail: "locationbudget@mba-labs.com",
     whitePaperUrl: "/products/budget/white-paper",
     setupGuide: { url: "/products/budget/plaid-setup", label: "Set up free bank downloads with Plaid, step by step" },
-    deck: Array.from({ length: 61 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deck: Array.from({ length: 62 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
     pastVersions: "/downloads/budget/versions.json",
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },

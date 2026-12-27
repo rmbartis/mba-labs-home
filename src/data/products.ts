@@ -5,6 +5,8 @@ export interface Product {
   tagline: string;
   description: string;
   features: string[];
+  /** The three number boxes at the top of the product's page. */
+  stats?: { num: string; label: string }[];
   privacy: string;
   privacyUrl?: string;
   supportEmail: string;
@@ -39,6 +41,11 @@ export const PRODUCTS: Record<string, Product> = {
       "Auto-Notify: message contacts when an alarm fires",
       "Apple Watch alerts, and alarms shown on CarPlay",
       "No account, no ads, no tracking — location stays on your device",
+    ],
+    stats: [
+      { num: "13", label: "Languages" },
+      { num: "4", label: "Platforms: iPhone, iPhone Duo, iPad & Apple Watch" },
+      { num: "0", label: "Ads or trackers" },
     ],
     appStoreUrl: "https://apps.apple.com/app/id6775063913",
     appStoreId: "6775063913",
@@ -174,6 +181,11 @@ export const PRODUCTS: Record<string, Product> = {
       "<p>The figures the app uses for markets, taxes, Social Security and inflation (published IRS tables, SSA rules, the BLS CPI-U, historical returns and published forecasts) are built into it, so no market data service is contacted. Past prices for your investments come from your own transactions and from price files you download yourself.</p>" +
       "<h3>Questions</h3>" +
       "<p>Questions about privacy or data handling: <a href=\"mailto:locationbudget@mba-labs.com\">locationbudget@mba-labs.com</a>.</p>",
+    stats: [
+      { num: "1", label: "Language: English" },
+      { num: "3", label: "Platforms: Mac, Windows & Android tablet" },
+      { num: "0", label: "Ads or trackers" },
+    ],
     supportEmail: "locationbudget@mba-labs.com",
     whitePaperUrl: "/products/budget/white-paper",
     setupGuide: { url: "/products/budget/plaid-setup", label: "Set up free bank downloads with Plaid, step by step" },
@@ -224,9 +236,3 @@ export const PRODUCTS: Record<string, Product> = {
     ],
   },
 };
-
-export const STATS = [
-  { num: "13", label: "Languages" },
-  { num: "5", label: "Platforms: iPhone, iPhone Duo, iPad, Apple Watch & web-based apps" },
-  { num: "0", label: "Ads or trackers" },
-];

@@ -48,6 +48,17 @@ const deck = p.deck ?? [];
 		</div>
 		<p class="pv-tagline">{p.tagline}</p>
 
+		{p.stats && (
+			<div class="stats">
+				{p.stats.map((s) => (
+					<div class="stat-card">
+						<div class="num">{s.num}</div>
+						<div class="label">{s.label}</div>
+					</div>
+				))}
+			</div>
+		)}
+
 		<nav class="pv-subnav">
 			<a href="/">Home</a>
 			<a href="#pv-sec-description">Description</a>

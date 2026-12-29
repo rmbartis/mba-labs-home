@@ -11,6 +11,7 @@ export interface Product {
   privacyUrl?: string;
   supportEmail: string;
   deck?: string[];
+  deckPerLanguage?: boolean; // the other languages' slides are in <deck folder>/<lang>/
   githubUrl?: string;
   /** Direct downloads (e.g. desktop app zips served from R2 via /downloads/). */
   downloads?: { label: string; sublabel: string; href: string }[];
@@ -157,7 +158,7 @@ export const PRODUCTS: Record<string, Product> = {
       "Data out of the way: kept in the app's own folder on your computer; only the folders you use, Statements, Backups and Exports, sit in Chapters Budget in your home folder",
       "Checks what you type: every box knows its range, so an extra zero, a month 13 or a typo is caught before it's saved",
       "Training guide: learn the app on a sample household, with your own data untouched",
-      "In your language: English, Spanish or Canadian French, and every screen in Simplified Chinese, Vietnamese and Tagalog too; your own names stay as you wrote them",
+      "In your language: English, Spanish, Canadian French, Simplified Chinese, Vietnamese or Tagalog, with Help and the Training guide; your own names stay as you wrote them",
       "Banks in the United States or Canada through Plaid, one country's currency at a time",
       "Four workspaces (Budget, Investments, Retirement and Data), in your web browser on a Mac or PC or as an app on an Android tablet; no Excel required, and an optional Excel workbook is kept up to date",
     ],
@@ -184,14 +185,15 @@ export const PRODUCTS: Record<string, Product> = {
       "<h3>Questions</h3>" +
       "<p>Questions about privacy or data handling: <a href=\"mailto:locationbudget@mba-labs.com\">locationbudget@mba-labs.com</a>.</p>",
     stats: [
-      { num: "3", label: "Languages: English, Spanish & Canadian French" },
+      { num: "6", label: "Languages, from English and Spanish to Chinese and Tagalog" },
       { num: "3", label: "Platforms: Mac, Windows & Android tablet" },
       { num: "0", label: "Ads or trackers" },
     ],
     supportEmail: "locationbudget@mba-labs.com",
     whitePaperUrl: "/products/budget/white-paper",
     setupGuide: { url: "/products/budget/plaid-setup", label: "Set up free bank downloads with Plaid, step by step" },
-    deck: Array.from({ length: 62 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deck: Array.from({ length: 63 }, (_, i) => `/deck/budget/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deckPerLanguage: true,
     pastVersions: "/downloads/budget/versions.json",
     downloads: [
       { label: "macOS", sublabel: "Download for", href: "/downloads/budget/Budget-macOS.zip" },

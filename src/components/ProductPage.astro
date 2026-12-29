@@ -5,7 +5,7 @@ import { at, translator, type Lang } from '../i18n';
 
 const { product: p, lang = 'en' } = Astro.props as { product: Product; lang?: Lang };
 const t = translator(lang);
-const deck = p.deck ?? [];
+const deck = (p.deck ?? []).map((src) => (p.deckPerLanguage && lang !== 'en' ? src.replace('/slide-', `/${lang}/slide-`) : src));
 const inEnglish = lang === 'en' ? '' : ' ' + t('(in English)');       // after a link to a page that isn't translated
 // The words the page's own script shows
 const ERRORS = ['Please try again.', 'Please write a message first.', 'Please keep it under 5,000 characters.',
@@ -87,7 +87,7 @@ const MSG = {
 						))}
 					</div>
 					{p.downloadNote && <p class="download-note">{t(p.downloadNote)}</p>}
-					{p.setupGuide && <p class="download-note"><a class="inline-link" href={p.setupGuide.url}>{t(p.setupGuide.label)}{inEnglish} →</a></p>}
+					{p.setupGuide && <p class="download-note"><a class="inline-link" href={at(lang, p.setupGuide.url)}>{t(p.setupGuide.label)} →</a></p>}
 					{p.installNotes?.map((n) => (
 						<div class="install-note">
 							<h3>{t(n.title)}</h3>
@@ -141,7 +141,7 @@ const MSG = {
 			<div class="pv-section" id="pv-sec-calc">
 				<h2>{t("Calculation Details")}</h2>
 				<p set:html={t("How every figure in {name} is worked out: budgets and chapters, monthly pace, the confidence rating, investment returns and the retirement projection, each with the path to the screen where you see it or change it.", { name: p.name })} />
-				<p><a class="inline-link" href={p.whitePaperUrl}>{t("Read the white paper")}{inEnglish} →</a></p>
+				<p><a class="inline-link" href={at(lang, p.whitePaperUrl)}>{t("Read the white paper")} →</a></p>
 			</div>
 		)}
 

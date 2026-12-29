@@ -1,0 +1,7 @@
+---
+import PlaidSetup from '../../../../components/docs/PlaidSetup.astro';
+import { OTHERS } from '../../../../i18n';
+export const getStaticPaths = () => OTHERS.map((lang) => ({ params: { lang }, props: { lang } }));
+---
+
+<PlaidSetup lang={Astro.props.lang} />

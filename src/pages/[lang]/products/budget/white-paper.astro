@@ -1,0 +1,7 @@
+---
+import WhitePaper from '../../../../components/docs/WhitePaper.astro';
+import { OTHERS } from '../../../../i18n';
+export const getStaticPaths = () => OTHERS.map((lang) => ({ params: { lang }, props: { lang } }));
+---
+
+<WhitePaper lang={Astro.props.lang} />

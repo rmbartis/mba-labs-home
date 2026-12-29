@@ -1,8 +1,11 @@
 ---
+import { translator, type Lang } from '../i18n';
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const t = translator(lang);
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer" id="support-section">
-	&copy; {year} MBA-Labs. All rights reserved. &middot;
+	&copy; {year} MBA-Labs. {t('All rights reserved.')} &middot;
 	<a href="mailto:support@mba-labs.com">support@mba-labs.com</a>
 </footer>

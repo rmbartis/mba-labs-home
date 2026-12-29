@@ -1,0 +1,351 @@
+---
+import Layout from '../layouts/Layout.astro';
+import type { Product } from '../data/products';
+import { at, translator, type Lang } from '../i18n';
+
+const { product: p, lang = 'en' } = Astro.props as { product: Product; lang?: Lang };
+const t = translator(lang);
+const deck = p.deck ?? [];
+const inEnglish = lang === 'en' ? '' : ' ' + t('(in English)');       // after a link to a page that isn't translated
+// The words the page's own script shows
+const ERRORS = ['Please try again.', 'Please write a message first.', 'Please keep it under 5,000 characters.',
+	"That email address doesn't look right.", "Sorry, it couldn't be sent. Please email us instead."];
+const MSG = {
+	slide: t('{name} slide deck, slide {n} of {total}'), full: t('Full screen'), exit: t('Exit full screen'),
+	sending: t('Sending…'), send: t('Send Feedback'), thanks: t('Thanks, your feedback has been sent.'),
+	failed: t("Sorry, it couldn't be sent."), mail: t('You can also email {address}.'),
+	errors: Object.fromEntries(ERRORS.map((e) => [e, t(e)])),
+};
+---
+
+<Layout title={`${p.name} — MBA-Labs`} description={t(p.tagline)} appStoreId={p.appStoreId} lang={lang} path={`/products/${p.slug}`}>
+	<div class="product-view">
+		<a class="back-link" href={at(lang, '/#products-section')}>{t("← Back to all products")}</a>
+		<div class="pv-header">
+			<div class="product-icon">
+				{p.icon.startsWith('/') ? <img src={p.icon} alt={`${p.name} icon`} /> : p.icon}
+			</div>
+			<h1>{p.name}</h1>
+		</div>
+		<p class="pv-tagline">{t(p.tagline)}</p>
+
+		{p.stats && (
+			<div class="stats">
+				{p.stats.map((s) => (
+					<div class="stat-card">
+						<div class="num">{s.num}</div>
+						<div class="label">{t(s.label)}</div>
+					</div>
+				))}
+			</div>
+		)}
+
+		<nav class="pv-subnav">
+			<a href={at(lang, '/')}>{t("Home")}</a>
+			<a href="#pv-sec-description">{t("Description")}</a>
+			<a href="#pv-sec-download">{t("Download")}</a>
+			<a href="#pv-sec-privacy">{t("Privacy Statement")}</a>
+			{p.whitePaperUrl && <a href="#pv-sec-calc">{t("Calculation Details")}</a>}
+			<a href="#pv-sec-support">{t("Support")}</a>
+			{p.knownIssuesUrl && <a href={p.knownIssuesUrl}>{t("Known Issues")}{inEnglish}</a>}
+		</nav>
+
+		<div class="pv-section" id="pv-sec-description">
+			<h2>{t("Description")}</h2>
+			<p>{t(p.description)}</p>
+			<ul>
+				{p.features.map((f: string) => <li>{t(f)}</li>)}
+			</ul>
+
+			{deck.length > 0 && (
+				<div class="deck" id="deck">
+					<div class="deck-row">
+						<button class="deck-arrow deck-prev" id="deck-prev" aria-label={t('Previous slide')} type="button">‹</button>
+						<div class="deck-frame">
+							<img id="deck-img" src={deck[0]} alt={t('{name} slide deck, slide {n} of {total}', { name: p.name, n: 1, total: deck.length })} title={t('Click for full screen')} />
+						</div>
+						<button class="deck-arrow deck-next" id="deck-next" aria-label={t('Next slide')} type="button">›</button>
+					</div>
+					<div class="deck-tools">
+						<span class="deck-counter" id="deck-counter">1 / {deck.length}</span>
+						<button class="deck-fs" id="deck-fs" type="button" aria-label={t('Full screen')} title={t('Full screen (Esc to exit)')}>⛶ {t('Full screen')}</button>
+					</div>
+				</div>
+			)}
+		</div>
+
+		<div class="pv-section" id="pv-sec-download">
+			<h2>{t("Download")}</h2>
+			{p.downloads?.length ? (
+				<>
+					<div class="download-row">
+						{p.downloads.map((d) => (
+							<a class="appstore-badge download-badge" href={d.href} download>
+								<span class="appstore-badge-icon">⬇</span>
+								<span class="appstore-badge-text"><small>{t(d.sublabel)}</small><strong>{t(d.label)}</strong></span>
+							</a>
+						))}
+					</div>
+					{p.downloadNote && <p class="download-note">{t(p.downloadNote)}</p>}
+					{p.setupGuide && <p class="download-note"><a class="inline-link" href={p.setupGuide.url}>{t(p.setupGuide.label)}{inEnglish} →</a></p>}
+					{p.installNotes?.map((n) => (
+						<div class="install-note">
+							<h3>{t(n.title)}</h3>
+							<ol>{n.steps.map((st) => <li>{t(st)}</li>)}</ol>
+						</div>
+					))}
+					{p.pastVersions && (
+						<div class="install-note past-versions" id="past-versions" data-src={p.pastVersions} data-tablet={t('Android tablet')} data-version={t('version')} hidden>
+							<h3>{t("Going back to an earlier version")}</h3>
+							<p class="download-note" set:html={t("You can go back to either of the two previous versions listed below. Older versions aren't offered or supported. If something isn't right in a new version, please tell us (Send Feedback below); we make fixing the issue a priority.", { name: p.name })} />
+							<p class="download-note" set:html={t("<strong>Going back restores your data to how it was before the newer version upgraded it.</strong> When a new version changes how your data is stored, it first saves a backup of everything (in the Backups folder inside your Chapters Budget folder, named \"…before upgrade from &lt;old version&gt; to &lt;new version&gt;\"). To go back:", { name: p.name })} />
+							<ol class="download-note">
+								<li set:html={t("Download the earlier version below and install it over this one.", { name: p.name })} />
+								<li set:html={t("Open it, go to <strong>Data → Backup/Restore</strong>, and restore the backup named <strong>\"before upgrade from ‹the version you just installed› to ‹the version you're leaving›\"</strong>. Each version's number is shown with its download below (for example <em>20261217-231335</em>). If more than one backup has that name, use the newest.", { name: p.name })} />
+							</ol>
+							<p class="download-note" set:html={t("Until you restore it, the earlier version opens with your current data: anything the newer version upgraded is shown but read-only (a banner says which), and everything else works as usual.", { name: p.name })} />
+							<p class="download-note" set:html={t("Anything you did after the upgrade (transactions imported, edits, new goals or settings) isn't in that backup and will need doing again. If the newer version didn't change how your data is stored, there's no backup to restore and nothing is lost: just install the earlier version.", { name: p.name })} />
+							<p class="download-note" set:html={t("The app's Help explains it step by step under <em>New versions, data upgrades and going back</em>.", { name: p.name })} />
+							<ul class="pv-list"></ul>
+						</div>
+					)}
+				</>
+			) : p.githubUrl ? (
+				<>
+					<div class="download-row">
+						<a class="appstore-badge github-badge" href={p.githubUrl} target="_blank" rel="noopener">
+							<span class="appstore-badge-icon">&lt;/&gt;</span>
+							<span class="appstore-badge-text"><small>View source on</small><strong>GitHub</strong></span>
+						</a>
+					</div>
+					<p class="download-note">{p.name} isn't on the App Store yet. Clone the repository and build it from source:</p>
+					<div class="code-block">git clone {p.githubUrl}.git</div>
+				</>
+			) : (
+				<div class="download-row">
+					<a class="appstore-badge" href={p.appStoreUrl ?? "#"} target="_blank" rel="noopener" aria-label={t('Download on the App Store')}>
+						<span class="appstore-badge-icon"></span>
+						<span class="appstore-badge-text"><small>{t("Download on the")}</small><strong>App Store</strong></span>
+					</a>
+				</div>
+			)}
+		</div>
+
+		<div class="pv-section" id="pv-sec-privacy">
+			<h2>{t("Privacy Statement")}</h2>
+			{lang !== 'en' && <p class="download-note">{t('The privacy statement is in English, the version that applies.')}</p>}
+			<div class="privacy-body" lang="en" set:html={p.privacy} />
+		</div>
+
+		{p.whitePaperUrl && (
+			<div class="pv-section" id="pv-sec-calc">
+				<h2>{t("Calculation Details")}</h2>
+				<p set:html={t("How every figure in {name} is worked out: budgets and chapters, monthly pace, the confidence rating, investment returns and the retirement projection, each with the path to the screen where you see it or change it.", { name: p.name })} />
+				<p><a class="inline-link" href={p.whitePaperUrl}>{t("Read the white paper")}{inEnglish} →</a></p>
+			</div>
+		)}
+
+		<div class="pv-section" id="pv-sec-support">
+			<h2>{t("Support / Contact Us / Feedback / Suggestions")}</h2>
+			<div class="support-grid">
+				<div class="support-item">
+					<div class="label">{t("Contact Us")}</div>
+					<div class="value"><a href={`mailto:${p.supportEmail}`}>{p.supportEmail}</a></div>
+				</div>
+				<div class="support-item">
+					<div class="label">{t("Response Time")}</div>
+					<div class="value">{t("Within 3 business days")}</div>
+				</div>
+			</div>
+			<form class="feedback-form" id="feedback-form" data-product={p.slug} data-mail={p.supportEmail}>
+				<label for="fb-msg" class="label" style="display:block;margin-top:18px;font-size:13px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;">{t("Feedback & Suggestions")}</label>
+				<textarea id="fb-msg" name="message" required maxlength="5000" placeholder={t("Tell us what you'd like to see, or report an issue...")}></textarea>
+				<label for="fb-email" class="label" style="display:block;margin-top:10px;font-size:13px;color:var(--text-dim);">{t("Your email (optional, if you'd like a reply)")}</label>
+				<input id="fb-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="fb-email-note" style="width:100%;max-width:360px;margin:4px 0 2px;" />
+				<p id="fb-email-note" style="margin:0 0 10px;font-size:12.5px;color:var(--text-dim);">{t("Only needed if you'd like a reply. It's used only to answer you and is never sold or shared with data brokers.")}</p>
+				<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;" />
+				<button type="submit" class="btn btn-primary">{t("Send Feedback")}</button>
+				<p class="form-msg" role="status" aria-live="polite"></p>
+			</form>
+		</div>
+	</div>
+</Layout>
+
+<script define:vars={{ deck, productName: p.name, MSG }}>
+	if (deck.length > 0) {
+		let deckIndex = 0;
+		const deckImg = document.getElementById('deck-img');
+		const deckCounter = document.getElementById('deck-counter');
+		const update = () => {
+			deckImg.src = deck[deckIndex];
+			deckImg.alt = MSG.slide.replace('{name}', productName).replace('{n}', deckIndex + 1).replace('{total}', deck.length);
+			deckCounter.textContent = `${deckIndex + 1} / ${deck.length}`;
+		};
+		document.getElementById('deck-prev').addEventListener('click', () => {
+			deckIndex = (deckIndex - 1 + deck.length) % deck.length;
+			update();
+		});
+		document.getElementById('deck-next').addEventListener('click', () => {
+			deckIndex = (deckIndex + 1) % deck.length;
+			update();
+		});
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowLeft') { deckIndex = (deckIndex - 1 + deck.length) % deck.length; update(); }
+			if (e.key === 'ArrowRight') { deckIndex = (deckIndex + 1) % deck.length; update(); }
+			if (e.key === 'Escape' && deckEl.classList.contains('deck-overlay')) setOverlay(false);
+		});
+
+		// Full screen: the browser's own full screen where it's allowed; on
+		// iPhone (no full screen for web pages) the deck fills the window instead.
+		const deckEl = document.getElementById('deck');
+		const fsBtn = document.getElementById('deck-fs');
+		const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+		const setOverlay = (on) => {
+			deckEl.classList.toggle('deck-overlay', on);
+			document.body.style.overflow = on ? 'hidden' : '';
+			syncButton();
+		};
+		const isFull = () => fsElement() === deckEl || deckEl.classList.contains('deck-overlay');
+		const syncButton = () => {
+			const on = isFull();
+			fsBtn.textContent = on ? '✕ ' + MSG.exit : '⛶ ' + MSG.full;
+			fsBtn.setAttribute('aria-label', on ? MSG.exit : MSG.full);
+		};
+		const toggleFull = () => {
+			if (isFull()) {
+				if (fsElement()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+				else setOverlay(false);
+				return;
+			}
+			const req = deckEl.requestFullscreen || deckEl.webkitRequestFullscreen;
+			if (req) {
+				Promise.resolve(req.call(deckEl)).catch(() => setOverlay(true));
+			} else {
+				setOverlay(true);
+			}
+		};
+		fsBtn.addEventListener('click', toggleFull);
+		deckImg.addEventListener('click', () => { if (!isFull()) toggleFull(); });
+		document.addEventListener('fullscreenchange', syncButton);
+		document.addEventListener('webkitfullscreenchange', syncButton);
+
+		// Swipe left / right on touch screens.
+		let touchX = null;
+		deckEl.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+		deckEl.addEventListener('touchend', (e) => {
+			if (touchX === null) return;
+			const dx = e.changedTouches[0].clientX - touchX;
+			touchX = null;
+			if (Math.abs(dx) < 40) return;
+			deckIndex = (deckIndex + (dx < 0 ? 1 : -1) + deck.length) % deck.length;
+			update();
+		});
+	}
+
+	// Feedback: sent to /api/feedback; "received" only once the site confirms it
+	const form = document.getElementById('feedback-form');
+	const opened = Date.now();
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		const msg = form.querySelector('.form-msg'), btn = form.querySelector('button[type=submit]');
+		const show = (text, ok) => { msg.textContent = text; msg.style.display = 'block'; msg.style.color = ok ? '' : '#ff8a80'; };
+		const message = form.message.value.trim();
+		if (!message) { show(MSG.errors['Please write a message first.'], false); return; }
+		btn.disabled = true; btn.textContent = MSG.sending;
+		try {
+			const r = await fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ product: form.dataset.product, message, email: form.email.value.trim(),
+					website: form.website.value, elapsed: Date.now() - opened }) });
+			const d = await r.json().catch(() => ({}));
+			if (!r.ok || !d.ok) throw new Error(MSG.errors[d.error] || d.error || MSG.failed);
+			show(MSG.thanks, true);
+			form.message.value = '';
+		} catch (err) {
+			show(err.message + ' ' + MSG.mail.replace('{address}', form.dataset.mail), false);
+		} finally { btn.disabled = false; btn.textContent = MSG.send; }
+	});
+</script>
+
+<script>
+	// Past versions: the list the release workflow keeps in versions.json (newest first)
+	(function () {
+		const box = document.getElementById('past-versions');
+		if (!box) return;
+		const OS = { 'Budget-macOS.zip': 'macOS', 'Budget-Setup.exe': 'Windows', 'Budget-Android.apk': box.dataset.tablet };
+		fetch(box.dataset.src, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+			// a release made again with the same notes (e.g. after a failed check) is listed once: the newest
+			// (the list is newest first, so the first time a note is seen is its latest release)
+			const seen = new Set();
+			const uniq = ((d && d.versions) || []).filter((v) => {
+				const k = String(v.notes || '').replace(/\s+/g, ' ').trim();
+				if (!k) return true;
+				if (seen.has(k)) return false;
+				seen.add(k);
+				return true;
+			});
+			const vs = uniq.slice(1, 3);                               // the current download is above; going back is supported to N-2
+			if (!vs.length) return;
+			const ul = box.querySelector('ul');
+			for (const v of vs) {
+				const li = document.createElement('li');
+				const when = /^v(\d{4})(\d{2})(\d{2})/.exec(v.tag || '');
+				const head = document.createElement('b');
+				head.textContent = when ? `${when[1]}-${when[2]}-${when[3]} · ${box.dataset.version} ${String(v.tag).slice(1)}` : v.tag;
+				li.appendChild(head);
+				for (const f of v.files || []) {
+					if (!OS[f]) continue;
+					const a = document.createElement('a');
+					a.href = `/downloads/budget/versions/${v.tag}/${f}`;
+					a.textContent = OS[f];
+					a.setAttribute('download', '');
+					li.append(' · ', a);
+				}
+				if (v.notes) {
+					const n = document.createElement('div');
+					n.className = 'pv-note';
+					n.textContent = v.notes;
+					li.appendChild(n);
+				}
+				ul.appendChild(li);
+			}
+			box.hidden = false;
+		}).catch(() => {});
+	})();
+</script>
+<script>
+	function pvOffset() {
+		const header = document.querySelector('header.nav');
+		const subnav = document.querySelector('.pv-subnav');
+		const h = header ? header.offsetHeight : 160;
+		const s = subnav ? subnav.offsetHeight : 56;
+		return h + s + 16;
+	}
+	function scrollToId(id, smooth) {
+		const el = document.getElementById(id);
+		if (!el) return;
+		const top = el.getBoundingClientRect().top + window.pageYOffset - pvOffset();
+		window.scrollTo({ top: Math.max(top, 0), behavior: smooth ? 'smooth' : 'auto' });
+	}
+	document.querySelectorAll('.pv-subnav a[href^="#"], .privacy-body a[href^="#"]').forEach((a) => {
+		a.addEventListener('click', (e) => {
+			e.preventDefault();
+			const id = a.getAttribute('href').slice(1);
+			history.pushState(null, '', '#' + id);
+			scrollToId(id, true);
+		});
+	});
+	if (location.hash) {
+		const id = location.hash.slice(1);
+		// Let the browser's own (imprecise) jump happen first, then correct it
+		// once fonts/images have settled so the heading isn't hidden behind
+		// the sticky header + subnav.
+		window.addEventListener('load', () => scrollToId(id, false));
+		setTimeout(() => scrollToId(id, false), 300);
+	}
+</script>
+
+<style is:global>
+	.past-versions .pv-list { list-style: none; padding: 0; margin: 10px 0 0; }
+	.past-versions .pv-list li { padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+	.past-versions .pv-note { font-size: 13px; opacity: 0.75; margin-top: 2px; }
+</style>

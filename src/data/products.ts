@@ -157,6 +157,8 @@ export const PRODUCTS: Record<string, Product> = {
       "Data out of the way: kept in the app's own folder on your computer; only the folders you use, Statements, Backups and Exports, sit in Chapters Budget in your home folder",
       "Checks what you type: every box knows its range, so an extra zero, a month 13 or a typo is caught before it's saved",
       "Training guide: learn the app on a sample household, with your own data untouched",
+      "In your language: English, Spanish or Canadian French, and every screen in Simplified Chinese, Vietnamese and Tagalog too; your own names stay as you wrote them",
+      "Banks in the United States or Canada through Plaid, one country's currency at a time",
       "Four workspaces (Budget, Investments, Retirement and Data), in your web browser on a Mac or PC or as an app on an Android tablet; no Excel required, and an optional Excel workbook is kept up to date",
     ],
     privacy:
@@ -182,7 +184,7 @@ export const PRODUCTS: Record<string, Product> = {
       "<h3>Questions</h3>" +
       "<p>Questions about privacy or data handling: <a href=\"mailto:locationbudget@mba-labs.com\">locationbudget@mba-labs.com</a>.</p>",
     stats: [
-      { num: "1", label: "Language: English" },
+      { num: "3", label: "Languages: English, Spanish & Canadian French" },
       { num: "3", label: "Platforms: Mac, Windows & Android tablet" },
       { num: "0", label: "Ads or trackers" },
     ],

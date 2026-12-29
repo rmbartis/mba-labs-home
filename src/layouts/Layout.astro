@@ -2,26 +2,30 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { htmlLang, type Lang } from '../i18n';
 
 interface Props {
 	title: string;
 	description: string;
 	appStoreId?: string;
+	lang?: Lang;
+	/** The page's English address, when the page exists in every language (shows the language menu). */
+	path?: string;
 }
 
-const { title, description, appStoreId } = Astro.props;
+const { title, description, appStoreId, lang = 'en', path } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang(lang)}>
 	<head>
-		<BaseHead title={title} description={description} appStoreId={appStoreId} />
+		<BaseHead title={title} description={description} appStoreId={appStoreId} path={path} lang={lang} />
 	</head>
 	<body>
-		<Header />
+		<Header lang={lang} path={path} />
 		<main>
 			<slot />
 		</main>
-		<Footer />
+		<Footer lang={lang} />
 	</body>
 </html>

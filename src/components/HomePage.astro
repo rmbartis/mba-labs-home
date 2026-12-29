@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { at, translator, type Lang } from '../i18n';
+import { PRODUCTS } from '../data/products';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const t = translator(lang);
+const products = Object.values(PRODUCTS);
+---
+
+<Layout title={t(SITE_TITLE)} description={t(SITE_DESCRIPTION)} lang={lang} path="/">
+	<section class="hero">
+		<div class="badge"><span class="dot"></span>{t("You dream, We Build")}</div>
+		<h1 class="headline" set:html={t('You bring <span class="grad">the vision</span>. We bring <span class="grad">the build</span>.')} />
+		<p class="subhead">{t(SITE_DESCRIPTION)}</p>
+		<div class="hero-actions">
+			<a class="btn btn-primary btn-lg" href="#products-section">{t("Explore Products")}</a>
+			<a class="btn btn-primary btn-lg" id="submit-vision" href="mailto:support@mba-labs.com?subject=New%20Vision">{t("Submit Your Vision")}</a>
+		</div>
+		<p class="cta-note">{t("Got a tool you wish existed? Tell us about it — no idea is too small (or too big) to share.")}</p>
+	</section>
+
+	<section class="products" id="products-section">
+		<h2 class="section-title">{t("Our Products")}</h2>
+		<div class="product-grid">
+			{products.map((p) => (
+				<a class="product-card" href={at(lang, `/products/${p.slug}`)}>
+					<div class="product-icon">
+						{p.icon.startsWith('/') ? <img src={p.icon} alt={`${p.name} icon`} /> : p.icon}
+					</div>
+					<h3>{p.name}</h3>
+					<p class="desc">{t(p.tagline)}</p>
+					<ul class="feature-list">
+						{p.features.map((f) => <li>{t(f)}</li>)}
+					</ul>
+					<span class="learn-link">{t('Learn about {name} →', { name: p.name })}</span>
+				</a>
+			))}
+		</div>
+	</section>
+
+	<section class="about" id="about-section">
+		<h2 class="section-title">{t("About MBA-Labs")}</h2>
+		<p>{t("We're a small studio building practical apps that use where you are to make everyday life easier. GeoNap makes sure you never miss your stop and lets the people who matter know you're on your way. Chapters Budget downloads your bank transactions automatically and shows what each chapter of your life really costs, at home, on the road, or through a year of building a house, so your spending predictions match how you actually live. No bloat, no unnecessary permissions.")}</p>
+	</section>
+</Layout>

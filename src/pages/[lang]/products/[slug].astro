@@ -1,0 +1,12 @@
+---
+import ProductPage from '../../../components/ProductPage.astro';
+import { liveProducts } from '../../../data/live-products';
+import { OTHERS } from '../../../i18n';
+
+export async function getStaticPaths() {
+	const products = Object.entries(await liveProducts());
+	return OTHERS.flatMap((lang) => products.map(([slug, product]) => ({ params: { lang, slug }, props: { product, lang } })));
+}
+---
+
+<ProductPage product={Astro.props.product} lang={Astro.props.lang} />

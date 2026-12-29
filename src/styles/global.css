@@ -49,6 +49,10 @@ header.nav{
 nav.links{display:flex;align-items:center;gap:34px;}
 nav.links a.navlink{color:#d7dbef;font-size:15px;font-weight:500;}
 nav.links a.navlink:hover{color:#fff;}
+.lang-menu{display:flex;align-items:center;gap:8px;font-size:15px;}
+.lang-menu select{background:var(--card);color:#d7dbef;border:1px solid var(--card-border);border-radius:9px;padding:8px 10px;font:inherit;max-width:44vw;}
+.lang-menu select option{color:#111;background:#fff;}
+@media(max-width:560px){.nav-inner{padding:14px 18px;}.lang-menu span{display:none;}.lang-menu select{width:124px;font-size:14px;padding:8px 6px;}}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
   padding:10px 20px;border-radius:10px;font-weight:600;font-size:15px;

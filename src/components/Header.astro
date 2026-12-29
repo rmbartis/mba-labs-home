@@ -1,14 +1,35 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { LANGS, at, translator, type Lang } from '../i18n';
+const { lang = 'en', path } = Astro.props as { lang?: Lang; path?: string };
+const t = translator(lang);
 ---
 
 <header class="nav">
 	<div class="nav-inner">
-		<a class="brand" href="/">
+		<a class="brand" href={at(lang, '/')}>
 			<div class="logo"><img src="/icons/mba-labs-logo.png" alt="MBA-Labs" /></div>
 			<span>MBA-Labs</span>
 		</a>
 		<nav class="links">
+			{path && (
+				<label class="lang-menu">
+					<span aria-hidden="true">🌐</span>
+					<select id="lang-menu" aria-label={t('Language')}>
+						{LANGS.map((l) => <option value={l.code} data-href={at(l.code, path)} selected={l.code === lang} lang={l.html}>{l.name}</option>)}
+					</select>
+				</label>
+			)}
 		</nav>
 	</div>
 </header>
+
+<script>
+	// The language chosen here is remembered in this browser, and used on the next visit (see BaseHead)
+	const menu = document.getElementById('lang-menu') as HTMLSelectElement | null;
+	menu?.addEventListener('change', () => {
+		try { localStorage.setItem('mba-lang', menu.value); } catch { /* private window: this visit only */ }
+		location.href = menu.selectedOptions[0].dataset.href + location.search + location.hash;
+	});
+	// Back from another language's page, some browsers keep the menu on what was picked
+	window.addEventListener('pageshow', () => { if (menu) menu.value = menu.querySelector<HTMLOptionElement>('option[selected]')!.value; });
+</script>

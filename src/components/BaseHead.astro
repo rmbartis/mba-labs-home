@@ -1,26 +1,51 @@
 ---
 import '../styles/global.css';
+import { LANGS, OTHERS, at, type Lang } from '../i18n';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: string;
 	appStoreId?: string;
+	lang?: Lang;
+	path?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = '/icons/mba-labs-logo.png', appStoreId } = Astro.props;
+const { title, description, image = '/icons/mba-labs-logo.png', appStoreId, lang = 'en', path } = Astro.props;
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+{path && lang === 'en' && (
+	<script is:inline define:vars={{ OTHERS, path }}>
+		// The language chosen in the menu, or else the first of the browser's own languages the site has.
+		// Runs before anything is drawn, and only on the English page: a link to /es/… always opens in Spanish.
+		(function () {
+			var pick = null;
+			try { pick = localStorage.getItem('mba-lang'); } catch (e) { /* private window */ }
+			if (!pick) {
+				var mine = navigator.languages || [navigator.language || 'en'];
+				for (var i = 0; i < mine.length && !pick; i++) {
+					var l = String(mine[i]).toLowerCase(), c = l.split('-')[0];
+					if (c === 'zh') { if (!/hant|tw|hk|mo/.test(l)) pick = 'zh'; }      // the site's Chinese is Simplified
+					else if (c === 'fil') pick = 'tl';
+					else if (c === 'en' || OTHERS.indexOf(c) >= 0) pick = c;
+				}
+			}
+			if (OTHERS.indexOf(pick) >= 0) location.replace('/' + pick + path + location.search + location.hash);
+		})();
+	</script>
+)}
 <!-- Bump the ?v= query whenever the logo file changes -- browsers cache
      favicons very aggressively and often ignore normal HTTP cache headers. -->
 <link rel="icon" type="image/png" href="/icons/mba-labs-logo.png?v=2026-08-08" />
 <meta name="generator" content={Astro.generator} />
 
 <link rel="canonical" href={canonicalURL} />
+{path && LANGS.map((l) => <link rel="alternate" hreflang={l.html} href={new URL(at(l.code, path), Astro.site)} />)}
+{path && <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />}
 
 <title>{title}</title>
 <meta name="title" content={title} />

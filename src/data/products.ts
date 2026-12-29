@@ -11,6 +11,7 @@ export interface Product {
   privacyUrl?: string;
   supportEmail: string;
   deck?: string[];
+  deckNote?: string; // a line under the slides
   deckPerLanguage?: boolean; // the other languages' slides are in <deck folder>/<lang>/
   githubUrl?: string;
   /** Direct downloads (e.g. desktop app zips served from R2 via /downloads/). */
@@ -104,6 +105,8 @@ export const PRODUCTS: Record<string, Product> = {
     `,
     supportEmail: "geonap@mba-labs.com",
     deck: Array.from({ length: 19 }, (_, i) => `/deck/geonap/slide-${String(i + 1).padStart(2, "0")}.jpg`),
+    deckPerLanguage: true,
+    deckNote: "GeoNap itself comes in 13 languages. Download the free version to use it in yours.",
     knownIssuesUrl: "/products/geonap/known-issues",
   },
   budget: {

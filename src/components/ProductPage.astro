@@ -70,6 +70,7 @@ const MSG = {
 						<span class="deck-counter" id="deck-counter">1 / {deck.length}</span>
 						<button class="deck-fs" id="deck-fs" type="button" aria-label={t('Full screen')} title={t('Full screen (Esc to exit)')}>⛶ {t('Full screen')}</button>
 					</div>
+					{p.deckNote && <p class="download-note" style="text-align:center">{t(p.deckNote)}</p>}
 				</div>
 			)}
 		</div>
